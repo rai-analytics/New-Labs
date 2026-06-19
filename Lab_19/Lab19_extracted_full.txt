@@ -1,0 +1,424 @@
+=== PARAGRAPHS ===
+LAB 19
+Data Aggregation &
+Interpretation Metrics
+Name: ________________________________    Student ID: ________________    Date: _______________
+Part 1: Conceptual Overview
+1.1  What is Data Aggregation?
+Data aggregation is the process of collecting, combining, and summarizing individual data records into a consolidated form. It transforms raw, detailed data into digestible summaries that support further analysis and reporting.
+Key Characteristics of Data Aggregation
+Operates at a group or column level (e.g., total per category, average per group)
+Reduces large datasets into smaller, more manageable summaries
+Commonly applied using GROUP BY, pivot tables, or pandas .groupby()
+Preserves the relationship between data points while condensing volume
+Forms the foundation for all business intelligence and reporting pipelines
+Common Aggregation Operations
+Sum: Adds up all values in a group or column
+Count: Counts the number of non-null entries
+Min / Max: Finds the smallest or largest value
+Mean (Avg): Calculates the arithmetic average
+Median: The middle value when data is sorted — robust to outliers
+Mode: The most frequently occurring value
+Standard Deviation: Measures the spread or dispersion of data values
+1.2  What are Interpretation Metrics?
+Interpretation metrics go beyond raw aggregation — they provide analytical context that allows us to derive meaningful insights from summarized data. While aggregation tells us what the numbers are, interpretation metrics tell us what those numbers mean.
+Key Characteristics of Interpretation Metrics
+Applied after aggregation — they are the analytical layer on top of summary statistics
+Require domain knowledge to apply and explain correctly
+Include measures like percentile ranks, growth rates, ratios, and z-scores
+Often visualized in dashboards, reports, and charts for communication
+Drive business decisions, policy changes, and performance evaluations
+Examples of Interpretation Metrics
+Percentage change between periods (growth rate)
+Case Fatality Rate (Deaths / Confirmed × 100) in epidemiology
+Profit Margin (Profit / Sales × 100) in retail analytics
+Coefficient of Variation (Std Dev / Mean) for relative variability
+Z-score: How many standard deviations a value is from the mean
+1.3  Aggregation vs. Interpretation — Side-by-Side Comparison
+The table below clearly distinguishes the two concepts across multiple dimensions:
+Part 2: Aggregate Functions Quick Reference
+The following table summarizes all aggregate functions you will use in this lab, with their Python/pandas syntax and practical use cases:
+2.1  Standard Lab Setup (All Tasks)
+Begin every task by importing the following libraries and loading your dataset:
+2.2  Searching & Filtering — Syntax Guide
+Part 3: Datasets Used in This Lab
+This lab uses 5 publicly available datasets from Kaggle. Download each dataset before starting the corresponding task. All datasets are in CSV format and can be loaded with pd.read_csv().
+3.1  Dataset Descriptions
+Dataset 1 — Titanic Passenger Data
+The classic Titanic dataset contains survival records of 891 passengers aboard the ill-fated RMS Titanic. It includes demographic data (age, sex, class) and outcome data (survived/not), making it ideal for filtering and grouped aggregation exercises.
+Dataset 2 — Netflix Movies & TV Shows
+Contains metadata for over 8,800 Netflix titles as of mid-2021. Useful for string searching, grouping by content type, and counting unique values across categories like country, director, and rating.
+Dataset 3 — World Happiness Report 2023
+Annual survey of happiness levels across 137 countries, scored on life evaluations (Cantril scale). Quantitative columns allow statistical aggregation (mean, median, std dev) and ranking exercises.
+Dataset 4 — Superstore Sales
+A fictional retail dataset with nearly 10,000 sales transactions across the United States. Contains financial columns (Sales, Profit, Discount) making it perfect for business aggregation metrics and profitability analysis.
+Dataset 5 — COVID-19 World Data
+A comprehensive global COVID-19 tracking dataset with daily confirmed cases, deaths, and recoveries per country. Enables time-series aggregation, group summaries, and computed interpretation metrics like Case Fatality Rate.
+Part 4: Lab Tasks — Student Exercises
+Complete all 10 tasks using Python and the pandas library. Write your code in a Jupyter Notebook (.ipynb) file. Each task must include:
+The code used to solve the problem
+The output / result printed or displayed
+A brief 1–2 sentence interpretation of the result (in a markdown cell)
+Part 5: Submission & Grading Rubric
+5.1  What to Submit
+One Jupyter Notebook file (.ipynb) containing all 10 tasks
+Notebook must be named: Lab19_[YourStudentID].ipynb
+Ensure all cells are executed (Run All) before submission
+Upload via the course portal by the deadline
+5.2  Grading Rubric
+5.3  Quick Reference: Useful pandas Commands
+
+=== TABLES ===
+Table 1:
+Searching  •  Filtering  •  Unique Values  •  Sum  •  Max  •  Min
+Count  •  Avg / Mean  •  Mode  •  Median  •  Std Dev  •  Group By
+10 Student Tasks  |  5 Kaggle Datasets  |  Python & pandas
+
+Table 2:
+Course:
+Data Analytics / Python Programming | Lab Number:
+Lab 19 | Tool:
+Python (pandas, numpy)
+
+Table 3:
+📌  Definition:  Data aggregation is the process of gathering and expressing data in a summarized format,
+     often to facilitate statistical analysis or to make data more comprehensible for reporting purposes.
+
+Table 4:
+📌  Definition:  Interpretation metrics are analytical measures applied to aggregated data to extract
+     patterns, identify trends, detect anomalies, and support evidence-based decision making.
+
+Table 5:
+Feature | Data Aggregation | Interpretation Metrics
+Purpose | Summarize or combine data into a condensed form | Derive meaning, patterns, or insights from aggregated data
+Focus | How data is grouped and combined | What the aggregated numbers tell us
+Techniques | Sum, Count, Avg, Min, Max, Group By, Filter | Trend analysis, anomaly detection, KPI benchmarking
+Output | Scalar values, grouped tables, pivot summaries | Conclusions, decisions, visualizations, reports
+Tools | SQL, pandas groupby, Excel pivot tables | Statistical tests, dashboards, visual analytics
+Example | Total sales per region = $1.2M | Region X underperforms by 23% — investigate supply chain
+Timing | Applied first — before interpretation | Applied after aggregation — the analysis phase
+Skill Level | Requires data wrangling and query skills | Requires analytical thinking and domain knowledge
+
+Table 6:
+💡  Key Insight:  Aggregation and interpretation are complementary — not competing — processes.
+     Think of aggregation as 'processing the ingredients' and interpretation as 'tasting the dish'.
+     Both are required to derive value from data.
+
+Table 7:
+Function | Python | Description | Use Case
+Sum | df['col'].sum() | Total of all numeric values in a column | Total revenue, total quantity sold
+Max | df['col'].max() | Largest value in the column | Peak temperature, highest salary
+Min | df['col'].min() | Smallest value in the column | Lowest price, earliest date
+Count | df['col'].count() | Number of non-null entries | Number of customers, orders
+Avg/Mean | df['col'].mean() | Sum divided by number of elements | Average age, mean test score
+Median | df['col'].median() | Middle value when sorted; robust to outliers | Median house price, income
+Mode | df['col'].mode()[0] | Most frequently occurring value | Most popular product, common city
+Std Dev | df['col'].std() | Spread of data around the mean | Volatility, consistency analysis
+Unique | df['col'].nunique() | Count of distinct values | Number of unique customers, SKUs
+Filter | df[df['col'] > val] | Subset rows matching a condition | Filter sales above $1000
+Search | df[df['col'].str.contains()] | Find rows where text matches pattern | Find all entries with 'New York'
+Group By | df.groupby('col').agg({}) | Split-apply-combine for grouped summaries | Sales by region, avg score by class
+
+Table 8:
+# Standard imports — place at the top of every notebook cell
+import pandas as pd
+import numpy as np
+
+# Example: Load dataset
+df = pd.read_csv('titanic.csv')        # Replace filename per task
+print(df.shape)                         # (rows, columns)
+print(df.columns.tolist())              # All column names
+print(df.dtypes)                        # Data types
+print(df.isnull().sum())                # Missing value check
+
+Table 9:
+# ── SEARCHING ────────────────────────────────────────────────────────
+df[df['col'].str.contains('keyword', case=False, na=False)]  # text search
+df[df['col'] == 'exact_value']                                # exact match
+
+# ── FILTERING ────────────────────────────────────────────────────────
+df[df['Age'] > 30]                    # Single condition
+df[(df['Age'] > 18) & (df['Age'] < 60)]  # Multiple conditions (AND)
+df[(df['col'] == 'A') | (df['col'] == 'B')]  # OR condition
+
+# ── UNIQUE VALUES ─────────────────────────────────────────────────────
+df['col'].unique()                    # Array of unique values
+df['col'].nunique()                   # Count of unique values
+df['col'].value_counts()              # Frequency of each value
+
+Table 10:
+# | Dataset | Key Columns | Size (approx.) | Kaggle Slug
+1 | Titanic Passenger Data | Survived, Pclass, Name, Sex, Age, Fare, Embarked | 891 rows | titanic
+2 | Netflix Movies & TV Shows | title, type, director, country, release_year, rating | 8,807 rows | netflix-shows
+3 | World Happiness Report 2023 | Country, Happiness Score, GDP, Social Support, etc. | 137 rows | world-happiness-report-2023
+4 | Superstore Sales | Order ID, Category, Sub-Category, Sales, Profit, Qty | 9,994 rows | superstore
+5 | COVID-19 World Data | Country, Date, Confirmed, Deaths, Recovered, Active | 200k+ rows | covid-19-world-data
+
+Table 11:
+📥  How to Download from Kaggle:
+     1. Go to https://www.kaggle.com and create a free account
+     2. Search for the dataset by name (slug shown above)
+     3. Click 'Download' → extract the ZIP file
+     4. Place the .csv file in the same folder as your Jupyter Notebook
+
+💡  Tip: Use df.head(), df.info(), and df.describe() to explore any new dataset first.
+
+Table 12:
+⚠️  Rules:
+     • Do not hard-code answers — all results must be computed programmatically using pandas.
+     • Use descriptive variable names (e.g., total_sales, avg_age — not x, y, z).
+     • Include comments in your code explaining each step.
+     • Part (e) of each task is the interpretation challenge — think critically!
+
+Table 13:
+Task
+
+01 | 📂 Dataset: Titanic (titanic.csv)
+Load the Titanic dataset and perform the following:
+(a) Display the first 10 rows and all column names.
+(b) Count the total number of passengers (rows).
+(c) Find the number of passengers who survived (Survived == 1) and who did not (Survived == 0).
+(d) Filter the dataset to show only female passengers in Pclass 1.
+(e) What are the unique values in the 'Embarked' column?
+
+Table 14:
+Your Code & Output:
+│
+│
+│
+│
+│
+Interpretation:
+│
+│
+
+Table 15:
+Task
+
+02 | 📂 Dataset: Titanic (titanic.csv)
+Using the Titanic dataset, calculate the following statistics for the 'Age' column:
+(a) Mean (average) age of all passengers.
+(b) Median age.
+(c) Mode of the age column.
+(d) Standard deviation of age.
+(e) Min and Max age.
+Then interpret: Which measure (mean or median) better represents the typical passenger age, and why?
+
+Table 16:
+Your Code & Output:
+│
+│
+│
+│
+│
+Interpretation:
+│
+│
+
+Table 17:
+Task
+
+03 | 📂 Dataset: Netflix Movies & TV Shows (netflix_titles.csv)
+Load the Netflix dataset and answer the following:
+(a) How many total titles are in the dataset?
+(b) Count the number of unique countries that have produced Netflix content.
+(c) What is the most common content rating (e.g., TV-MA, PG-13)? Use Mode.
+(d) Filter only Movies (type == 'Movie') released after 2015.
+(e) Count how many titles each director has produced. Display the top 5 directors by count (ignore NaN directors).
+
+Table 18:
+Your Code & Output:
+│
+│
+│
+│
+│
+Interpretation:
+│
+│
+
+Table 19:
+Task
+
+04 | 📂 Dataset: Netflix Movies & TV Shows (netflix_titles.csv)
+Perform the following aggregation and search operations on the Netflix dataset:
+(a) Group the data by 'type' (Movie / TV Show) and count how many of each exist.
+(b) Find all titles where the country column contains the string 'India' (case-insensitive search).
+(c) What is the maximum and minimum release year in the dataset?
+(d) Filter titles where 'listed_in' contains the word 'Documentaries'.
+(e) How many titles were added to Netflix each year? (Use date_added column — extract year first.)
+
+Table 20:
+Your Code & Output:
+│
+│
+│
+│
+│
+Interpretation:
+│
+│
+
+Table 21:
+Task
+
+05 | 📂 Dataset: World Happiness Report 2023 (world_happiness_2023.csv)
+Load the World Happiness Report dataset and do the following:
+(a) Find the country with the highest Happiness Score and the country with the lowest.
+(b) Compute the Mean, Median, and Std Dev of the 'Happiness Score' column.
+(c) Filter all countries with a Happiness Score above 6.5.
+(d) Count how many unique countries are in the dataset.
+(e) Sort the dataset by Happiness Score in descending order and display the top 10 countries.
+
+Table 22:
+Your Code & Output:
+│
+│
+│
+│
+│
+Interpretation:
+│
+│
+
+Table 23:
+Task
+
+06 | 📂 Dataset: World Happiness Report 2023 (world_happiness_2023.csv)
+Using the World Happiness dataset, explore correlations and group summaries:
+(a) Calculate the Sum and Mean of 'GDP per Capita' across all countries.
+(b) Filter countries where 'Social Support' is greater than 0.85.
+(c) How many countries have a 'Perceptions of Corruption' score below 0.15?
+(d) Group countries by their 'Regional Indicator' (if available) and find the average Happiness Score per region.
+(e) Which metric (GDP, Social Support, or Freedom) has the highest standard deviation? Interpret what that means.
+
+Table 24:
+Your Code & Output:
+│
+│
+│
+│
+│
+Interpretation:
+│
+│
+
+Table 25:
+Task
+
+07 | 📂 Dataset: Superstore Sales (superstore.csv)
+Load the Superstore dataset and calculate the following aggregations:
+(a) Total Sales and Total Profit across all orders.
+(b) Average discount given (mean of Discount column).
+(c) Find the Sub-Category with the maximum total Sales using groupby + sum + idxmax.
+(d) Count the number of orders per Region.
+(e) Filter all orders where Profit is negative (i.e., the company made a loss). How many such orders are there?
+
+Table 26:
+Your Code & Output:
+│
+│
+│
+│
+│
+Interpretation:
+│
+│
+
+Table 27:
+Task
+
+08 | 📂 Dataset: Superstore Sales (superstore.csv)
+Perform advanced grouping and filtering on the Superstore dataset:
+(a) Group by 'Category' and compute: Total Sales (Sum), Average Profit (Mean), and Order Count.
+(b) Find the unique Segments (e.g., Consumer, Corporate, Home Office).
+(c) Filter orders from the 'West' region only and find the product with the highest Sales.
+(d) Search for all orders where the Product Name contains the word 'Table'.
+(e) Calculate the Profit Margin for each row as: Profit / Sales * 100. What is the average profit margin?
+
+Table 28:
+Your Code & Output:
+│
+│
+│
+│
+│
+Interpretation:
+│
+│
+
+Table 29:
+Task
+
+09 | 📂 Dataset: COVID-19 World Data (covid_19_data.csv)
+Load the COVID-19 dataset (use a filtered subset or the latest date per country) and compute:
+(a) Total global Confirmed cases, Deaths, and Recovered using Sum.
+(b) Find the country with the maximum Confirmed cases and the country with the minimum Confirmed cases (exclude zeros).
+(c) Calculate the global Case Fatality Rate (CFR) as: (Deaths / Confirmed) * 100. Round to 2 decimal places.
+(d) Filter data for a specific country of your choice and display all rows for it.
+(e) Count how many unique countries are in the dataset.
+
+Table 30:
+Your Code & Output:
+│
+│
+│
+│
+│
+Interpretation:
+│
+│
+
+Table 31:
+Task
+
+10 | 📂 Dataset: COVID-19 World Data (covid_19_data.csv)
+Perform time-based and statistical aggregation on the COVID-19 dataset:
+(a) Group by 'Country/Region' and find the Total Deaths per country. Sort descending and show the top 10.
+(b) Calculate the mean, median, and standard deviation of 'Confirmed' cases across all countries.
+(c) Filter all rows where Deaths > 10,000 and count how many country-date records meet this threshold.
+(d) Find all unique 'ObservationDate' values. How many distinct dates are in the dataset?
+(e) BONUS: Use groupby on 'ObservationDate' to compute the global total Confirmed cases per day. Plot or display the last 10 dates' totals.
+
+Table 32:
+Your Code & Output:
+│
+│
+│
+│
+│
+Interpretation:
+│
+│
+
+Table 33:
+Criteria | Full Marks | Partial Credit | Points
+Code correctness (all 10 tasks) | All outputs match expected values | Minor errors in 1–2 tasks | 40
+Use of correct pandas functions | Appropriate functions used throughout | Some functions misapplied | 20
+Code clarity & comments | Well-commented, descriptive variables | Some comments or vague names | 15
+Interpretation quality | Insightful, domain-aware explanations | Basic or generic interpretation | 15
+Notebook formatting & submission | Clean, well-structured, all cells run | Some cells not executed / messy | 10
+TOTAL | 100 Points | 100 Points | 100 Points
+
+Table 34:
+df.shape              → (rows, columns)
+df.head(n)            → First n rows
+df.tail(n)            → Last n rows
+df.info()             → Column types + null counts
+df.describe()         → Summary stats for numeric columns
+df['col'].value_counts()  → Frequency table
+df.groupby('col').agg({'col2': ['sum','mean','count']})
+df.sort_values('col', ascending=False).head(10)
+df[df['col'].str.contains('text', case=False, na=False)]
+df['col'].str.extract(r'(\d{4})')  → Extract year from date string
+
+Table 35:
+🎓  Learning Objectives for This Lab:
+
+   ✅  Distinguish between data aggregation and interpretation metrics
+   ✅  Apply Sum, Max, Min, Count, Mean, Median, Mode, and Std Dev in Python
+   ✅  Use searching and filtering to subset real-world datasets
+   ✅  Group and aggregate data using pandas groupby()
+   ✅  Extract insights by computing derived interpretation metrics (e.g., CFR, Profit Margin)
+   ✅  Develop the habit of interpreting — not just computing — analytical results
+

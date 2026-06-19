@@ -1,0 +1,585 @@
+
+DATA ANALYTICS
+LAB 18
+Advanced Types of Data Analysis
+Descriptive | Diagnostic | Hypothesis Testing | Predictive | Prescriptive | PCA | Cluster | Association
+
+Learning Objective
+Apply all eight major types of data analysis to new real-world Kaggle datasets, demonstrate critical thinking in method selection, and communicate findings with professional-quality visualizations.
+Student Name: ___________________________________
+Course / Section: ___________________________________
+Date Submitted: ___________________________________
+Instructor: ___________________________________
+
+
+Section 1: Lab Overview
+Lab 18 builds on the foundational skills from Lab 17, presenting entirely new datasets drawn from real-world domains including entertainment, transportation, sports, e-commerce, and education. You will apply all eight data analysis types to richer, more complex data, practice model tuning, and produce polished business-ready insights.
+
+By the end of this lab, you will be able to:
+Apply all eight analysis types independently with minimal scaffolding
+Handle real-world messiness: duplicates, outliers, mixed data types, and missing values
+Compare multiple models and select the best-performing one based on evaluation metrics
+Translate analytical findings into business memos and executive summaries
+Build reusable, reproducible Python analysis pipelines
+
+Estimated Time: 5-7 hours
+Tools Required: Python 3.9+, Jupyter Notebook, pandas, numpy, matplotlib, seaborn, scikit-learn, mlxtend, scipy, plotly (optional)
+Submission Format: Jupyter Notebook (.ipynb) exported as PDF + this completed lab report
+Prerequisite: Completion of Lab 17 or equivalent foundational data analysis coursework
+
+
+Section 2: Analysis Types Quick Reference
+The table below maps each analysis type to its definition and its specific application in Lab 18. Note that several datasets serve multiple analysis types — this reflects real-world analytical workflows.
+
+Analysis Type
+Definition
+Lab 18 Application
+Descriptive
+Summarizes past data through statistics and visual exploration to understand what happened.
+Datasets 1, 3, 9 — frequency analysis, time-series summaries, distribution plots.
+Diagnostic
+Identifies root causes by exploring relationships, correlations, and anomalies in data.
+Datasets 1, 5, 10 — content analysis, attack pattern investigation, academic root cause.
+Hypothesis Testing
+Applies statistical tests to determine whether observed differences are significant.
+Datasets 3, 6 — medal gap tests, ANOVA on flight delays by carrier.
+Predictive
+Trains models to forecast future values or classify new observations.
+Datasets 2, 4, 7, 9 — price regression, car valuation, wine quality classification.
+Prescriptive
+Recommends optimal decisions or actions based on analytical findings.
+Datasets 2, 6, 10 — pricing strategy, delay reduction, student intervention plan.
+Principal Component Analysis
+Reduces dimensionality while preserving maximum variance for visualization and modeling.
+Dataset 7 — wine chemical profiles reduced to principal components.
+Cluster Analysis
+Groups unlabeled observations by similarity using unsupervised learning.
+Dataset 5 — segment terrorism events by region and attack type patterns.
+Association Analysis
+Discovers co-occurrence rules among items in transactional or categorical data.
+Dataset 8 — product category co-purchase rules from Amazon review data.
+
+
+Section 3: Kaggle Datasets
+All ten datasets below are publicly available on Kaggle. They span diverse industries — streaming, real estate, sports, automotive, security, aviation, agriculture, e-commerce, transportation, and education — allowing you to practice domain adaptation alongside analytical technique.
+
+#
+Dataset Name (Kaggle)
+Analysis Type
+Size
+Key Variables
+1
+Netflix Movies & TV Shows
+Descriptive + Diagnostic
+~8,800 rows
+Type, Rating, Duration, Genre
+2
+Airbnb Listings (New York City)
+Predictive + Prescriptive
+~49K rows
+Price, Neighbourhood, Room Type
+3
+Olympic Athletes 1896–2016
+Descriptive + Hypothesis Testing
+~270K rows
+Sport, Medal, Age, Country
+4
+Used Car Price Dataset
+Predictive + Regression
+~100K rows
+Price, Mileage, Year, Fuel Type
+5
+Global Terrorism Database (Sample)
+Diagnostic + Cluster Analysis
+~180K rows
+Region, Attack Type, Casualties
+6
+Flight Delay & Cancellation Data
+Prescriptive + Hypothesis Testing
+~500K rows
+Delay, Carrier, Origin, DepTime
+7
+Wine Quality Dataset
+Predictive + PCA
+~6,500 rows
+Fixed Acidity, Sulphates, Quality
+8
+Amazon Product Reviews
+Association + Diagnostic
+~150K rows
+Category, Rating, Review Text
+9
+Bike Sharing Demand
+Descriptive + Predictive
+~17K rows
+Season, Weather, Hour, Count
+10
+Student Performance Dataset
+Diagnostic + Prescriptive
+~1,000 rows
+Grades, Study Time, Failures, Absences
+
+Download any dataset using the Kaggle CLI:
+kaggle datasets download -d <dataset-slug>
+unzip <filename>.zip
+# Then load: df = pd.read_csv('filename.csv')
+
+Note: Some datasets (e.g., Global Terrorism) require Kaggle account verification. Plan accordingly and download datasets before your lab session.
+
+
+Section 4: Lab Exercises
+Exercise 1 — Descriptive Analysis (Datasets 1, 3, 9)
+Descriptive analysis is the starting point for any investigation. It answers the question: what does this data look like? In this exercise you will profile three diverse datasets — a content streaming catalog, a century of athletic competition, and a city mobility system — and practice communicating your findings clearly.
+
+Instructions
+Load the Netflix Movies & TV Shows dataset (Dataset 1). Display shape, column names, and data types. Report how many Movies vs. TV Shows exist.
+Compute descriptive statistics for the release_year and duration columns. Create a histogram of release years. What decade saw the biggest content surge?
+Load the Olympics dataset (Dataset 3). Calculate medal counts by country and sport. Create a horizontal bar chart of the top 15 medal-winning nations.
+Plot age distributions of Gold, Silver, and Bronze medalists using overlapping KDE curves. Report the mean athlete age per sport (top 10 sports by participation).
+Load the Bike Sharing dataset (Dataset 9). Compute hourly and seasonal rental averages. Create a heatmap: x-axis = hour, y-axis = day of week, values = average count.
+
+Reflection Questions
+What does the Netflix release year histogram reveal about the platform's content strategy over time?
+Are there sports where older athletes consistently outperform younger ones? What might explain this?
+Which hour-day combination in the bike sharing data shows peak demand? How could a city planner use this?
+
+Write your reflection here:
+
+
+
+
+
+Exercise 2 — Diagnostic Analysis (Datasets 1, 5, 10)
+Diagnostic analysis investigates why patterns exist. You will drill into content ratings, global event patterns, and academic performance to identify the underlying drivers of the trends you observed descriptively.
+
+Instructions
+Using the Netflix dataset, analyze content ratings (G, PG, PG-13, R, TV-MA, etc.). Create a stacked bar chart showing rating distribution by content type (Movie vs. TV Show). What does this tell you about Netflix's audience targeting strategy?
+Load the Global Terrorism dataset (Dataset 5). Compute attack frequency by region and decade. Use a line chart to show terrorism trends over time. Which regions show increasing vs. decreasing trends?
+Produce a correlation matrix for the terrorism dataset using: attack type, weapon type, target type, and success rate. Identify the top 3 correlated variable pairs.
+Load the Student Performance dataset (Dataset 10). Investigate the relationship between study time, absences, parental education level, and final grades (G3). Create a correlation heatmap and boxplots of G3 grouped by parental education level.
+Identify the top 3 features most negatively correlated with student grades. For each, describe a plausible causal mechanism.
+
+Reflection Questions
+What content strategy insight can Netflix's rating distribution reveal to a content acquisition team?
+What external factors (political, economic, social) might explain terrorism trend spikes in specific regions?
+If you were a school counselor, which student characteristic revealed by your analysis would you prioritize addressing first, and why?
+
+Write your reflection here:
+
+
+
+
+
+Exercise 3 — Hypothesis Testing (Datasets 3, 6)
+Hypothesis testing lets us determine whether observed patterns reflect real differences or are simply due to chance. You will apply t-tests, ANOVA, and chi-square tests to athletic performance data and flight delay records.
+
+Instructions
+Using the Olympics dataset (Dataset 3): State a null hypothesis (H0) and alternate hypothesis (H1) about whether male and female athletes differ significantly in age at medal winning.
+Perform an independent samples t-test. Report the t-statistic, p-value, and your decision at alpha = 0.05. Check normality first using a Q-Q plot.
+Load the Flight Delay dataset (Dataset 6). Perform a one-way ANOVA test: Do mean arrival delays differ significantly across the top 5 airlines? State H0 and H1, run scipy.stats.f_oneway(), and report the F-statistic and p-value.
+If ANOVA is significant, run Tukey's HSD post-hoc test to identify which airline pairs differ. Summarize which carriers perform significantly better than others.
+Perform a chi-square test of independence: Is flight cancellation status independent of departure time category (morning / afternoon / evening / night)? Report chi2, p-value, and degrees of freedom.
+
+Hypothesis Testing Results Table — Complete Below
+Test Scenario
+Test Used
+Statistic
+p-Value
+Decision
+Athlete Age by Gender (Olympics)
+Independent t-test
+
+
+
+Arrival Delay by Airline (Top 5)
+One-Way ANOVA
+
+
+
+Cancellation vs. Departure Time
+Chi-Square Test
+
+
+
+Post-Hoc: Best vs. Worst Carrier
+Tukey HSD
+
+
+
+
+Exercise 4 — Predictive Analysis (Datasets 2, 4, 7, 9)
+Predictive analysis builds models that generalize patterns to forecast unseen data. This exercise covers regression (continuous targets) and classification (categorical targets), with model comparison and evaluation.
+
+Instructions
+Load the NYC Airbnb dataset (Dataset 2). Engineer features: encode neighbourhood_group and room_type. Handle outliers in price (remove listings above the 99th percentile).
+Build and compare two regression models predicting nightly price: (a) Ridge Regression and (b) Gradient Boosting Regressor. Use 80/20 split. Report RMSE and R-squared for both.
+Load the Used Car dataset (Dataset 4). Clean mileage and price columns. Build a Random Forest Regressor to predict car price using year, mileage, fuel type, and transmission. Report RMSE and R-squared.
+Load the Wine Quality dataset (Dataset 7). Binarize quality into Low (score < 6) vs. High (score >= 6). Build a Support Vector Machine classifier. Report Accuracy, Precision, Recall, F1-Score, and AUC-ROC. Plot the ROC curve.
+Using the Bike Sharing dataset (Dataset 9): Build a Linear Regression to predict hourly rental count using temperature, humidity, windspeed, and hour. Then try a Random Forest. Which model is better and why?
+
+Model Performance Summary — Complete Below
+Dataset
+Model Used
+Target Variable
+Key Metric
+Score
+Airbnb (Ridge)
+Ridge Regression
+Price
+RMSE / R2
+
+Airbnb (GBR)
+Gradient Boosting
+Price
+RMSE / R2
+
+Used Cars
+Random Forest Reg.
+Car Price
+RMSE / R2
+
+Wine Quality
+SVM Classifier
+Quality (High/Low)
+AUC-ROC
+
+Bike Sharing (LR)
+Linear Regression
+Rental Count
+RMSE / R2
+
+Bike Sharing (RF)
+Random Forest Reg.
+Rental Count
+RMSE / R2
+
+
+Exercise 5 — Prescriptive Analysis (Datasets 2, 6, 10)
+Prescriptive analysis closes the loop: given what we know and predict, what should we do? You will generate actionable recommendations for a property host, an airline operations manager, and a school administrator.
+
+Instructions
+Using your Airbnb model (Dataset 2): Simulate the effect of changing room_type from 'Private room' to 'Entire home/apt' on predicted price, holding all other features constant. Create a bar chart showing predicted price by room type per neighbourhood group.
+Identify the top 3 features by coefficient magnitude in your Ridge model. For each feature, state whether a host can control it and what specific action they should take to maximize revenue.
+Using the Flight Delay dataset (Dataset 6): Define a rule-based intervention: IF departure_delay > 15 minutes AND carrier IN [worst 2 airlines from ANOVA] THEN flag as high-risk. Compute the precision and recall of this rule against actual significant delays (arr_delay > 30 min).
+Using the Student Performance dataset (Dataset 10): Define an at-risk student rule using two diagnostic features from Exercise 2. Evaluate your rule's precision. Then propose two school-level interventions that could improve outcomes for at-risk students.
+Write a 150-word prescriptive recommendation memo to a fictional airline operations director based on your flight delay analysis.
+
+Prescriptive Memo (write below):
+
+
+
+
+
+
+Exercise 6 — Principal Component Analysis (Dataset 7)
+PCA reveals the underlying structure of high-dimensional chemical data. The Wine Quality dataset contains 11 chemical measurements per sample — you will reduce this to a smaller set of uncorrelated components, visualize the structure, and test whether dimensionality reduction impacts classification accuracy.
+
+Instructions
+Load the Wine Quality dataset (Dataset 7). Standardize all 11 chemical feature columns using StandardScaler.
+Apply PCA and generate a scree plot of cumulative explained variance. Mark the 90% and 95% variance thresholds. How many components are needed for each?
+Plot the first two principal components as a scatter plot, colored by wine quality score. Do wines of different qualities cluster visually?
+Report the PC1 and PC2 component loadings. Which original chemical features have the highest absolute loading values? What does this mean in terms of wine chemistry?
+Rebuild the SVM classifier from Exercise 4 using only the top N PCA components (where N = components at 90% variance). Compare accuracy to the full-feature model. Complete the table below.
+
+PCA Results — Complete Below
+Dataset
+Original Features
+Components @ 90%
+Components @ 95%
+Accuracy Change
+Wine Quality (Red)
+11
+
+
+Fill in
+Wine Quality (White)
+11
+
+
+Fill in
+
+PC Loadings Table — Top 5 Features per Component
+Feature
+PC1 Loading
+PC2 Loading
+Interpretation
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Exercise 7 — Cluster Analysis (Dataset 5)
+Cluster analysis will be used to segment global terrorism events by their characteristics — helping security analysts identify patterns in attack methods, regional behavior, and casualty intensity without predefined categories.
+
+Instructions
+Load the Global Terrorism dataset (Dataset 5). Select features: region_txt, attacktype1_txt, targtype1_txt, weaptype1_txt, nkill (deaths), nwound (wounded). Encode categoricals numerically.
+Normalize all features using StandardScaler. Apply the Elbow Method (WCSS for k=2 to 12) and the Silhouette Score Method to determine the optimal number of clusters.
+Apply K-Means with the optimal k. Plot clusters in 2D using PCA-reduced features (PC1 vs PC2), colored by cluster label.
+For each cluster, compute the centroid values and identify the dominant attack type, region, and average casualties. Create a grouped bar chart summarizing cluster profiles.
+Interpret each cluster in security/policy terms (e.g., 'High-casualty, Middle East bombings — state-level response required').
+
+Cluster Profile Table — Complete Below
+Cluster #
+Dominant Region
+Main Attack Type
+Avg. Casualties
+Policy Interpretation
+1
+
+
+
+
+2
+
+
+
+
+3
+
+
+
+
+4
+
+
+
+
+5
+
+
+
+
+
+Exercise 8 — Association Analysis (Dataset 8)
+Association rule mining is typically applied to retail baskets, but it is equally powerful for discovering co-occurrence patterns in any categorical dataset. Here you will mine Amazon product review data to identify which product categories are most frequently purchased together, informing cross-sell and upsell strategies.
+
+Instructions
+Load the Amazon Product Reviews dataset (Dataset 8). Filter to verified purchases only. Extract the top 20 product categories by review count.
+Group reviews by reviewer ID and create a binary matrix: rows = reviewers, columns = product categories, values = 1 (reviewed) or 0 (not reviewed). This simulates co-purchase behavior.
+Apply the Apriori algorithm with min_support = 0.03 and min_confidence = 0.25. Generate association rules sorted by lift (descending).
+Also run FP-Growth for comparison. Does it produce the same rules? Are there computational speed differences? Note your observations.
+Report the top 10 rules. For each, report antecedent, consequent, support, confidence, and lift. Interpret the top 3 rules as cross-sell recommendations for an Amazon category manager.
+
+Top 5 Association Rules — Complete Below
+Antecedent (Category)
+Consequent (Category)
+Support
+Confidence
+Lift
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Apriori vs. FP-Growth Comparison
+Algorithm
+Runtime (seconds)
+Observation
+Apriori
+
+
+FP-Growth
+
+
+
+Business interpretation of your top 3 rules (write below):
+
+
+
+
+
+
+Section 5: Capstone Challenge — End-to-End Analysis Pipeline
+This optional challenge is worth up to 20 bonus points. Choose any single dataset from Lab 18 and design an original, end-to-end analytical pipeline that applies at least four analysis types in a logical sequence. Your goal is to tell a coherent data story from raw exploration to actionable recommendation.
+
+Your capstone submission must include all of the following:
+A clear, one-paragraph problem statement explaining the business or research question you are answering
+A justification section explaining why each chosen analysis type is appropriate for your problem
+A complete, well-commented Jupyter Notebook (.ipynb) with all code, outputs, and markdown explanations
+A 400-word executive summary written for a non-technical stakeholder audience (e.g., a CEO, board member, or policy maker)
+At least 4 original, publication-quality visualizations not reproduced from the earlier exercises
+A final recommendations slide or markdown cell with 3-5 actionable, specific recommendations
+
+Evaluation Criteria:
+Evaluation Dimension
+Max Points
+Analytical rigor and correct method application
+8
+Quality and originality of insights
+5
+Executive summary clarity and audience fit
+4
+Visualization quality and storytelling
+3
+TOTAL BONUS
+20
+
+
+Section 6: Grading Rubric
+Component
+Criteria
+Points
+Dataset Loading & EDA
+Correct import, shape, dtypes, missing value analysis, initial summary stats
+15
+Descriptive Analysis
+Accurate aggregations, well-labeled charts (histograms, bar charts, line plots)
+15
+Primary Analysis Type
+Correct method selected and applied; results interpreted with domain context
+25
+Hypothesis / Validation
+Hypotheses clearly stated; p-values correctly interpreted; conclusions justified
+15
+Visualization Quality
+Appropriate chart types; titles, axis labels, legends, and color usage
+15
+Conclusions & Recommendations
+Actionable business or research insights drawn from analysis
+10
+Code Quality & Comments
+Clean, modular, commented code; reproducible notebook with section headers
+5
+TOTAL
+
+100
+
+Late submissions lose 10 points per day. All notebook code must run without errors in a fresh Jupyter kernel using only the listed dependencies. Visualizations without titles or axis labels will not receive full credit.
+
+
+Appendix A: Starter Code Templates
+
+A.1 Environment Setup
+pip install pandas numpy matplotlib seaborn scikit-learn mlxtend scipy plotly statsmodels
+
+A.2 Descriptive Analysis — Bike Sharing Heatmap
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('hour.csv')
+pivot = df.pivot_table(values='cnt', index='weekday', columns='hr', aggfunc='mean')
+sns.heatmap(pivot, cmap='YlOrRd', linewidths=0.3)
+plt.title('Avg Bike Rentals: Hour vs. Day of Week')
+plt.xlabel('Hour of Day'); plt.ylabel('Day of Week')
+plt.show()
+
+A.3 One-Way ANOVA with Tukey HSD
+from scipy import stats
+from statsmodels.stats.multicomp import pairwise_tukeyhsd
+
+# Filter top 5 airlines
+groups = [df[df['carrier']==c]['arr_delay'].dropna() for c in top_carriers]
+f_stat, p_val = stats.f_oneway(*groups)
+print(f'F={f_stat:.3f}, p={p_val:.4f}')
+
+# Post-hoc Tukey
+tukey = pairwise_tukeyhsd(df['arr_delay'], df['carrier'])
+print(tukey.summary())
+
+A.4 SVM Classifier with ROC Curve
+from sklearn.svm import SVC
+from sklearn.metrics import roc_curve, auc, classification_report
+from sklearn.preprocessing import label_binarize
+
+model = SVC(kernel='rbf', probability=True, random_state=42)
+model.fit(X_train, y_train)
+y_prob = model.predict_proba(X_test)[:, 1]
+fpr, tpr, _ = roc_curve(y_test, y_prob)
+roc_auc = auc(fpr, tpr)
+
+plt.plot(fpr, tpr, label=f'SVM (AUC = {roc_auc:.2f})')
+plt.plot([0,1],[0,1],'k--')
+plt.xlabel('False Positive Rate'); plt.ylabel('True Positive Rate')
+plt.title('ROC Curve - Wine Quality'); plt.legend(); plt.show()
+
+A.5 FP-Growth Comparison
+from mlxtend.frequent_patterns import fpgrowth, apriori, association_rules
+import time
+
+# Apriori timing
+t0 = time.time()
+freq_ap = apriori(basket, min_support=0.03, use_colnames=True)
+print(f'Apriori: {time.time()-t0:.2f}s, {len(freq_ap)} itemsets')
+
+# FP-Growth timing
+t0 = time.time()
+freq_fp = fpgrowth(basket, min_support=0.03, use_colnames=True)
+print(f'FP-Growth: {time.time()-t0:.2f}s, {len(freq_fp)} itemsets')
+
+rules = association_rules(freq_fp, metric='confidence', min_threshold=0.25)
+print(rules.sort_values('lift', ascending=False).head(10))
+
+A.6 Gradient Boosting Regressor with Feature Importance
+from sklearn.ensemble import GradientBoostingRegressor
+from sklearn.metrics import mean_squared_error, r2_score
+import numpy as np
+
+gbr = GradientBoostingRegressor(n_estimators=200, learning_rate=0.05,
+                                max_depth=4, random_state=42)
+gbr.fit(X_train, y_train)
+y_pred = gbr.predict(X_test)
+
+rmse = np.sqrt(mean_squared_error(y_test, y_pred))
+r2   = r2_score(y_test, y_pred)
+print(f'GBR -> RMSE: {rmse:.2f}, R2: {r2:.4f}')
+
+# Feature importance
+feat_imp = pd.Series(gbr.feature_importances_, index=X.columns)
+feat_imp.sort_values().tail(10).plot(kind='barh')
+plt.title('Top 10 Feature Importances (GBR)'); plt.show()
+
+A.7 K-Means with Silhouette Score
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+
+wcss, sil_scores = [], []
+for k in range(2, 13):
+    km = KMeans(n_clusters=k, random_state=42, n_init=10)
+    labels = km.fit_predict(X_scaled)
+    wcss.append(km.inertia_)
+    sil_scores.append(silhouette_score(X_scaled, labels))
+
+fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+axes[0].plot(range(2,13), wcss, marker='o'); axes[0].set_title('Elbow Method (WCSS)')
+axes[1].plot(range(2,13), sil_scores, marker='s', color='green')
+axes[1].set_title('Silhouette Score'); plt.tight_layout(); plt.show()
+
+Data Analytics — Lab 18 | Push your analysis further. Great data stories change decisions.

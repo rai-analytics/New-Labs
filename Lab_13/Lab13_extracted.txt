@@ -1,0 +1,41 @@
+Lab 13 — Data Aggregation using Python and Excel
+Course: Data Analytics
+Lab Number: 13
+Topic: Aggregate Data using Python and Excel
+Tools Required: Python (Jupyter/Colab), Pandas, Microsoft Excel
+Lab Learning Outcomes
+Perform data aggregation operations
+Apply grouping and summarization
+Merge datasets
+Create Pivot Tables
+Compare aggregation in Python and Excel
+Interpret summarized datasets
+Datasets (Download from Kaggle)
+Superstore Sales Dataset: https://www.kaggle.com/datasets/vivek468/superstore-dataset-final
+Netflix Movies Dataset: https://www.kaggle.com/datasets/shivamb/netflix-shows
+Global YouTube Statistics Dataset: https://www.kaggle.com/datasets/surajjha101/top-youtube-channels-data
+Students Performance Dataset: https://www.kaggle.com/datasets/spscientist/students-performance-in-exams
+Part A — Python Aggregation Tasks
+Task 1: Load the Superstore dataset into Python.
+Task 2: Display total rows, total columns, and column names.
+Task 3: Calculate total sales revenue.
+Task 4: Find average profit per category.
+Task 5: Group data by Region and calculate Total Sales and Average Profit.
+Task 6: Find the top 5 customers by total purchase amount.
+Task 7: Aggregate sales by Year (extract year from Order Date).
+Task 8: Merge Students Performance dataset and calculate average Math and Reading scores grouped by Gender.
+Task 9: Find number of Netflix titles per Type and Release Year.
+Task 10: Create Pivot Table: Rows → Category, Columns → Region, Values → Sales.
+Task 11: Calculate maximum and minimum subscriber counts from YouTube dataset.
+Task 12: Find channel category having highest average views.
+Part B — Excel Aggregation Tasks
+Task 13: Create Pivot Table: Rows → Category, Values → Total Sales.
+Task 14: Using Excel functions calculate SUM, AVERAGE, COUNT, MAX, MIN for Profit column.
+Task 15: Filter dataset to show Orders with Profit > 100 and Region = West. Create summarized table.
+Submission Requirements
+Python Notebook (.ipynb)
+Excel File (.xlsx)
+Screenshots of Pivot Tables
+Short interpretation (5–6 lines)
+Instructor Notes
+This lab practices real industry data aggregation workflows used in Business Intelligence, Data Science, Reporting Analytics, and Dashboard Development.

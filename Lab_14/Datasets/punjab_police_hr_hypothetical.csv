@@ -1,0 +1,48 @@
+thana_name,zone,type,sanctioned_strength,current_strength,vacancy_count,vacancy_pct,population_served,staffing_ratio,monthly_firs,dominant_crime,hrmis_adoption_pct,aamal_nama_digitized_pct,kpi_score,disciplinary_cases_pending,body_cam_compliance_pct,avg_shift_hours,training_completion_pct
+Anarkali,City,Old Thana,85,62,23,27.1,185000,2984,Property,61,72,58,12,68,17.2,68.5
+Lorry Adda,City,Old Thana,70,58,12,17.1,160000,2759,Street,54,65,62,8,71,16.8,72.0
+Data Darbar,City,Old Thana,90,71,19,21.1,195000,2746,Violent,48,58,51,19,59,18.1,61.2
+Shahdara,City,Old Thana,75,54,21,28.0,210000,3889,Property,42,51,47,14,55,17.5,55.8
+Islampura,City,Old Thana,68,46,22,32.4,195000,4239,Street,38,46,43,18,49,18.3,50.1
+Ravi Road,City,Old Thana,62,44,18,29.0,178000,4045,Property,40,49,45,15,52,17.8,53.4
+Sheranwala Gate,City,Old Thana,55,39,16,29.1,152000,3897,Violent,35,42,40,20,47,18.6,48.2
+Lahore Cantt,Cantt,Old Thana,95,82,13,13.7,145000,1768,Property,78,89,74,5,85,14.5,82.3
+Nawan Kot,Cantt,SIPS,65,62,3,4.6,175000,2823,Street,87,96,81,2,93,13.8,85.1
+Defence A,Cantt,Old Thana,80,74,6,7.5,120000,1622,Cyber,88,94,82,2,93,13.2,88.7
+Kahna,Cantt,Old Thana,60,41,19,31.7,190000,4634,Property,38,44,43,16,49,18.5,48.2
+Bedian Road,Cantt,Old Thana,55,40,15,27.3,163000,4075,Property,43,52,46,13,55,17.6,54.8
+Gulshan Ravi,Cantt,SIPS,60,57,3,5.0,148000,2596,Street,85,97,80,1,94,13.5,83.6
+Airport,Cantt,Old Thana,72,65,7,9.7,96000,1477,Cyber,81,88,76,3,87,14.1,84.2
+Civil Lines,Civil Lines,Old Thana,88,79,9,10.2,130000,1646,Cyber,85,91,79,3,89,14.0,85.4
+Gulberg,Civil Lines,Old Thana,92,78,14,15.2,165000,2115,Street,76,83,72,6,81,15.1,79.6
+Johar Town,Civil Lines,SIPS,72,69,3,4.2,140000,2029,Property,91,98,86,1,96,13.3,90.2
+Race Course,Civil Lines,Old Thana,68,59,9,13.2,125000,2119,Cyber,79,86,75,4,83,14.8,81.0
+Garden Town,Civil Lines,Old Thana,74,66,8,10.8,138000,2091,Property,80,87,74,4,84,14.4,82.1
+Sarwar Road,Civil Lines,Old Thana,65,55,10,15.4,142000,2582,Street,69,77,66,7,75,15.5,74.3
+Lakshmi Chowk,Civil Lines,Old Thana,58,42,16,27.6,168000,4000,Violent,44,54,48,14,57,17.4,56.2
+Iqbal Town,Iqbal Town,Old Thana,78,52,26,33.3,220000,4231,Street,41,49,44,18,51,18.2,51.3
+Sabzazar,Iqbal Town,Old Thana,65,44,21,32.3,195000,4432,Property,37,43,41,21,46,17.9,47.9
+Samanabad,Iqbal Town,SIPS,60,57,3,5.0,170000,2982,Street,89,97,83,2,94,13.8,88.4
+Punjab University,Iqbal Town,Old Thana,55,48,7,12.7,85000,1771,Cyber,72,79,68,4,76,14.5,76.2
+Faisal Town,Iqbal Town,Old Thana,68,49,19,27.9,188000,3837,Property,43,52,46,16,55,17.7,54.1
+Mustafa Town,Iqbal Town,Old Thana,58,40,18,31.0,172000,4300,Street,36,44,40,19,48,18.1,49.3
+Ichhra,Iqbal Town,Old Thana,70,53,17,24.3,181000,3415,Violent,46,56,49,13,59,17.0,57.8
+Chauburji,Iqbal Town,SIPS,55,53,2,3.6,134000,2528,Property,88,96,82,1,95,13.4,87.9
+Model Town,Model Town,Old Thana,82,72,10,12.2,150000,2083,Property,74,81,70,6,79,14.8,80.5
+Township,Model Town,Old Thana,74,55,19,25.7,185000,3364,Street,52,61,55,11,63,16.9,62.3
+Kot Lakhpat,Model Town,SIPS,65,62,3,4.6,165000,2661,Property,93,99,88,1,97,13.1,91.5
+Chungi Amar Sidhu,Model Town,Old Thana,55,38,17,30.9,195000,5132,Street,36,41,39,17,44,18.8,44.6
+Green Town,Model Town,Old Thana,60,47,13,21.7,170000,3617,Property,49,58,52,10,61,17.1,58.7
+Mozang,Model Town,Old Thana,72,58,14,19.4,178000,3069,Violent,53,63,56,12,65,16.5,63.4
+Gulshan-e-Ravi,Model Town,Old Thana,65,50,15,23.1,168000,3360,Street,48,57,51,11,60,17.0,60.2
+Raiwind Road,Model Town,Old Thana,58,41,17,29.3,192000,4683,Property,38,46,42,16,50,18.0,51.1
+Nishtar Colony,Model Town,SIPS,60,58,2,3.3,145000,2500,Street,90,98,85,1,96,13.3,89.7
+Saddar,Saddar,Old Thana,88,75,13,14.8,155000,2067,Property,71,78,67,7,77,15.2,77.8
+Baghbanpura,Saddar,Old Thana,72,51,21,29.2,200000,3922,Violent,44,53,46,15,57,17.6,52.4
+Badami Bagh,Saddar,Old Thana,68,49,19,27.9,185000,3776,Street,47,56,48,13,61,17.3,56.1
+Harbanspura,Saddar,Old Thana,62,43,19,30.6,175000,4070,Property,39,46,42,16,48,18.0,49.5
+Shadbagh,Saddar,Old Thana,70,52,18,25.7,182000,3500,Street,45,54,48,14,58,17.1,55.6
+Mughalpura,Saddar,Old Thana,65,46,19,29.2,179000,3891,Property,41,50,44,15,53,17.7,52.9
+Bund Road,Saddar,SIPS,58,56,2,3.4,152000,2714,Street,88,97,82,1,95,13.5,87.3
+Ravi Town,Saddar,Old Thana,60,43,17,28.3,174000,4047,Violent,40,48,43,17,51,17.9,50.8
+Hanjarwal,Saddar,Old Thana,55,38,17,30.9,168000,4421,Property,35,43,39,18,46,18.4,47.2

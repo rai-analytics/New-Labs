@@ -1,0 +1,1668 @@
+
+LAB 12
+Organizing Data with Python & Excel
+
+Sorting  •  Filtering  •  Slicing  •  Transposing  •  Appending  •  Truncating  •  Aggregating
+
+Total Tasks
+Solved
+Unsolved
+15
+10
+5
+
+  Task Index
+
+#
+Task Title
+Dataset
+Technique
+Status
+1
+Sort Titanic Passengers by Age & Fare
+Titanic – Machine Learning from Disaster
+Sorting
+Solved
+2
+Filter NYC Taxi Trips by Duration & Passengers
+NYC Taxi Trip Duration
+Filtering
+Solved
+3
+Slice Top-10 Rows from Netflix Titles
+Netflix Movies and TV Shows
+Slicing
+Solved
+4
+Transpose Global Temperature Data
+Climate Change: Earth Surface Temperature
+Transposing
+Solved
+5
+Append Two Iris DataFrames
+Iris Species
+Appending
+Solved
+6
+Truncate Spotify Songs by Release Year
+Spotify Tracks DB
+Truncating
+Solved
+7
+Sort & Filter World Happiness Scores
+World Happiness Report
+Chained Sort + Filter
+Solved
+8
+Group & Aggregate E-Commerce Sales
+E-Commerce Sales Dataset
+GroupBy + Aggregation
+Solved
+9
+Pivot COVID-19 Cases by Country
+COVID-19 Dataset
+Pivot Table
+Solved
+10
+Reshape & Melt Billboard Hot-100
+Billboard Hot-100 Songs
+Melt / Wide-to-Long
+Solved
+11
+Multi-Level Sort of Flight On-Time Data
+Airlines Delay Dataset
+Multi-key Sort
+Unsolved
+12
+Filter & Slice Pokemon Stats
+The Complete Pokemon Dataset
+Filter + iloc Slice
+Unsolved
+13
+Append & Deduplicate Movie Ratings
+MovieLens 20M Dataset
+Concat + drop_duplicates
+Unsolved
+14
+Transpose & Rename Stock Prices
+S&P 500 Stock Data
+Transpose + rename
+Unsolved
+15
+Truncate & Export HR Employee Data
+IBM HR Analytics Employee Attrition
+Truncate + to_excel
+Unsolved
+
+Task 01  —  Sort Titanic Passengers by Age & Fare
+
+Technique: Sorting — sort_values() single & multi-key
+Dataset: Titanic – Machine Learning from Disaster
+
+SOLVED   —   Python solution provided below
+
+  Objective
+Load the Titanic CSV, sort passengers first by Age (ascending) and then by Fare (descending) to identify the cheapest young travellers and the biggest spenders.
+
+  Steps
+Load titanic.csv into a DataFrame.
+Drop rows with missing Age values using dropna(subset=['Age']).
+Sort by 'Age' ascending then 'Fare' descending via sort_values().
+Display the top 10 rows of the sorted result.
+Export the full sorted DataFrame to sorted_titanic.xlsx.
+
+  Sample Input Data  (first 8 rows shown)
+
+PassengerId
+Name
+Age
+Fare
+Pclass
+Survived
+1
+Braund, Mr. Owen
+22
+7.25
+3
+0
+2
+Cumings, Mrs. John
+38
+71.28
+1
+1
+3
+Heikkinen, Miss. Laina
+26
+7.92
+3
+1
+4
+Futrelle, Mrs. Jacques
+35
+53.1
+1
+1
+5
+Allen, Mr. William
+35
+8.05
+3
+0
+7
+McCarthy, Mr. Timothy
+54
+51.86
+1
+0
+8
+Palsson, Master. Gosta
+2
+21.07
+3
+0
+9
+Johnson, Mrs. Oscar
+27
+11.13
+3
+1
+
+  Python Code
+import pandas as pd   # Required for all tasks
+df = pd.read_csv('titanic.csv')
+df = df.dropna(subset=['Age'])
+df_sorted = df.sort_values(['Age','Fare'], ascending=[True, False])
+print(df_sorted[['Name','Age','Fare','Pclass']].head(10))
+df_sorted.to_excel('sorted_titanic.xlsx', index=False)
+
+  Expected Output / Result
+
+Name
+Age
+Fare
+Pclass
+Palsson, Master. Gosta
+2
+21.07
+3
+Caldwell, Master. Alden
+0.83
+29
+2
+Thomas, Master. Assad
+0.42
+8.52
+3
+Dean, Miss. Elizabeth
+0.17
+20.57
+3
+
+Task 02  —  Filter NYC Taxi Trips by Duration & Passengers
+
+Technique: Filtering — boolean mask & query()
+Dataset: NYC Taxi Trip Duration
+
+SOLVED   —   Python solution provided below
+
+  Objective
+Filter the NYC taxi dataset to keep only trips where trip_duration > 300 seconds AND passenger_count >= 2, demonstrating boolean mask and query() filtering.
+
+  Steps
+Load train.csv from the NYC Taxi dataset.
+Create a boolean mask: trip_duration > 300 AND passenger_count >= 2.
+Apply the mask with df[mask] to produce the filtered DataFrame.
+Alternatively use df.query() for the identical filter.
+Print the shape before and after filtering to confirm.
+
+  Sample Input Data  (first 8 rows shown)
+
+id
+vendor_id
+passenger_count
+trip_duration
+pickup_datetime
+id2875421
+2
+1
+455
+2016-03-14 17:24
+id2377394
+1
+1
+663
+2016-06-12 00:43
+id0801584
+2
+6
+443
+2016-01-30 22:01
+id1813257
+1
+4
+341
+2016-06-17 22:34
+id1324603
+2
+1
+1551
+2016-05-21 07:02
+id3858529
+2
+1
+2124
+2016-01-19 11:35
+id3504673
+2
+1
+429
+2016-04-06 19:32
+id2181028
+2
+1
+435
+2016-03-26 17:53
+
+  Python Code
+import pandas as pd   # Required for all tasks
+df = pd.read_csv('nyc_taxi_train.csv')
+print('Before:', df.shape)
+mask = (df['trip_duration'] > 300) & (df['passenger_count'] >= 2)
+df_filtered = df[mask]
+print('After :', df_filtered.shape)
+df_q = df.query('trip_duration > 300 and passenger_count >= 2')
+
+  Expected Output / Result
+
+id
+passenger_count
+trip_duration
+Kept?
+id0801584
+6
+443
+Yes — count>=2 & dur>300
+id1813257
+4
+341
+Yes — count>=2 & dur>300
+id2875421
+1
+455
+No — count<2
+
+Task 03  —  Slice Top-10 Rows from Netflix Titles
+
+Technique: Slicing — iloc, loc, head(), tail()
+Dataset: Netflix Movies and TV Shows
+
+SOLVED   —   Python solution provided below
+
+  Objective
+Use iloc and loc to extract specific rows and columns from the Netflix dataset, demonstrating both positional and label-based slicing methods.
+
+  Steps
+Load netflix_titles.csv into a DataFrame.
+Use .head(10) to view the first 10 rows.
+Use .iloc[5:15, 1:4] for positional row and column slicing.
+Use .loc[:, ['title','type','release_year']] for label-based column slicing.
+Use .tail(5) to inspect the last 5 records.
+
+  Sample Input Data  (first 8 rows shown)
+
+show_id
+type
+title
+director
+release_year
+rating
+s1
+Movie
+Dick Johnson Is Dead
+Kirsten Johnson
+2020
+PG-13
+s2
+TV Show
+Blood & Water
+—
+2021
+TV-MA
+s3
+TV Show
+Ganglands
+Julien Leclercq
+2021
+TV-MA
+s4
+TV Show
+Jailbirds New Orleans
+—
+2021
+TV-MA
+s5
+TV Show
+Kota Factory
+—
+2021
+TV-MA
+s6
+TV Show
+Midnight Mass
+Mike Flanagan
+2021
+TV-MA
+s7
+Movie
+My Little Pony
+Robert Cullen
+2021
+TV-Y
+s8
+Movie
+Sankofa
+Haile Gerima
+1993
+TV-MA
+
+  Python Code
+import pandas as pd   # Required for all tasks
+df = pd.read_csv('netflix_titles.csv')
+top10     = df.head(10)
+pos_slice = df.iloc[5:15, 1:4]          # rows 5-14, cols 1-3
+lbl_slice = df.loc[:, ['title','type','release_year']]
+last5     = df.tail(5)
+print(pos_slice)
+
+  Expected Output / Result
+
+show_id
+type
+title
+s6
+TV Show
+Midnight Mass
+s7
+Movie
+My Little Pony
+s8
+Movie
+Sankofa
+
+Task 04  —  Transpose Global Temperature Data
+
+Technique: Transposing — df.T / df.transpose()
+Dataset: Climate Change: Earth Surface Temperature
+
+SOLVED   —   Python solution provided below
+
+  Objective
+Pivot a wide-format temperature table (cities as rows, years as columns) into a long-format table where years become rows, using df.T.
+
+  Steps
+Load GlobalLandTemperaturesByCity.csv.
+Pivot to wide format: cities = rows, years = columns.
+Apply .T to transpose so years become rows, cities become columns.
+Reset the index and rename the index column to 'Year'.
+Print the transposed head to verify the result.
+
+  Sample Input Data  (first 8 rows shown)
+
+dt
+AverageTemperature
+City
+Country
+1900-01-01
+6.07
+Kabul
+Afghanistan
+1900-02-01
+7.48
+Kabul
+Afghanistan
+1900-01-01
+22.45
+Karachi
+Pakistan
+1900-02-01
+23.01
+Karachi
+Pakistan
+1900-01-01
+15.2
+Lahore
+Pakistan
+1900-02-01
+17.3
+Lahore
+Pakistan
+1900-01-01
+24.1
+Cairo
+Egypt
+1900-02-01
+24.8
+Cairo
+Egypt
+
+  Python Code
+import pandas as pd   # Required for all tasks
+df = pd.read_csv('GlobalLandTemperaturesByCity.csv')
+df['Year'] = pd.to_datetime(df['dt']).dt.year
+pivot = df.groupby(['Year','City'])['AverageTemperature'].mean()
+pivot = pivot.unstack('City')
+transposed = pivot.T     # cities become rows, years become columns
+print(transposed.head())
+
+  Expected Output / Result
+
+City
+1900
+1950
+2000
+2010
+Kabul
+6.07
+7.1
+7.5
+7.8
+Karachi
+22.45
+22.9
+23.1
+23.5
+Lahore
+15.2
+15.8
+16.1
+16.4
+Cairo
+24.1
+24.5
+24.8
+25.1
+
+Task 05  —  Append Two Iris DataFrames
+
+Technique: Appending — pd.concat(), reset_index()
+Dataset: Iris Species
+
+SOLVED   —   Python solution provided below
+
+  Objective
+Split the Iris dataset into Setosa and Non-Setosa subsets, then append them back together using pd.concat() and verify the row count is restored.
+
+  Steps
+Load Iris.csv into a DataFrame.
+Split into df_setosa and df_other using boolean filtering.
+Append both with pd.concat([df_setosa, df_other], ignore_index=True).
+Confirm total rows equal the original row count.
+Check there are no duplicate index values.
+
+  Sample Input Data  (first 8 rows shown)
+
+Id
+SepalLengthCm
+SepalWidthCm
+PetalLengthCm
+PetalWidthCm
+Species
+1
+5.1
+3.5
+1.4
+0.2
+Iris-setosa
+2
+4.9
+3
+1.4
+0.2
+Iris-setosa
+3
+4.7
+3.2
+1.3
+0.2
+Iris-setosa
+51
+7
+3.2
+4.7
+1.4
+Iris-versicolor
+52
+6.4
+3.2
+4.5
+1.5
+Iris-versicolor
+101
+6.3
+3.3
+6
+2.5
+Iris-virginica
+102
+5.8
+2.7
+5.1
+1.9
+Iris-virginica
+103
+7.1
+3
+5.9
+2.1
+Iris-virginica
+
+  Python Code
+import pandas as pd   # Required for all tasks
+df = pd.read_csv('Iris.csv')
+df_setosa = df[df['Species'] == 'Iris-setosa']
+df_other  = df[df['Species'] != 'Iris-setosa']
+df_combined = pd.concat([df_setosa, df_other], ignore_index=True)
+assert len(df_combined) == len(df), 'Row count mismatch!'
+print(df_combined['Species'].value_counts())
+
+  Expected Output / Result
+
+Species
+Count
+% of Total
+Iris-setosa
+50
+33.3%
+Iris-versicolor
+50
+33.3%
+Iris-virginica
+50
+33.3%
+TOTAL
+150
+100%
+
+Task 06  —  Truncate Spotify Songs by Release Year
+
+Technique: Truncating — date filter + iloc truncation
+Dataset: Spotify Tracks DB
+
+SOLVED   —   Python solution provided below
+
+  Objective
+Keep only Spotify tracks released between 2010 and 2020, then further truncate to the top 100 rows by popularity, showing how to combine time-based and size-based truncation.
+
+  Steps
+Load spotify_tracks.csv into a DataFrame.
+Parse the 'release_date' column to datetime and extract the year.
+Filter rows where year is between 2010 and 2020.
+Sort by 'popularity' descending.
+Truncate to the top 100 rows using .iloc[:100].
+
+  Sample Input Data  (first 8 rows shown)
+
+id
+name
+artists
+release_date
+popularity
+duration_ms
+4JehYe
+Blinding Lights
+The Weeknd
+2019-11-29
+87
+200040
+0VjIjW
+Watermelon Sugar
+Harry Styles
+2019-12-13
+85
+174000
+6UelLq
+Rockstar
+DaBaby
+2019-10-25
+83
+181560
+7ytR5p
+death bed
+Powfu
+2020-02-08
+80
+173333
+1zi7xx
+ROCKSTAR
+DaBaby ft R. Jack
+2020-07-17
+95
+237867
+0pqnGH
+Savage
+Megan T. Stallion
+2020-03-07
+84
+210320
+748dZH
+Circles
+Post Malone
+2019-08-30
+82
+214200
+7qiZfU
+Shape of You
+Ed Sheeran
+2017-01-06
+84
+233712
+
+  Python Code
+import pandas as pd   # Required for all tasks
+df = pd.read_csv('spotify_tracks.csv')
+df['year'] = pd.to_datetime(df['release_date'], errors='coerce').dt.year
+df_decade = df[(df['year'] >= 2010) & (df['year'] <= 2020)]
+df_sorted = df_decade.sort_values('popularity', ascending=False)
+df_top100 = df_sorted.iloc[:100]     # truncate to top 100
+print(df_top100[['name','artists','year','popularity']].head(10))
+
+  Expected Output / Result
+
+name
+artists
+year
+popularity
+ROCKSTAR
+DaBaby
+2020
+95
+Blinding Lights
+The Weeknd
+2019
+87
+Watermelon Sugar
+Harry Styles
+2019
+85
+Shape of You
+Ed Sheeran
+2017
+84
+
+Task 07  —  Sort & Filter World Happiness Scores
+
+Technique: Chained Sort + Filter — method chaining
+Dataset: World Happiness Report
+
+SOLVED   —   Python solution provided below
+
+  Objective
+From the World Happiness dataset, filter countries with a Happiness Score above 6.5, then sort them by GDP per capita descending to identify the wealthiest happy nations.
+
+  Steps
+Load 2019.csv from the World Happiness Report.
+Filter rows where 'Score' > 6.5.
+Sort by 'GDP per capita' descending.
+Chain both operations in one line using .query().sort_values().
+Display the top 10 results.
+
+  Sample Input Data  (first 8 rows shown)
+
+Rank
+Country
+Score
+GDP per capita
+Social support
+Healthy life
+1
+Finland
+7.769
+1.34
+1.587
+0.986
+2
+Denmark
+7.6
+1.383
+1.573
+0.996
+3
+Norway
+7.554
+1.488
+1.582
+1.028
+4
+Iceland
+7.494
+1.38
+1.624
+1.026
+5
+Netherlands
+7.488
+1.396
+1.522
+0.999
+6
+Switzerland
+7.48
+1.452
+1.526
+1.052
+7
+Sweden
+7.343
+1.387
+1.487
+1.009
+8
+New Zealand
+7.307
+1.303
+1.557
+1.026
+
+  Python Code
+import pandas as pd   # Required for all tasks
+df = pd.read_csv('world_happiness_2019.csv')
+result = (df
+          .query('Score > 6.5')
+          .sort_values('GDP per capita', ascending=False)
+          [['Country or region','Score','GDP per capita']]
+         )
+print(result.head(10))
+
+  Expected Output / Result
+
+Country
+Score
+GDP per capita
+Norway
+7.554
+1.488
+Switzerland
+7.48
+1.452
+Netherlands
+7.488
+1.396
+Denmark
+7.6
+1.383
+Sweden
+7.343
+1.387
+
+Task 08  —  Group & Aggregate E-Commerce Sales
+
+Technique: GroupBy + Aggregation — groupby().agg()
+Dataset: E-Commerce Sales Dataset
+
+SOLVED   —   Python solution provided below
+
+  Objective
+Aggregate the UK e-commerce data by Country to find total revenue, number of orders, and average unit price per country using groupby().agg().
+
+  Steps
+Load data.csv (E-Commerce dataset).
+Compute Revenue = Quantity x UnitPrice as a new column.
+Group by 'Country' using .groupby().
+Aggregate: sum(Revenue), count(InvoiceNo), mean(UnitPrice).
+Sort by total revenue descending and display top 10.
+
+  Sample Input Data  (first 8 rows shown)
+
+InvoiceNo
+StockCode
+Quantity
+UnitPrice
+CustomerID
+Country
+536365
+85123A
+6
+2.55
+17850
+United Kingdom
+536365
+71053
+6
+3.39
+17850
+United Kingdom
+536366
+22633
+6
+1.85
+17850
+United Kingdom
+536367
+84879
+32
+1.69
+13047
+United Kingdom
+536368
+22960
+6
+4.25
+13047
+United Kingdom
+536370
+22728
+3
+3.75
+12583
+France
+536371
+22086
+80
+2.55
+12583
+France
+536372
+22728
+3
+3.75
+14031
+Germany
+
+  Python Code
+import pandas as pd   # Required for all tasks
+df = pd.read_csv('ecommerce_data.csv', encoding='ISO-8859-1')
+df['Revenue'] = df['Quantity'] * df['UnitPrice']
+summary = df.groupby('Country').agg(
+    TotalRevenue = ('Revenue',   'sum'),
+    NumOrders    = ('InvoiceNo', 'nunique'),
+    AvgPrice     = ('UnitPrice', 'mean'),
+).sort_values('TotalRevenue', ascending=False)
+print(summary.head(10))
+
+  Expected Output / Result
+
+Country
+TotalRevenue
+NumOrders
+AvgPrice
+United Kingdom
+8,187,806
+16
+2.89
+Netherlands
+284,661
+427
+3.1
+EIRE
+263,277
+360
+2.95
+Germany
+221,698
+602
+2.84
+
+Task 09  —  Pivot COVID-19 Cases by Country
+
+Technique: Pivot Table — pd.pivot_table()
+Dataset: COVID-19 Dataset
+
+SOLVED   —   Python solution provided below
+
+  Objective
+Create a pivot table from the COVID-19 dataset showing total Confirmed, Deaths, and Recovered per Country/Region, then add a Case Fatality Rate column.
+
+  Steps
+Load covid_19_clean_complete.csv.
+Group to get the latest cumulative totals per country.
+Use pd.pivot_table() with Country as index.
+Add a CFR% column: Deaths / Confirmed * 100.
+Sort by Confirmed descending and display top 10.
+
+  Sample Input Data  (first 8 rows shown)
+
+Date
+Country/Region
+Confirmed
+Deaths
+Recovered
+2020-07-27
+US
+4290259
+148011
+1325804
+2020-07-27
+Brazil
+2419091
+87004
+1673220
+2020-07-27
+India
+1480073
+33425
+951166
+2020-07-27
+Russia
+823515
+13504
+608767
+2020-07-27
+South Africa
+459761
+7257
+272710
+2020-07-27
+Mexico
+395489
+44022
+257985
+2020-07-27
+Peru
+389717
+18418
+274488
+2020-07-27
+Chile
+347923
+9187
+319358
+
+  Python Code
+import pandas as pd   # Required for all tasks
+df = pd.read_csv('covid_19_clean_complete.csv')
+pivot = pd.pivot_table(df,
+    values=['Confirmed','Deaths','Recovered'],
+    index='Country/Region', aggfunc='max')
+pivot['CFR%'] = (pivot['Deaths'] / pivot['Confirmed'] * 100).round(2)
+print(pivot.sort_values('Confirmed', ascending=False).head(10))
+
+  Expected Output / Result
+
+Country
+Confirmed
+Deaths
+Recovered
+CFR%
+US
+4290259
+148011
+1325804
+3.45%
+Brazil
+2419091
+87004
+1673220
+3.60%
+India
+1480073
+33425
+951166
+2.26%
+Russia
+823515
+13504
+608767
+1.64%
+
+Task 10  —  Reshape & Melt Billboard Hot-100
+
+Technique: Melt / Wide-to-Long — pd.melt()
+Dataset: Billboard Hot-100 Songs
+
+SOLVED   —   Python solution provided below
+
+  Objective
+Convert a wide-format Billboard table (weeks as columns) into a long-format table (one row per song-week) using pd.melt(), then filter for songs that charted in the top 10.
+
+  Steps
+Load charts.csv from the Billboard dataset.
+Identify the week columns (week-1 through week-76).
+Use pd.melt() with id_vars=['song','artist'] and value_vars=week_cols.
+Rename 'variable' to 'week' and 'value' to 'rank'.
+Filter where rank <= 10 to see top-10 chart appearances.
+
+  Sample Input Data  (first 8 rows shown)
+
+song
+artist
+week-1
+week-2
+week-3
+week-4
+Blinding Lights
+The Weeknd
+4
+2
+1
+1
+Watermelon Sugar
+Harry Styles
+18
+12
+8
+5
+Rockstar
+DaBaby
+—
+1
+1
+2
+Savage
+Megan T. Stallion
+—
+—
+3
+2
+death bed
+Powfu
+32
+25
+18
+12
+Shape of You
+Ed Sheeran
+1
+1
+1
+2
+Circles
+Post Malone
+—
+5
+4
+4
+Mood
+24kGoldn
+15
+10
+7
+4
+
+  Python Code
+import pandas as pd   # Required for all tasks
+df = pd.read_csv('charts.csv')
+week_cols = [c for c in df.columns if c.startswith('week')]
+df_long = pd.melt(df,
+    id_vars=['song','artist'],
+    value_vars=week_cols,
+    var_name='week',
+    value_name='rank')
+df_top10 = df_long.dropna().query('rank <= 10')
+print(df_top10.sort_values('rank').head(10))
+
+  Expected Output / Result
+
+song
+artist
+week
+rank
+Blinding Lights
+The Weeknd
+week-3
+1
+Rockstar
+DaBaby
+week-2
+1
+Shape of You
+Ed Sheeran
+week-1
+1
+Watermelon Sugar
+Harry Styles
+week-4
+5
+
+Task 11  —  Multi-Level Sort of Flight On-Time Data
+
+Technique: Multi-key Sort — sort_values() with multiple keys
+Dataset: Airlines Delay Dataset
+
+UNSOLVED   —   Complete the code challenge below
+
+  Objective
+Sort the Airlines Delay dataset by 3 keys: UniqueCarrier (A to Z), then Month (1 to 12), then ArrDelay (largest first) to identify the most delayed flights per airline per month.
+
+  Steps
+Load DelayedFlights.csv into a DataFrame.
+Drop rows where ArrDelay is NaN.
+Sort by ['UniqueCarrier', 'Month', 'ArrDelay'] with ascending=[True, True, False].
+Select columns: UniqueCarrier, Month, FlightNum, ArrDelay, Origin, Dest.
+Export the result to sorted_flights.xlsx.
+
+  Sample Input Data  (first 8 rows shown)
+
+Year
+Month
+UniqueCarrier
+FlightNum
+Origin
+Dest
+ArrDelay
+2008
+1
+AA
+335
+JFK
+LAX
+25
+2008
+1
+AA
+449
+JFK
+ORD
+-10
+2008
+1
+DL
+717
+ATL
+JFK
+180
+2008
+2
+AA
+335
+JFK
+LAX
+45
+2008
+1
+UA
+980
+ORD
+DEN
+0
+2008
+3
+DL
+717
+ATL
+JFK
+20
+2008
+2
+UA
+245
+SFO
+ORD
+90
+2008
+1
+WN
+100
+DAL
+HOU
+NaN
+
+  Python Code
+import pandas as pd   # Required for all tasks
+df = pd.read_csv('DelayedFlights.csv')
+# TODO: Drop rows where ArrDelay is NaN
+# TODO: Sort by UniqueCarrier ASC, Month ASC, ArrDelay DESC
+# TODO: Select relevant columns
+# TODO: Export top 500 rows to sorted_flights.xlsx
+
+  Your Challenge — Write the Solution Below
+CHALLENGE: Write the complete Python code to sort the DelayedFlights dataset by 3 keys: UniqueCarrier (A to Z), Month (1 to 12), ArrDelay (DESC). Then export only the top 500 rows to sorted_flights.xlsx.
+Hint: sort_values(['col1','col2','col3'], ascending=[True, True, False])
+
+
+
+
+
+
+
+
+
+Task 12  —  Filter & Slice Pokemon Stats
+
+Technique: Filter + iloc Slice — combined operations
+Dataset: The Complete Pokemon Dataset
+
+UNSOLVED   —   Complete the code challenge below
+
+  Objective
+Filter Pokemon that are Legendary AND have Attack > 100, then slice the resulting DataFrame to show only specific columns using .loc[] and display the top 10 by total stats.
+
+  Steps
+Load pokemon.csv into a DataFrame.
+Filter: is_legendary == 1 AND attack > 100.
+Use .loc[] to select columns: name, type1, attack, defense, sp_attack, total.
+Use .iloc[:10] to show only the first 10 results.
+Sort by total stats descending before slicing.
+
+  Sample Input Data  (first 8 rows shown)
+
+name
+type1
+hp
+attack
+defense
+sp_attack
+total
+is_legendary
+Bulbasaur
+grass
+45
+49
+49
+65
+318
+0
+Charizard
+fire
+78
+84
+78
+109
+534
+0
+Mewtwo
+psychic
+106
+110
+90
+154
+680
+1
+Rayquaza
+dragon
+105
+150
+90
+150
+680
+1
+Arceus
+normal
+120
+120
+120
+120
+720
+1
+Kyogre
+water
+100
+100
+90
+150
+670
+1
+Groudon
+ground
+100
+150
+140
+100
+670
+1
+Pikachu
+electric
+35
+55
+40
+50
+320
+0
+
+  Python Code
+import pandas as pd   # Required for all tasks
+df = pd.read_csv('pokemon.csv')
+# TODO: Create boolean mask for Legendary AND Attack > 100
+# TODO: Apply mask and select columns with .loc[]
+# TODO: Sort by 'total' descending
+# TODO: Slice to top 10 with .iloc[:10]
+# TODO: Print the result
+
+  Your Challenge — Write the Solution Below
+CHALLENGE: Filter Pokemon where is_legendary == 1 AND attack > 100. Then use .loc[] to select [name, type1, attack, defense, sp_attack, total]. Finally .iloc[:10] to get the top 10 after sorting by 'total' descending. Expected: roughly 15-20 legendary Pokemon will meet the criteria.
+
+
+
+
+
+
+
+
+
+Task 13  —  Append & Deduplicate Movie Ratings
+
+Technique: Concat + drop_duplicates — data consolidation
+Dataset: MovieLens 20M Dataset
+
+UNSOLVED   —   Complete the code challenge below
+
+  Objective
+Simulate receiving two batches of ratings CSV files. Append them with pd.concat(), then remove duplicate userId-movieId pairs keeping the most recent rating, using drop_duplicates().
+
+  Steps
+Load ratings_batch1.csv and ratings_batch2.csv (or split ratings.csv at row 10M).
+Concatenate both DataFrames with pd.concat([b1, b2], ignore_index=True).
+Sort by 'timestamp' descending so most recent comes first.
+Drop duplicates on ['userId','movieId'], keep='first' (keeps most recent).
+Compare row counts: original total vs. deduplicated.
+
+  Sample Input Data  (first 8 rows shown)
+
+userId
+movieId
+rating
+timestamp
+1
+31
+2.5
+1260759144
+1
+1029
+3
+1260759179
+1
+1061
+3
+1260759182
+1
+31
+4
+1260761111
+2
+10
+4
+835355493
+2
+17
+5
+835355681
+2
+10
+3.5
+835360000
+3
+60
+3
+964980868
+
+  Python Code
+import pandas as pd   # Required for all tasks
+df1 = pd.read_csv('ratings_batch1.csv')
+df2 = pd.read_csv('ratings_batch2.csv')
+# TODO: Concatenate df1 and df2 with ignore_index=True
+# TODO: Sort by timestamp descending
+# TODO: Drop duplicates on userId + movieId, keep='first'
+# TODO: Print before/after row counts
+
+  Your Challenge — Write the Solution Below
+CHALLENGE: Concatenate two rating batches (split ratings.csv at row 10M). After concat you should have ~20M rows. After deduplication (keep most recent timestamp per userId-movieId pair), count how many rows remain. Print: 'Removed X duplicates, kept Y unique ratings'.
+
+
+
+
+
+
+
+
+
+Task 14  —  Transpose & Rename Stock Prices
+
+Technique: Transpose + rename — df.T and df.rename()
+Dataset: S&P 500 Stock Data
+
+UNSOLVED   —   Complete the code challenge below
+
+  Objective
+Load the S&P 500 all_stocks_5yr.csv, pivot so each stock is a column and dates are the index (wide format), then transpose so each date is a column and stocks are the rows.
+
+  Steps
+Load all_stocks_5yr.csv into a DataFrame.
+Pivot to wide format: index='date', columns='Name', values='close'.
+Apply .T to get stocks as rows, dates as columns.
+Rename the index to 'Stock' using df.index.name = 'Stock'.
+Show only the first 5 stocks and first 5 date columns with .iloc[:5, :5].
+
+  Sample Input Data  (first 8 rows shown)
+
+date
+open
+high
+low
+close
+volume
+Name
+2013-02-08
+45.07
+45.35
+45
+45.08
+1824755
+A
+2013-02-11
+45.17
+45.18
+44.45
+44.6
+2915405
+A
+2013-02-08
+67.7
+68.31
+67.6
+67.85
+14060195
+AAL
+2013-02-11
+68
+68.32
+67.25
+68
+13316522
+AAL
+2013-02-08
+40.01
+40.25
+39.75
+40
+2013442
+AAPL
+2013-02-11
+40.12
+40.3
+39.9
+40.1
+1900000
+AAPL
+2013-02-08
+22.3
+22.58
+22.21
+22.5
+3445670
+ABBV
+2013-02-11
+22.55
+22.7
+22.4
+22.65
+2987420
+ABBV
+
+  Python Code
+import pandas as pd   # Required for all tasks
+df = pd.read_csv('all_stocks_5yr.csv')
+# TODO: Pivot to wide format (date x stock close prices)
+# TODO: Transpose so stocks = rows, dates = columns
+# TODO: Set df.index.name = 'Stock'
+# TODO: Print .iloc[:5, :5] — first 5 stocks x first 5 dates
+
+  Your Challenge — Write the Solution Below
+CHALLENGE: After pivoting to wide and transposing, the result should have ~505 stock rows and ~1259 date columns. Use df.iloc[:5, :5] to print a 5x5 preview. Then calculate the mean closing price per stock across all dates and show the top 10 highest-average stocks.
+
+
+
+
+
+
+
+
+
+Task 15  —  Truncate & Export HR Employee Data
+
+Technique: Truncate + to_excel — selective column export
+Dataset: IBM HR Analytics Employee Attrition
+
+UNSOLVED   —   Complete the code challenge below
+
+  Objective
+From the IBM HR dataset, keep only employees with JobSatisfaction >= 3 AND MonthlyIncome > 5000. Then truncate to 20 columns of your choosing and export with a styled header row.
+
+  Steps
+Load WA_Fn-UseC_-HR-Employee-Attrition.csv.
+Filter: JobSatisfaction >= 3 AND MonthlyIncome > 5000.
+Define a list of 20 most relevant columns to keep.
+Export to hr_filtered.xlsx using df.to_excel().
+BONUS: Use openpyxl to add bold, blue fill and white text to the header row.
+
+  Sample Input Data  (first 8 rows shown)
+
+Age
+Attrition
+Department
+Education
+JobSatisfaction
+MonthlyIncome
+YearsAtCompany
+41
+Yes
+Sales
+2
+4
+5993
+6
+49
+No
+R&D
+1
+2
+5130
+10
+37
+Yes
+R&D
+2
+3
+2090
+0
+33
+No
+R&D
+4
+3
+2909
+8
+27
+No
+R&D
+1
+4
+3468
+2
+32
+No
+R&D
+2
+4
+3068
+7
+59
+No
+R&D
+3
+1
+2670
+1
+30
+No
+Sales
+1
+4
+2693
+1
+
+  Python Code
+import pandas as pd   # Required for all tasks
+df = pd.read_csv('WA_Fn-UseC_-HR-Employee-Attrition.csv')
+# TODO: Filter by JobSatisfaction >= 3 AND MonthlyIncome > 5000
+# TODO: Define a list of 20 columns to keep
+# TODO: Export to hr_filtered.xlsx with index=False
+# BONUS TODO: Style the header with openpyxl
+#   bold + fill(2E75B6) + white text + auto column widths
+
+  Your Challenge — Write the Solution Below
+CHALLENGE: Filter the HR dataset for high-satisfaction, well-paid employees. After filtering you should have roughly 350-400 rows. Export to hr_filtered.xlsx, then use openpyxl to: (1) bold the header row, (2) set header background to blue (2E75B6), (3) auto-fit column widths. Print the final shape: (rows, cols).
+
+
+
+
+
+
+
+
+
+Quick Reference — Pandas Data Organisation Methods
+
+Method
+Pandas Syntax
+Notes
+Sort (single key)
+df.sort_values('col')
+ascending=True/False
+Sort (multi-key)
+df.sort_values(['c1','c2'], ascending=[T,F])
+Different direction per key
+Filter (mask)
+df[df['col'] > value]
+Boolean array indexing
+Filter (query)
+df.query('col > value and col2 == x')
+SQL-like string syntax
+Slice rows (pos)
+df.iloc[start:end]
+Integer-based, exclusive end
+Slice cols (label)
+df.loc[:, ['c1','c2']]
+Label-based selection
+Transpose
+df.T  or  df.transpose()
+Swaps rows and columns
+Append / Concat
+pd.concat([df1, df2], ignore_index=True)
+Stack rows vertically
+Truncate (rows)
+df.iloc[:N]  or  df.head(N)
+Keep first N rows
+Truncate (cols)
+df[col_list]  or  df.drop(cols, axis=1)
+Remove unwanted columns
+GroupBy + Agg
+df.groupby('col').agg({...})
+Named aggregation
+Pivot Table
+pd.pivot_table(df, values=, index=, columns=)
+Like Excel pivot
+Melt
+pd.melt(df, id_vars=, value_vars=)
+Unpivot columns to rows
+Deduplicate
+df.drop_duplicates(subset=['c1'], keep='first')
+keep: first/last/False
+Rename columns
+df.rename(columns={'old':'new'})
+Or df.columns = [list]
+Reset index
+df.reset_index(drop=True)
+Fixes index after filter/sort
+Export to Excel
+df.to_excel('file.xlsx', index=False)
+Requires openpyxl

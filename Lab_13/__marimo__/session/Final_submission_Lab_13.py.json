@@ -1,0 +1,413 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.23.8",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "5ddcdb201db41852e4840503fc5b5d22",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "64f1f90ba50d8310d93f31364ebb57ae",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"tasks-for-lab-13\">Tasks for Lab 13</h1></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "8490ba5294448c287ca0e5054bf56f69",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"task-1-load-the-superstore-dataset-into-python\"><strong>Task 1: Load the Superstore dataset into Python</strong></h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "8750479587615dd381fdf7ba7afdc2e0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "2d62b29eb90b12281f2823ff8d7138a5",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"task-2-display-total-rows-total-columns-and-column-names\">Task 2 Display total rows, total columns, and column names.</h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "2972abd550d04efa15c191d6eba09fff",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "[9994, 21]"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "0ae6ebcd368611643381fd500ed1b315",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='Xref-0' random-id='992dcf15-c5c1-333a-cc38-e614a648aea8'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;Row ID&#92;&quot;:1,&#92;&quot;Order ID&#92;&quot;:&#92;&quot;CA-2016-152156&#92;&quot;,&#92;&quot;Order Date&#92;&quot;:&#92;&quot;11/8/2016&#92;&quot;,&#92;&quot;Ship Date&#92;&quot;:&#92;&quot;11/11/2016&#92;&quot;,&#92;&quot;Ship Mode&#92;&quot;:&#92;&quot;Second Class&#92;&quot;,&#92;&quot;Customer ID&#92;&quot;:&#92;&quot;CG-12520&#92;&quot;,&#92;&quot;Customer Name&#92;&quot;:&#92;&quot;Claire Gute&#92;&quot;,&#92;&quot;Segment&#92;&quot;:&#92;&quot;Consumer&#92;&quot;,&#92;&quot;Country&#92;&quot;:&#92;&quot;United States&#92;&quot;,&#92;&quot;City&#92;&quot;:&#92;&quot;Henderson&#92;&quot;,&#92;&quot;State&#92;&quot;:&#92;&quot;Kentucky&#92;&quot;,&#92;&quot;Postal Code&#92;&quot;:42420,&#92;&quot;Region&#92;&quot;:&#92;&quot;South&#92;&quot;,&#92;&quot;Product ID&#92;&quot;:&#92;&quot;FUR-BO-10001798&#92;&quot;,&#92;&quot;Category&#92;&quot;:&#92;&quot;Furniture&#92;&quot;,&#92;&quot;Sub-Category&#92;&quot;:&#92;&quot;Bookcases&#92;&quot;,&#92;&quot;Product Name&#92;&quot;:&#92;&quot;Bush Somerset Collection Bookcase&#92;&quot;,&#92;&quot;Sales&#92;&quot;:261.96,&#92;&quot;Quantity&#92;&quot;:2,&#92;&quot;Discount&#92;&quot;:0.0,&#92;&quot;Profit&#92;&quot;:41.9136},{&#92;&quot;Row ID&#92;&quot;:2,&#92;&quot;Order ID&#92;&quot;:&#92;&quot;CA-2016-152156&#92;&quot;,&#92;&quot;Order Date&#92;&quot;:&#92;&quot;11/8/2016&#92;&quot;,&#92;&quot;Ship Date&#92;&quot;:&#92;&quot;11/11/2016&#92;&quot;,&#92;&quot;Ship Mode&#92;&quot;:&#92;&quot;Second Class&#92;&quot;,&#92;&quot;Customer ID&#92;&quot;:&#92;&quot;CG-12520&#92;&quot;,&#92;&quot;Customer Name&#92;&quot;:&#92;&quot;Claire Gute&#92;&quot;,&#92;&quot;Segment&#92;&quot;:&#92;&quot;Consumer&#92;&quot;,&#92;&quot;Country&#92;&quot;:&#92;&quot;United States&#92;&quot;,&#92;&quot;City&#92;&quot;:&#92;&quot;Henderson&#92;&quot;,&#92;&quot;State&#92;&quot;:&#92;&quot;Kentucky&#92;&quot;,&#92;&quot;Postal Code&#92;&quot;:42420,&#92;&quot;Region&#92;&quot;:&#92;&quot;South&#92;&quot;,&#92;&quot;Product ID&#92;&quot;:&#92;&quot;FUR-CH-10000454&#92;&quot;,&#92;&quot;Category&#92;&quot;:&#92;&quot;Furniture&#92;&quot;,&#92;&quot;Sub-Category&#92;&quot;:&#92;&quot;Chairs&#92;&quot;,&#92;&quot;Product Name&#92;&quot;:&#92;&quot;Hon Deluxe Fabric Upholstered Stacking Chairs, Rounded Back&#92;&quot;,&#92;&quot;Sales&#92;&quot;:731.94,&#92;&quot;Quantity&#92;&quot;:3,&#92;&quot;Discount&#92;&quot;:0.0,&#92;&quot;Profit&#92;&quot;:219.582},{&#92;&quot;Row ID&#92;&quot;:3,&#92;&quot;Order ID&#92;&quot;:&#92;&quot;CA-2016-138688&#92;&quot;,&#92;&quot;Order Date&#92;&quot;:&#92;&quot;6/12/2016&#92;&quot;,&#92;&quot;Ship Date&#92;&quot;:&#92;&quot;6/16/2016&#92;&quot;,&#92;&quot;Ship Mode&#92;&quot;:&#92;&quot;Second Class&#92;&quot;,&#92;&quot;Customer ID&#92;&quot;:&#92;&quot;DV-13045&#92;&quot;,&#92;&quot;Customer Name&#92;&quot;:&#92;&quot;Darrin Van Huff&#92;&quot;,&#92;&quot;Segment&#92;&quot;:&#92;&quot;Corporate&#92;&quot;,&#92;&quot;Country&#92;&quot;:&#92;&quot;United States&#92;&quot;,&#92;&quot;City&#92;&quot;:&#92;&quot;Los Angeles&#92;&quot;,&#92;&quot;State&#92;&quot;:&#92;&quot;California&#92;&quot;,&#92;&quot;Postal Code&#92;&quot;:90036,&#92;&quot;Region&#92;&quot;:&#92;&quot;West&#92;&quot;,&#92;&quot;Product ID&#92;&quot;:&#92;&quot;OFF-LA-10000240&#92;&quot;,&#92;&quot;Category&#92;&quot;:&#92;&quot;Office Supplies&#92;&quot;,&#92;&quot;Sub-Category&#92;&quot;:&#92;&quot;Labels&#92;&quot;,&#92;&quot;Product Name&#92;&quot;:&#92;&quot;Self-Adhesive Address Labels for Typewriters by Universal&#92;&quot;,&#92;&quot;Sales&#92;&quot;:14.62,&#92;&quot;Quantity&#92;&quot;:2,&#92;&quot;Discount&#92;&quot;:0.0,&#92;&quot;Profit&#92;&quot;:6.8714},{&#92;&quot;Row ID&#92;&quot;:4,&#92;&quot;Order ID&#92;&quot;:&#92;&quot;US-2015-108966&#92;&quot;,&#92;&quot;Order Date&#92;&quot;:&#92;&quot;10/11/2015&#92;&quot;,&#92;&quot;Ship Date&#92;&quot;:&#92;&quot;10/18/2015&#92;&quot;,&#92;&quot;Ship Mode&#92;&quot;:&#92;&quot;Standard Class&#92;&quot;,&#92;&quot;Customer ID&#92;&quot;:&#92;&quot;SO-20335&#92;&quot;,&#92;&quot;Customer Name&#92;&quot;:&#92;&quot;Sean O&#x27;Donnell&#92;&quot;,&#92;&quot;Segment&#92;&quot;:&#92;&quot;Consumer&#92;&quot;,&#92;&quot;Country&#92;&quot;:&#92;&quot;United States&#92;&quot;,&#92;&quot;City&#92;&quot;:&#92;&quot;Fort Lauderdale&#92;&quot;,&#92;&quot;State&#92;&quot;:&#92;&quot;Florida&#92;&quot;,&#92;&quot;Postal Code&#92;&quot;:33311,&#92;&quot;Region&#92;&quot;:&#92;&quot;South&#92;&quot;,&#92;&quot;Product ID&#92;&quot;:&#92;&quot;FUR-TA-10000577&#92;&quot;,&#92;&quot;Category&#92;&quot;:&#92;&quot;Furniture&#92;&quot;,&#92;&quot;Sub-Category&#92;&quot;:&#92;&quot;Tables&#92;&quot;,&#92;&quot;Product Name&#92;&quot;:&#92;&quot;Bretford CR4500 Series Slim Rectangular Table&#92;&quot;,&#92;&quot;Sales&#92;&quot;:957.5775,&#92;&quot;Quantity&#92;&quot;:5,&#92;&quot;Discount&#92;&quot;:0.45,&#92;&quot;Profit&#92;&quot;:-383.031},{&#92;&quot;Row ID&#92;&quot;:5,&#92;&quot;Order ID&#92;&quot;:&#92;&quot;US-2015-108966&#92;&quot;,&#92;&quot;Order Date&#92;&quot;:&#92;&quot;10/11/2015&#92;&quot;,&#92;&quot;Ship Date&#92;&quot;:&#92;&quot;10/18/2015&#92;&quot;,&#92;&quot;Ship Mode&#92;&quot;:&#92;&quot;Standard Class&#92;&quot;,&#92;&quot;Customer ID&#92;&quot;:&#92;&quot;SO-20335&#92;&quot;,&#92;&quot;Customer Name&#92;&quot;:&#92;&quot;Sean O&#x27;Donnell&#92;&quot;,&#92;&quot;Segment&#92;&quot;:&#92;&quot;Consumer&#92;&quot;,&#92;&quot;Country&#92;&quot;:&#92;&quot;United States&#92;&quot;,&#92;&quot;City&#92;&quot;:&#92;&quot;Fort Lauderdale&#92;&quot;,&#92;&quot;State&#92;&quot;:&#92;&quot;Florida&#92;&quot;,&#92;&quot;Postal Code&#92;&quot;:33311,&#92;&quot;Region&#92;&quot;:&#92;&quot;South&#92;&quot;,&#92;&quot;Product ID&#92;&quot;:&#92;&quot;OFF-ST-10000760&#92;&quot;,&#92;&quot;Category&#92;&quot;:&#92;&quot;Office Supplies&#92;&quot;,&#92;&quot;Sub-Category&#92;&quot;:&#92;&quot;Storage&#92;&quot;,&#92;&quot;Product Name&#92;&quot;:&#92;&quot;Eldon Fold &#x27;N Roll Cart System&#92;&quot;,&#92;&quot;Sales&#92;&quot;:22.368,&#92;&quot;Quantity&#92;&quot;:2,&#92;&quot;Discount&#92;&quot;:0.2,&#92;&quot;Profit&#92;&quot;:2.5164},{&#92;&quot;Row ID&#92;&quot;:6,&#92;&quot;Order ID&#92;&quot;:&#92;&quot;CA-2014-115812&#92;&quot;,&#92;&quot;Order Date&#92;&quot;:&#92;&quot;6/9/2014&#92;&quot;,&#92;&quot;Ship Date&#92;&quot;:&#92;&quot;6/14/2014&#92;&quot;,&#92;&quot;Ship Mode&#92;&quot;:&#92;&quot;Standard Class&#92;&quot;,&#92;&quot;Customer ID&#92;&quot;:&#92;&quot;BH-11710&#92;&quot;,&#92;&quot;Customer Name&#92;&quot;:&#92;&quot;Brosina Hoffman&#92;&quot;,&#92;&quot;Segment&#92;&quot;:&#92;&quot;Consumer&#92;&quot;,&#92;&quot;Country&#92;&quot;:&#92;&quot;United States&#92;&quot;,&#92;&quot;City&#92;&quot;:&#92;&quot;Los Angeles&#92;&quot;,&#92;&quot;State&#92;&quot;:&#92;&quot;California&#92;&quot;,&#92;&quot;Postal Code&#92;&quot;:90032,&#92;&quot;Region&#92;&quot;:&#92;&quot;West&#92;&quot;,&#92;&quot;Product ID&#92;&quot;:&#92;&quot;FUR-FU-10001487&#92;&quot;,&#92;&quot;Category&#92;&quot;:&#92;&quot;Furniture&#92;&quot;,&#92;&quot;Sub-Category&#92;&quot;:&#92;&quot;Furnishings&#92;&quot;,&#92;&quot;Product Name&#92;&quot;:&#92;&quot;Eldon Expressions Wood and Plastic Desk Accessories, Cherry Wood&#92;&quot;,&#92;&quot;Sales&#92;&quot;:48.86,&#92;&quot;Quantity&#92;&quot;:7,&#92;&quot;Discount&#92;&quot;:0.0,&#92;&quot;Profit&#92;&quot;:14.1694},{&#92;&quot;Row ID&#92;&quot;:7,&#92;&quot;Order ID&#92;&quot;:&#92;&quot;CA-2014-115812&#92;&quot;,&#92;&quot;Order Date&#92;&quot;:&#92;&quot;6/9/2014&#92;&quot;,&#92;&quot;Ship Date&#92;&quot;:&#92;&quot;6/14/2014&#92;&quot;,&#92;&quot;Ship Mode&#92;&quot;:&#92;&quot;Standard Class&#92;&quot;,&#92;&quot;Customer ID&#92;&quot;:&#92;&quot;BH-11710&#92;&quot;,&#92;&quot;Customer Name&#92;&quot;:&#92;&quot;Brosina Hoffman&#92;&quot;,&#92;&quot;Segment&#92;&quot;:&#92;&quot;Consumer&#92;&quot;,&#92;&quot;Country&#92;&quot;:&#92;&quot;United States&#92;&quot;,&#92;&quot;City&#92;&quot;:&#92;&quot;Los Angeles&#92;&quot;,&#92;&quot;State&#92;&quot;:&#92;&quot;California&#92;&quot;,&#92;&quot;Postal Code&#92;&quot;:90032,&#92;&quot;Region&#92;&quot;:&#92;&quot;West&#92;&quot;,&#92;&quot;Product ID&#92;&quot;:&#92;&quot;OFF-AR-10002833&#92;&quot;,&#92;&quot;Category&#92;&quot;:&#92;&quot;Office Supplies&#92;&quot;,&#92;&quot;Sub-Category&#92;&quot;:&#92;&quot;Art&#92;&quot;,&#92;&quot;Product Name&#92;&quot;:&#92;&quot;Newell 322&#92;&quot;,&#92;&quot;Sales&#92;&quot;:7.28,&#92;&quot;Quantity&#92;&quot;:4,&#92;&quot;Discount&#92;&quot;:0.0,&#92;&quot;Profit&#92;&quot;:1.9656},{&#92;&quot;Row ID&#92;&quot;:8,&#92;&quot;Order ID&#92;&quot;:&#92;&quot;CA-2014-115812&#92;&quot;,&#92;&quot;Order Date&#92;&quot;:&#92;&quot;6/9/2014&#92;&quot;,&#92;&quot;Ship Date&#92;&quot;:&#92;&quot;6/14/2014&#92;&quot;,&#92;&quot;Ship Mode&#92;&quot;:&#92;&quot;Standard Class&#92;&quot;,&#92;&quot;Customer ID&#92;&quot;:&#92;&quot;BH-11710&#92;&quot;,&#92;&quot;Customer Name&#92;&quot;:&#92;&quot;Brosina Hoffman&#92;&quot;,&#92;&quot;Segment&#92;&quot;:&#92;&quot;Consumer&#92;&quot;,&#92;&quot;Country&#92;&quot;:&#92;&quot;United States&#92;&quot;,&#92;&quot;City&#92;&quot;:&#92;&quot;Los Angeles&#92;&quot;,&#92;&quot;State&#92;&quot;:&#92;&quot;California&#92;&quot;,&#92;&quot;Postal Code&#92;&quot;:90032,&#92;&quot;Region&#92;&quot;:&#92;&quot;West&#92;&quot;,&#92;&quot;Product ID&#92;&quot;:&#92;&quot;TEC-PH-10002275&#92;&quot;,&#92;&quot;Category&#92;&quot;:&#92;&quot;Technology&#92;&quot;,&#92;&quot;Sub-Category&#92;&quot;:&#92;&quot;Phones&#92;&quot;,&#92;&quot;Product Name&#92;&quot;:&#92;&quot;Mitel 5320 IP Phone VoIP phone&#92;&quot;,&#92;&quot;Sales&#92;&quot;:907.152,&#92;&quot;Quantity&#92;&quot;:6,&#92;&quot;Discount&#92;&quot;:0.2,&#92;&quot;Profit&#92;&quot;:90.7152},{&#92;&quot;Row ID&#92;&quot;:9,&#92;&quot;Order ID&#92;&quot;:&#92;&quot;CA-2014-115812&#92;&quot;,&#92;&quot;Order Date&#92;&quot;:&#92;&quot;6/9/2014&#92;&quot;,&#92;&quot;Ship Date&#92;&quot;:&#92;&quot;6/14/2014&#92;&quot;,&#92;&quot;Ship Mode&#92;&quot;:&#92;&quot;Standard Class&#92;&quot;,&#92;&quot;Customer ID&#92;&quot;:&#92;&quot;BH-11710&#92;&quot;,&#92;&quot;Customer Name&#92;&quot;:&#92;&quot;Brosina Hoffman&#92;&quot;,&#92;&quot;Segment&#92;&quot;:&#92;&quot;Consumer&#92;&quot;,&#92;&quot;Country&#92;&quot;:&#92;&quot;United States&#92;&quot;,&#92;&quot;City&#92;&quot;:&#92;&quot;Los Angeles&#92;&quot;,&#92;&quot;State&#92;&quot;:&#92;&quot;California&#92;&quot;,&#92;&quot;Postal Code&#92;&quot;:90032,&#92;&quot;Region&#92;&quot;:&#92;&quot;West&#92;&quot;,&#92;&quot;Product ID&#92;&quot;:&#92;&quot;OFF-BI-10003910&#92;&quot;,&#92;&quot;Category&#92;&quot;:&#92;&quot;Office Supplies&#92;&quot;,&#92;&quot;Sub-Category&#92;&quot;:&#92;&quot;Binders&#92;&quot;,&#92;&quot;Product Name&#92;&quot;:&#92;&quot;DXL Angle-View Binders with Locking Rings by Samsill&#92;&quot;,&#92;&quot;Sales&#92;&quot;:18.504,&#92;&quot;Quantity&#92;&quot;:3,&#92;&quot;Discount&#92;&quot;:0.2,&#92;&quot;Profit&#92;&quot;:5.7825},{&#92;&quot;Row ID&#92;&quot;:10,&#92;&quot;Order ID&#92;&quot;:&#92;&quot;CA-2014-115812&#92;&quot;,&#92;&quot;Order Date&#92;&quot;:&#92;&quot;6/9/2014&#92;&quot;,&#92;&quot;Ship Date&#92;&quot;:&#92;&quot;6/14/2014&#92;&quot;,&#92;&quot;Ship Mode&#92;&quot;:&#92;&quot;Standard Class&#92;&quot;,&#92;&quot;Customer ID&#92;&quot;:&#92;&quot;BH-11710&#92;&quot;,&#92;&quot;Customer Name&#92;&quot;:&#92;&quot;Brosina Hoffman&#92;&quot;,&#92;&quot;Segment&#92;&quot;:&#92;&quot;Consumer&#92;&quot;,&#92;&quot;Country&#92;&quot;:&#92;&quot;United States&#92;&quot;,&#92;&quot;City&#92;&quot;:&#92;&quot;Los Angeles&#92;&quot;,&#92;&quot;State&#92;&quot;:&#92;&quot;California&#92;&quot;,&#92;&quot;Postal Code&#92;&quot;:90032,&#92;&quot;Region&#92;&quot;:&#92;&quot;West&#92;&quot;,&#92;&quot;Product ID&#92;&quot;:&#92;&quot;OFF-AP-10002892&#92;&quot;,&#92;&quot;Category&#92;&quot;:&#92;&quot;Office Supplies&#92;&quot;,&#92;&quot;Sub-Category&#92;&quot;:&#92;&quot;Appliances&#92;&quot;,&#92;&quot;Product Name&#92;&quot;:&#92;&quot;Belkin F5C206VTEL 6 Outlet Surge&#92;&quot;,&#92;&quot;Sales&#92;&quot;:114.9,&#92;&quot;Quantity&#92;&quot;:5,&#92;&quot;Discount&#92;&quot;:0.0,&#92;&quot;Profit&#92;&quot;:34.47}]&quot;' data-total-rows='9994' data-size-bytes='4984095' data-total-columns='21' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='[[&quot;Row ID&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;Order ID&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;Order Date&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;Ship Date&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;Ship Mode&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;Customer ID&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;Customer Name&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;Segment&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;Country&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;City&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;State&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;Postal Code&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;Region&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;Product ID&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;Category&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;Sub-Category&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;Product Name&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;Sales&quot;,[&quot;number&quot;,&quot;float64&quot;]],[&quot;Quantity&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;Discount&quot;,[&quot;number&quot;,&quot;float64&quot;]],[&quot;Profit&quot;,[&quot;number&quot;,&quot;float64&quot;]]]' data-show-filters='true' data-show-download='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "<class 'pandas.DataFrame'>\nRangeIndex: 9994 entries, 0 to 9993\nData columns (total 21 columns):\n #   Column         Non-Null Count  Dtype  \n---  ------         --------------  -----  \n 0   Row ID         9994 non-null   int64  \n 1   Order ID       9994 non-null   str    \n 2   Order Date     9994 non-null   str    \n 3   Ship Date      9994 non-null   str    \n 4   Ship Mode      9994 non-null   str    \n 5   Customer ID    9994 non-null   str    \n 6   Customer Name  9994 non-null   str    \n 7   Segment        9994 non-null   str    \n 8   Country        9994 non-null   str    \n 9   City           9994 non-null   str    \n 10  State          9994 non-null   str    \n 11  Postal Code    9994 non-null   int64  \n 12  Region         9994 non-null   str    \n 13  Product ID     9994 non-null   str    \n 14  Category       9994 non-null   str    \n 15  Sub-Category   9994 non-null   str    \n 16  Product Name   9994 non-null   str    \n 17  Sales          9994 non-null   float64\n 18  Quantity       9994 non-null   int64  \n 19  Discount       9994 non-null   float64\n 20  Profit         9994 non-null   float64\ndtypes: float64(3), int64(3), str(15)\nmemory usage: 3.3 MB\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "4061595db24a6485c328de406aa69fa7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"task-3-calculate-total-sales-revenue\">Task 3: Calculate total sales revenue.</h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "a4e0b83fdc1bd109e8961f8a24e96b35",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<pre class='text-xs'>np.float64(2297200.8603)</pre>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "47b36acea999ac57124dd1e02932bc08",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"task-4-find-average-profit-per-category\">Task 4: Find average profit per category.</h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "83e9f3514cb9c423a4ebb6d608d5e659",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='Kclp-0' random-id='fd6b717e-a6a9-0c58-acd2-eff774da21ca'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;Category&#92;&quot;:&#92;&quot;Furniture&#92;&quot;,&#92;&quot;Profit&#92;&quot;:8.699327109853842},{&#92;&quot;Category&#92;&quot;:&#92;&quot;Office Supplies&#92;&quot;,&#92;&quot;Profit&#92;&quot;:20.3270495851311},{&#92;&quot;Category&#92;&quot;:&#92;&quot;Technology&#92;&quot;,&#92;&quot;Profit&#92;&quot;:78.75200221981592}]&quot;' data-total-rows='3' data-size-bytes='151' data-total-columns='1' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='[[&quot;Profit&quot;,[&quot;number&quot;,&quot;float64&quot;]]]' data-show-filters='true' data-show-download='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[[&quot;Category&quot;,[&quot;string&quot;,&quot;str&quot;]]]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "c9979f43a355922729a1d0cc2be1b89f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='emfo-0' random-id='86e061e2-321d-5cc9-6c3d-6d03647cfc4e'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;Category&#92;&quot;:&#92;&quot;Furniture&#92;&quot;,&#92;&quot;Quantity&#92;&quot;:8028},{&#92;&quot;Category&#92;&quot;:&#92;&quot;Office Supplies&#92;&quot;,&#92;&quot;Quantity&#92;&quot;:22906},{&#92;&quot;Category&#92;&quot;:&#92;&quot;Technology&#92;&quot;,&#92;&quot;Quantity&#92;&quot;:6939}]&quot;' data-total-rows='3' data-size-bytes='132' data-total-columns='1' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='[[&quot;Quantity&quot;,[&quot;integer&quot;,&quot;int64&quot;]]]' data-show-filters='true' data-show-download='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[[&quot;Category&quot;,[&quot;string&quot;,&quot;str&quot;]]]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "4194050d5905cb1ef7df46bf3ac7051b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"_1\"></h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "d68aadf282751a3efc3553775e1ba234",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"task-5-group-data-by-region-and-calculate-total-sales-and-average-profit\">Task 5: Group data by Region and calculate Total Sales and Average Profit.</h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "iLit",
+      "code_hash": "8f38fcdf21aca63f099e50e2491a9cd4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='iLit-0' random-id='45c9ea6e-3fe1-4bc8-7730-6b6907846fa0'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;Region&#92;&quot;:&#92;&quot;Central&#92;&quot;,&#92;&quot;Sales,sum&#92;&quot;:501239.8908,&#92;&quot;Sales,mean&#92;&quot;:215.77266069737408,&#92;&quot;Profit,sum&#92;&quot;:39706.3625,&#92;&quot;Profit,mean&#92;&quot;:17.092708781747742},{&#92;&quot;Region&#92;&quot;:&#92;&quot;East&#92;&quot;,&#92;&quot;Sales,sum&#92;&quot;:678781.24,&#92;&quot;Sales,mean&#92;&quot;:238.3361095505618,&#92;&quot;Profit,sum&#92;&quot;:91522.78,&#92;&quot;Profit,mean&#92;&quot;:32.13580758426966},{&#92;&quot;Region&#92;&quot;:&#92;&quot;South&#92;&quot;,&#92;&quot;Sales,sum&#92;&quot;:391721.905,&#92;&quot;Sales,mean&#92;&quot;:241.80364506172842,&#92;&quot;Profit,sum&#92;&quot;:46749.4303,&#92;&quot;Profit,mean&#92;&quot;:28.85767302469136},{&#92;&quot;Region&#92;&quot;:&#92;&quot;West&#92;&quot;,&#92;&quot;Sales,sum&#92;&quot;:725457.8245,&#92;&quot;Sales,mean&#92;&quot;:226.49323275054635,&#92;&quot;Profit,sum&#92;&quot;:108418.4489,&#92;&quot;Profit,mean&#92;&quot;:33.84903181392445}]&quot;' data-total-rows='4' data-size-bytes='489' data-total-columns='4' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='[[&quot;Sales,sum&quot;,[&quot;number&quot;,&quot;float64&quot;]],[&quot;Sales,mean&quot;,[&quot;number&quot;,&quot;float64&quot;]],[&quot;Profit,sum&quot;,[&quot;number&quot;,&quot;float64&quot;]],[&quot;Profit,mean&quot;,[&quot;number&quot;,&quot;float64&quot;]]]' data-show-filters='true' data-show-download='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[[&quot;Region&quot;,[&quot;string&quot;,&quot;str&quot;]]]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "f91fbd9acd7d0888fc5af073c244a5ae",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"task-6-find-the-top-5-customers-by-total-purchase-amount\">Task 6: Find the top 5 customers by total purchase amount.</h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "ab6d2df7f0d8c0c849be5eac640d6e54",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='ROlb-0' random-id='6312e7ab-1472-b5e5-290a-dc2f007311d7'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;Customer Name&#92;&quot;:&#92;&quot;Sean Miller&#92;&quot;,&#92;&quot;Sales&#92;&quot;:25043.05},{&#92;&quot;Customer Name&#92;&quot;:&#92;&quot;Tamara Chand&#92;&quot;,&#92;&quot;Sales&#92;&quot;:19052.218},{&#92;&quot;Customer Name&#92;&quot;:&#92;&quot;Raymond Buch&#92;&quot;,&#92;&quot;Sales&#92;&quot;:15117.339},{&#92;&quot;Customer Name&#92;&quot;:&#92;&quot;Tom Ashbrook&#92;&quot;,&#92;&quot;Sales&#92;&quot;:14595.62},{&#92;&quot;Customer Name&#92;&quot;:&#92;&quot;Adrian Barton&#92;&quot;,&#92;&quot;Sales&#92;&quot;:14473.570999999998}]&quot;' data-total-rows='5' data-size-bytes='254' data-total-columns='1' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='[[&quot;Sales&quot;,[&quot;number&quot;,&quot;float64&quot;]]]' data-show-filters='true' data-show-download='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[[&quot;Customer Name&quot;,[&quot;string&quot;,&quot;str&quot;]]]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "qnkX",
+      "code_hash": "2d4adf0666a8ca6154d4431774c67b21",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"task-7-aggregate-sales-by-year-extract-year-from-order-date\">Task 7: Aggregate sales by Year (extract year from Order Date).</h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TqIu",
+      "code_hash": "5647add181e97a04c46d84b451dd4084",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='TqIu-0' random-id='fceb760c-d97a-aa92-fec2-c46ba5ca4e9c'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;Order_year&#92;&quot;:2014,&#92;&quot;Sales&#92;&quot;:484247.4981},{&#92;&quot;Order_year&#92;&quot;:2015,&#92;&quot;Sales&#92;&quot;:470532.509},{&#92;&quot;Order_year&#92;&quot;:2016,&#92;&quot;Sales&#92;&quot;:609205.598},{&#92;&quot;Order_year&#92;&quot;:2017,&#92;&quot;Sales&#92;&quot;:733215.2552}]&quot;' data-total-rows='4' data-size-bytes='159' data-total-columns='1' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='[[&quot;Sales&quot;,[&quot;number&quot;,&quot;float64&quot;]]]' data-show-filters='true' data-show-download='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[[&quot;Order_year&quot;,[&quot;integer&quot;,&quot;int32&quot;]]]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Vxnm",
+      "code_hash": "2fc1ed5e432a9f2852a6fbb78770bc05",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='Vxnm-0' random-id='955cbab5-5aeb-c8e2-631e-58732a57168c'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;Order_year&#92;&quot;:2014,&#92;&quot;Customer Name&#92;&quot;:&#92;&quot;Sean Miller&#92;&quot;,&#92;&quot;Sales&#92;&quot;:23661.228},{&#92;&quot;Order_year&#92;&quot;:2015,&#92;&quot;Customer Name&#92;&quot;:&#92;&quot;Peter Fuller&#92;&quot;,&#92;&quot;Sales&#92;&quot;:9022.323999999999},{&#92;&quot;Order_year&#92;&quot;:2016,&#92;&quot;Customer Name&#92;&quot;:&#92;&quot;Tamara Chand&#92;&quot;,&#92;&quot;Sales&#92;&quot;:18344.052000000003},{&#92;&quot;Order_year&#92;&quot;:2017,&#92;&quot;Customer Name&#92;&quot;:&#92;&quot;Raymond Buch&#92;&quot;,&#92;&quot;Sales&#92;&quot;:14203.277999999998}]&quot;' data-total-rows='4' data-size-bytes='275' data-total-columns='2' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='[[&quot;Customer Name&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;Sales&quot;,[&quot;number&quot;,&quot;float64&quot;]]]' data-show-filters='true' data-show-download='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[[&quot;Order_year&quot;,[&quot;integer&quot;,&quot;int32&quot;]]]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "DnEU",
+      "code_hash": "799b4dfa564214029c36d21a3a88768e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"task-8-merge-students-performance-dataset-and-calculate-average-math-and-reading-scores-grouped-by-gender\">Task 8: Merge Students Performance dataset and calculate average Math and Reading scores grouped by Gender</h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ulZA",
+      "code_hash": "7d2c920ef325385184d9f8ec1aff18df",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='ulZA-0' random-id='90ad5eaf-cb55-9419-820b-de9f41c8a6ad'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;gender&#92;&quot;:&#92;&quot;female&#92;&quot;,&#92;&quot;race/ethnicity&#92;&quot;:&#92;&quot;group B&#92;&quot;,&#92;&quot;parental level of education&#92;&quot;:&#92;&quot;bachelor&#x27;s degree&#92;&quot;,&#92;&quot;lunch&#92;&quot;:&#92;&quot;standard&#92;&quot;,&#92;&quot;test preparation course&#92;&quot;:&#92;&quot;none&#92;&quot;,&#92;&quot;math score&#92;&quot;:72,&#92;&quot;reading score&#92;&quot;:72,&#92;&quot;writing score&#92;&quot;:74},{&#92;&quot;gender&#92;&quot;:&#92;&quot;female&#92;&quot;,&#92;&quot;race/ethnicity&#92;&quot;:&#92;&quot;group C&#92;&quot;,&#92;&quot;parental level of education&#92;&quot;:&#92;&quot;some college&#92;&quot;,&#92;&quot;lunch&#92;&quot;:&#92;&quot;standard&#92;&quot;,&#92;&quot;test preparation course&#92;&quot;:&#92;&quot;completed&#92;&quot;,&#92;&quot;math score&#92;&quot;:69,&#92;&quot;reading score&#92;&quot;:90,&#92;&quot;writing score&#92;&quot;:88},{&#92;&quot;gender&#92;&quot;:&#92;&quot;female&#92;&quot;,&#92;&quot;race/ethnicity&#92;&quot;:&#92;&quot;group B&#92;&quot;,&#92;&quot;parental level of education&#92;&quot;:&#92;&quot;master&#x27;s degree&#92;&quot;,&#92;&quot;lunch&#92;&quot;:&#92;&quot;standard&#92;&quot;,&#92;&quot;test preparation course&#92;&quot;:&#92;&quot;none&#92;&quot;,&#92;&quot;math score&#92;&quot;:90,&#92;&quot;reading score&#92;&quot;:95,&#92;&quot;writing score&#92;&quot;:93},{&#92;&quot;gender&#92;&quot;:&#92;&quot;male&#92;&quot;,&#92;&quot;race/ethnicity&#92;&quot;:&#92;&quot;group A&#92;&quot;,&#92;&quot;parental level of education&#92;&quot;:&#92;&quot;associate&#x27;s degree&#92;&quot;,&#92;&quot;lunch&#92;&quot;:&#92;&quot;free/reduced&#92;&quot;,&#92;&quot;test preparation course&#92;&quot;:&#92;&quot;none&#92;&quot;,&#92;&quot;math score&#92;&quot;:47,&#92;&quot;reading score&#92;&quot;:57,&#92;&quot;writing score&#92;&quot;:44},{&#92;&quot;gender&#92;&quot;:&#92;&quot;male&#92;&quot;,&#92;&quot;race/ethnicity&#92;&quot;:&#92;&quot;group C&#92;&quot;,&#92;&quot;parental level of education&#92;&quot;:&#92;&quot;some college&#92;&quot;,&#92;&quot;lunch&#92;&quot;:&#92;&quot;standard&#92;&quot;,&#92;&quot;test preparation course&#92;&quot;:&#92;&quot;none&#92;&quot;,&#92;&quot;math score&#92;&quot;:76,&#92;&quot;reading score&#92;&quot;:78,&#92;&quot;writing score&#92;&quot;:75},{&#92;&quot;gender&#92;&quot;:&#92;&quot;female&#92;&quot;,&#92;&quot;race/ethnicity&#92;&quot;:&#92;&quot;group B&#92;&quot;,&#92;&quot;parental level of education&#92;&quot;:&#92;&quot;associate&#x27;s degree&#92;&quot;,&#92;&quot;lunch&#92;&quot;:&#92;&quot;standard&#92;&quot;,&#92;&quot;test preparation course&#92;&quot;:&#92;&quot;none&#92;&quot;,&#92;&quot;math score&#92;&quot;:71,&#92;&quot;reading score&#92;&quot;:83,&#92;&quot;writing score&#92;&quot;:78},{&#92;&quot;gender&#92;&quot;:&#92;&quot;female&#92;&quot;,&#92;&quot;race/ethnicity&#92;&quot;:&#92;&quot;group B&#92;&quot;,&#92;&quot;parental level of education&#92;&quot;:&#92;&quot;some college&#92;&quot;,&#92;&quot;lunch&#92;&quot;:&#92;&quot;standard&#92;&quot;,&#92;&quot;test preparation course&#92;&quot;:&#92;&quot;completed&#92;&quot;,&#92;&quot;math score&#92;&quot;:88,&#92;&quot;reading score&#92;&quot;:95,&#92;&quot;writing score&#92;&quot;:92},{&#92;&quot;gender&#92;&quot;:&#92;&quot;male&#92;&quot;,&#92;&quot;race/ethnicity&#92;&quot;:&#92;&quot;group B&#92;&quot;,&#92;&quot;parental level of education&#92;&quot;:&#92;&quot;some college&#92;&quot;,&#92;&quot;lunch&#92;&quot;:&#92;&quot;free/reduced&#92;&quot;,&#92;&quot;test preparation course&#92;&quot;:&#92;&quot;none&#92;&quot;,&#92;&quot;math score&#92;&quot;:40,&#92;&quot;reading score&#92;&quot;:43,&#92;&quot;writing score&#92;&quot;:39},{&#92;&quot;gender&#92;&quot;:&#92;&quot;male&#92;&quot;,&#92;&quot;race/ethnicity&#92;&quot;:&#92;&quot;group D&#92;&quot;,&#92;&quot;parental level of education&#92;&quot;:&#92;&quot;high school&#92;&quot;,&#92;&quot;lunch&#92;&quot;:&#92;&quot;free/reduced&#92;&quot;,&#92;&quot;test preparation course&#92;&quot;:&#92;&quot;completed&#92;&quot;,&#92;&quot;math score&#92;&quot;:64,&#92;&quot;reading score&#92;&quot;:64,&#92;&quot;writing score&#92;&quot;:67},{&#92;&quot;gender&#92;&quot;:&#92;&quot;female&#92;&quot;,&#92;&quot;race/ethnicity&#92;&quot;:&#92;&quot;group B&#92;&quot;,&#92;&quot;parental level of education&#92;&quot;:&#92;&quot;high school&#92;&quot;,&#92;&quot;lunch&#92;&quot;:&#92;&quot;free/reduced&#92;&quot;,&#92;&quot;test preparation course&#92;&quot;:&#92;&quot;none&#92;&quot;,&#92;&quot;math score&#92;&quot;:38,&#92;&quot;reading score&#92;&quot;:60,&#92;&quot;writing score&#92;&quot;:50}]&quot;' data-total-rows='1000' data-size-bytes='202902' data-total-columns='8' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='[[&quot;gender&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;race/ethnicity&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;parental level of education&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;lunch&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;test preparation course&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;math score&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;reading score&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;writing score&quot;,[&quot;integer&quot;,&quot;int64&quot;]]]' data-show-filters='true' data-show-download='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ecfG",
+      "code_hash": "27265b1d5cf00afb77b54ce49d72b51e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='ecfG-0' random-id='396d0436-f76b-2b84-1be8-adc3a781c4bf'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;gender&#92;&quot;:&#92;&quot;female&#92;&quot;,&#92;&quot;math score&#92;&quot;:63.633204633204635,&#92;&quot;reading score&#92;&quot;:72.60810810810811},{&#92;&quot;gender&#92;&quot;:&#92;&quot;male&#92;&quot;,&#92;&quot;math score&#92;&quot;:68.72821576763485,&#92;&quot;reading score&#92;&quot;:65.47302904564316}]&quot;' data-total-rows='2' data-size-bytes='153' data-total-columns='2' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='[[&quot;math score&quot;,[&quot;number&quot;,&quot;float64&quot;]],[&quot;reading score&quot;,[&quot;number&quot;,&quot;float64&quot;]]]' data-show-filters='true' data-show-download='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[[&quot;gender&quot;,[&quot;string&quot;,&quot;str&quot;]]]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Pvdt",
+      "code_hash": "4064038c882f407d01885816faaf3976",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='Pvdt-0' random-id='a92628ff-20db-e458-c3b6-eefed49f26a0'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;gender&#92;&quot;:&#92;&quot;male&#92;&quot;,&#92;&quot;math score&#92;&quot;:68.72821576763485,&#92;&quot;reading score&#92;&quot;:65.47302904564316},{&#92;&quot;gender&#92;&quot;:&#92;&quot;female&#92;&quot;,&#92;&quot;math score&#92;&quot;:63.633204633204635,&#92;&quot;reading score&#92;&quot;:72.60810810810811}]&quot;' data-total-rows='2' data-size-bytes='153' data-total-columns='2' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='[[&quot;math score&quot;,[&quot;number&quot;,&quot;float64&quot;]],[&quot;reading score&quot;,[&quot;number&quot;,&quot;float64&quot;]]]' data-show-filters='true' data-show-download='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[[&quot;gender&quot;,[&quot;string&quot;,&quot;str&quot;]]]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZBYS",
+      "code_hash": "f86a9cd9043d6aa1b9775ef93dba64ef",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"task-9-find-number-of-netflix-titles-per-type-and-release-year\">Task 9: Find number of Netflix titles per Type and Release Year.</h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "aLJB",
+      "code_hash": "cf9ec8a8de85ad6f148b52489b8f473b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "[8807, 12]"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nHfw",
+      "code_hash": "9eb46826a23b65fed00885d374e3faba",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='nHfw-0' random-id='dbb19287-8184-511c-a45c-75f850d52a68'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;show_id&#92;&quot;:&#92;&quot;s1&#92;&quot;,&#92;&quot;type&#92;&quot;:&#92;&quot;Movie&#92;&quot;,&#92;&quot;title&#92;&quot;:&#92;&quot;Dick Johnson Is Dead&#92;&quot;,&#92;&quot;director&#92;&quot;:&#92;&quot;Kirsten Johnson&#92;&quot;,&#92;&quot;cast&#92;&quot;:NaN,&#92;&quot;country&#92;&quot;:&#92;&quot;United States&#92;&quot;,&#92;&quot;date_added&#92;&quot;:&#92;&quot;September 25, 2021&#92;&quot;,&#92;&quot;release_year&#92;&quot;:2020,&#92;&quot;rating&#92;&quot;:&#92;&quot;PG-13&#92;&quot;,&#92;&quot;duration&#92;&quot;:&#92;&quot;90 min&#92;&quot;,&#92;&quot;listed_in&#92;&quot;:&#92;&quot;Documentaries&#92;&quot;,&#92;&quot;description&#92;&quot;:&#92;&quot;As her father nears the end of his life, filmmaker Kirsten Johnson stages his death in inventive and comical ways to help them both face the inevitable.&#92;&quot;},{&#92;&quot;show_id&#92;&quot;:&#92;&quot;s2&#92;&quot;,&#92;&quot;type&#92;&quot;:&#92;&quot;TV Show&#92;&quot;,&#92;&quot;title&#92;&quot;:&#92;&quot;Blood &amp; Water&#92;&quot;,&#92;&quot;director&#92;&quot;:NaN,&#92;&quot;cast&#92;&quot;:&#92;&quot;Ama Qamata, Khosi Ngema, Gail Mabalane, Thabang Molaba, Dillon Windvogel, Natasha Thahane, Arno Greeff, Xolile Tshabalala, Getmore Sithole, Cindy Mahlangu, Ryle De Morny, Greteli Fincham, Sello Maake Ka-Ncube, Odwa Gwanya, Mekaila Mathys, Sandi Schultz, Duane Williams, Shamilla Miller, Patrick Mofokeng&#92;&quot;,&#92;&quot;country&#92;&quot;:&#92;&quot;South Africa&#92;&quot;,&#92;&quot;date_added&#92;&quot;:&#92;&quot;September 24, 2021&#92;&quot;,&#92;&quot;release_year&#92;&quot;:2021,&#92;&quot;rating&#92;&quot;:&#92;&quot;TV-MA&#92;&quot;,&#92;&quot;duration&#92;&quot;:&#92;&quot;2 Seasons&#92;&quot;,&#92;&quot;listed_in&#92;&quot;:&#92;&quot;International TV Shows, TV Dramas, TV Mysteries&#92;&quot;,&#92;&quot;description&#92;&quot;:&#92;&quot;After crossing paths at a party, a Cape Town teen sets out to prove whether a private-school swimming star is her sister who was abducted at birth.&#92;&quot;},{&#92;&quot;show_id&#92;&quot;:&#92;&quot;s3&#92;&quot;,&#92;&quot;type&#92;&quot;:&#92;&quot;TV Show&#92;&quot;,&#92;&quot;title&#92;&quot;:&#92;&quot;Ganglands&#92;&quot;,&#92;&quot;director&#92;&quot;:&#92;&quot;Julien Leclercq&#92;&quot;,&#92;&quot;cast&#92;&quot;:&#92;&quot;Sami Bouajila, Tracy Gotoas, Samuel Jouy, Nabiha Akkari, Sofia Lesaffre, Salim Kechiouche, Noureddine Farihi, Geert Van Rampelberg, Bakary Diombera&#92;&quot;,&#92;&quot;country&#92;&quot;:NaN,&#92;&quot;date_added&#92;&quot;:&#92;&quot;September 24, 2021&#92;&quot;,&#92;&quot;release_year&#92;&quot;:2021,&#92;&quot;rating&#92;&quot;:&#92;&quot;TV-MA&#92;&quot;,&#92;&quot;duration&#92;&quot;:&#92;&quot;1 Season&#92;&quot;,&#92;&quot;listed_in&#92;&quot;:&#92;&quot;Crime TV Shows, International TV Shows, TV Action &amp; Adventure&#92;&quot;,&#92;&quot;description&#92;&quot;:&#92;&quot;To protect his family from a powerful drug lord, skilled thief Mehdi and his expert team of robbers are pulled into a violent and deadly turf war.&#92;&quot;},{&#92;&quot;show_id&#92;&quot;:&#92;&quot;s4&#92;&quot;,&#92;&quot;type&#92;&quot;:&#92;&quot;TV Show&#92;&quot;,&#92;&quot;title&#92;&quot;:&#92;&quot;Jailbirds New Orleans&#92;&quot;,&#92;&quot;director&#92;&quot;:NaN,&#92;&quot;cast&#92;&quot;:NaN,&#92;&quot;country&#92;&quot;:NaN,&#92;&quot;date_added&#92;&quot;:&#92;&quot;September 24, 2021&#92;&quot;,&#92;&quot;release_year&#92;&quot;:2021,&#92;&quot;rating&#92;&quot;:&#92;&quot;TV-MA&#92;&quot;,&#92;&quot;duration&#92;&quot;:&#92;&quot;1 Season&#92;&quot;,&#92;&quot;listed_in&#92;&quot;:&#92;&quot;Docuseries, Reality TV&#92;&quot;,&#92;&quot;description&#92;&quot;:&#92;&quot;Feuds, flirtations and toilet talk go down among the incarcerated women at the Orleans Justice Center in New Orleans on this gritty reality series.&#92;&quot;},{&#92;&quot;show_id&#92;&quot;:&#92;&quot;s5&#92;&quot;,&#92;&quot;type&#92;&quot;:&#92;&quot;TV Show&#92;&quot;,&#92;&quot;title&#92;&quot;:&#92;&quot;Kota Factory&#92;&quot;,&#92;&quot;director&#92;&quot;:NaN,&#92;&quot;cast&#92;&quot;:&#92;&quot;Mayur More, Jitendra Kumar, Ranjan Raj, Alam Khan, Ahsaas Channa, Revathi Pillai, Urvi Singh, Arun Kumar&#92;&quot;,&#92;&quot;country&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;date_added&#92;&quot;:&#92;&quot;September 24, 2021&#92;&quot;,&#92;&quot;release_year&#92;&quot;:2021,&#92;&quot;rating&#92;&quot;:&#92;&quot;TV-MA&#92;&quot;,&#92;&quot;duration&#92;&quot;:&#92;&quot;2 Seasons&#92;&quot;,&#92;&quot;listed_in&#92;&quot;:&#92;&quot;International TV Shows, Romantic TV Shows, TV Comedies&#92;&quot;,&#92;&quot;description&#92;&quot;:&#92;&quot;In a city of coaching centers known to train India&#92;&#92;u2019s finest collegiate minds, an earnest but unexceptional student and his friends navigate campus life.&#92;&quot;}]&quot;' data-total-rows='5' data-size-bytes='2683' data-total-columns='12' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='[[&quot;show_id&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;type&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;title&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;director&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;cast&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;country&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;date_added&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;release_year&quot;,[&quot;integer&quot;,&quot;int64&quot;]],[&quot;rating&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;duration&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;listed_in&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;description&quot;,[&quot;string&quot;,&quot;str&quot;]]]' data-show-filters='true' data-show-download='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "xXTn",
+      "code_hash": "e39a00c584a154f0b4f918a7a1090d76",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='xXTn-0' random-id='97625125-acc6-18cf-1e51-13f2e37ee833'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;type&#92;&quot;:&#92;&quot;Movie&#92;&quot;,&#92;&quot;release_year&#92;&quot;:1942,&#92;&quot;value&#92;&quot;:2},{&#92;&quot;type&#92;&quot;:&#92;&quot;Movie&#92;&quot;,&#92;&quot;release_year&#92;&quot;:1943,&#92;&quot;value&#92;&quot;:3},{&#92;&quot;type&#92;&quot;:&#92;&quot;Movie&#92;&quot;,&#92;&quot;release_year&#92;&quot;:1944,&#92;&quot;value&#92;&quot;:3},{&#92;&quot;type&#92;&quot;:&#92;&quot;Movie&#92;&quot;,&#92;&quot;release_year&#92;&quot;:1945,&#92;&quot;value&#92;&quot;:3},{&#92;&quot;type&#92;&quot;:&#92;&quot;Movie&#92;&quot;,&#92;&quot;release_year&#92;&quot;:1946,&#92;&quot;value&#92;&quot;:1},{&#92;&quot;type&#92;&quot;:&#92;&quot;Movie&#92;&quot;,&#92;&quot;release_year&#92;&quot;:1947,&#92;&quot;value&#92;&quot;:1},{&#92;&quot;type&#92;&quot;:&#92;&quot;Movie&#92;&quot;,&#92;&quot;release_year&#92;&quot;:1954,&#92;&quot;value&#92;&quot;:2},{&#92;&quot;type&#92;&quot;:&#92;&quot;Movie&#92;&quot;,&#92;&quot;release_year&#92;&quot;:1955,&#92;&quot;value&#92;&quot;:3},{&#92;&quot;type&#92;&quot;:&#92;&quot;Movie&#92;&quot;,&#92;&quot;release_year&#92;&quot;:1956,&#92;&quot;value&#92;&quot;:2},{&#92;&quot;type&#92;&quot;:&#92;&quot;Movie&#92;&quot;,&#92;&quot;release_year&#92;&quot;:1958,&#92;&quot;value&#92;&quot;:3}]&quot;' data-total-rows='119' data-size-bytes='5767' data-total-columns='1' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='[[&quot;value&quot;,[&quot;integer&quot;,&quot;int64&quot;]]]' data-show-filters='true' data-show-download='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[[&quot;type&quot;,[&quot;string&quot;,&quot;str&quot;]],[&quot;release_year&quot;,[&quot;integer&quot;,&quot;int64&quot;]]]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "AjVT",
+      "code_hash": "2598696f274792681122367ded6d0ad9",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"task-10-create-pivot-table-rows-category-columns-region-values-sales\">Task 10: Create Pivot Table: Rows \u2192 Category, Columns \u2192 Region, Values \u2192 Sales.</h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "pHFh",
+      "code_hash": "316d66f05698d15733925d00b0d71e3b",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "app not specified, and not in a running Kernel",
+          "traceback": null
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">&quot;C:\\Users\\Khayy\\AppData\\Local\\Temp\\marimo_21516\\__marimo__cell_pHFh_.py&quot;</span>, line <span class=\"m\">2</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"n\">mitosheet</span><span class=\"o\">.</span><span class=\"n\">sheet</span><span class=\"p\">(</span><span class=\"n\">df_netflix</span><span class=\"p\">)</span>\n<span class=\"w\">    </span><span class=\"pm\">~~~~~~~~~~~~~~~^^^^^^^^^^^^</span>\n  File <span class=\"nb\">&quot;C:\\Users\\Khayy\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\mitosheet\\mito_backend.py&quot;</span>, line <span class=\"m\">485</span>, in <span class=\"n\">sheet</span>\n<span class=\"w\">    </span><span class=\"n\">kernel_id</span> <span class=\"o\">=</span> <span class=\"n\">get_current_kernel_id</span><span class=\"p\">()</span>\n  File <span class=\"nb\">&quot;C:\\Users\\Khayy\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\mitosheet\\kernel_utils.py&quot;</span>, line <span class=\"m\">19</span>, in <span class=\"n\">get_current_kernel_id</span>\n<span class=\"w\">    </span><span class=\"n\">connection_file</span> <span class=\"o\">=</span> <span class=\"n\">get_connection_file</span><span class=\"p\">()</span> <span class=\"c1\"># type: ignore</span>\n  File <span class=\"nb\">&quot;C:\\Users\\Khayy\\AppData\\Local\\Programs\\Python\\Python314\\Lib\\site-packages\\ipykernel\\connect.py&quot;</span>, line <span class=\"m\">34</span>, in <span class=\"n\">get_connection_file</span>\n<span class=\"w\">    </span><span class=\"k\">raise</span> <span class=\"ne\">RuntimeError</span><span class=\"p\">(</span><span class=\"n\">msg</span><span class=\"p\">)</span>\n<span class=\"gr\">RuntimeError</span>: <span class=\"n\">app not specified, and not in a running Kernel</span>\n</pre></div>\n</span>",
+          "mimetype": "application/vnd.marimo+traceback"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,789 @@
+Lab 20
+ 
+EDA Lab
+Data Analytics Practicum
+
+
+=== TABLE ===
+15 Tasks | 3 hrs Session | 200 Points | 4 Datasets
+=============
+
+
+Topics Covered
+Univariate · Bivariate · Multivariate Analysis  |  Outlier & Anomaly Detection
+Data Drilling & Granularity  |  Correlation Analysis  |  Time Series & Seasonality
+Association Rule Mining  |  RFM Segmentation  |  Cohort Analysis  |  PCA
+
+Part 1: EDA Theory & Concepts
+Exploratory Data Analysis (EDA) is the systematic process of visually and statistically examining datasets before formal modelling. Pioneered by John Tukey in 1977, EDA prioritizes open-ended discovery over hypothesis confirmation. The goal is to understand structure, detect anomalies, test assumptions, and develop intuitions about the data.
+
+1.1 EDA Methods Comparison
+
+=== TABLE ===
+Method | Description | When to Use | Key Tools
+Univariate | Examines one variable at a time; describes distribution shape | Single column audit | Histogram, box plot, skewness
+Bivariate | Explores relationships between two variables | Correlation, group comparisons | Scatter plot, Pearson r, cross-tabs
+Multivariate | Investigates 3+ variables simultaneously | Complex interaction detection | Heatmap, PCA, pair plots
+Temporal | Examines how variables change over time | Time-stamped datasets | Line chart, decomposition, ACF
+Geospatial | Explores geographic distributions | Lat/lon data | Choropleth, scatter_geo
+Data Profiling | Systematic data quality assessment | Unknown data, first step | df.info(), df.describe()
+=============
+
+
+1.2 Data Relationships
+
+=== TABLE ===
+Relationship | Definition | Example | Detection Method
+Linear | Proportional change in X predicts Y | Height → Weight | Pearson r, regression line
+Monotonic | Y rises/falls consistently with X, non-linearly | Experience → Salary | Spearman rank correlation
+Non-linear | Complex curve between X and Y | Age → Athletic perf. | Scatter + polynomial fit
+Spurious | Association caused by confounding variable | Ice cream → Drowning (summer) | Partial correlation + logic
+Interaction | Effect of X on Y changes with 3rd variable Z | Drug efficacy varies by age | Interaction terms, faceting
+=============
+
+
+1.3 Data Drilling & Granularity
+Data drilling refers to the ability to navigate through data at different levels of detail. Granularity defines how fine or coarse a dataset's records are — the grain of the data.
+
+
+=== TABLE ===
+Concept | Definition | Example
+Granularity | Level of detail at which data is recorded. Fine = individual transactions; Coarse = monthly aggregates | 1 row per transaction vs. 1 row per day
+Drill-Down | Moving from high-level summary to finer detail | Country → Region → City → Store → Product
+Roll-Up | Aggregating fine detail to summary level via GROUP BY | Daily transactions summed to monthly revenue
+Slicing | Filtering on a single dimension value | Sales WHERE country = 'Germany'
+Dicing | Applying multiple simultaneous filters | Sales WHERE country='Germany' AND year=2024
+Pivoting | Rotating the data to view from a different dimension | Rows → Columns using pivot_table()
+=============
+
+
+1.4 Data Mining Concepts
+
+=== TABLE ===
+Concept | Definition | Technique | Threshold/Rule
+Outliers | Values deviating significantly from the norm | IQR method, Z-score, DBSCAN | Z > ±3 or < Q1−1.5×IQR
+Anomalies | Unexpected patterns not conforming to expected behavior | Isolation Forest, LOF, Autoencoder | Anomaly score > threshold
+Patterns | Recurring regularities: trends, cycles, seasonality | STL decomposition, ARIMA | Frequency and regularity
+Correlation | Statistical relationship between variables | Pearson, Spearman, Kendall tau | Abs(r) > 0.5 = moderate
+Assoc. Rules | If-then product affinity rules | Apriori, FP-Growth | Support, Confidence, Lift
+Clustering | Groups of similar observations | K-Means, DBSCAN, Hierarchical | Silhouette score, Elbow method
+Missing Data | MCAR/MAR/MNAR mechanisms | Missingness matrix, Little's test | % missing per column
+=============
+
+
+Part 2: Datasets
+This lab uses four real-world datasets covering health, commerce, climate, and finance. Each dataset is publicly accessible and appropriate for different EDA techniques.
+
+Dataset 1: Global Health & Development (Gapminder / WHO)
+
+=== TABLE ===
+Property | Details
+Source | Gapminder Foundation + World Bank + WHO
+URL | https://raw.githubusercontent.com/plotly/datasets/master/gapminder_with_codes.csv
+Rows × Columns | 1,704 rows × 8 columns
+Key Columns | country, year, pop, continent, lifeExp, gdpPercap, iso_alpha
+Period Covered | 1952 – 2007 (5-year intervals, 142 countries)
+Used in Tasks | 1, 2, 4, 9, 12
+=============
+
+
+Dataset 2: E-Commerce Transactions (Online Retail UCI)
+
+=== TABLE ===
+Property | Details
+Source | UCI Machine Learning Repository — Online Retail dataset
+Size | ~500,000 rows × 8 columns
+Key Columns | InvoiceNo, StockCode, Description, Quantity, InvoiceDate, UnitPrice, CustomerID, Country
+Period Covered | 2009 – 2011 (UK-based online retailer)
+Data Quality | Contains negatives (returns), nulls, and price anomalies — intentional for Task 3
+Used in Tasks | 3, 6, 7, 8, 10, 14
+=============
+
+
+Dataset 3: Climate & Weather History (NASA GISS / NOAA)
+
+=== TABLE ===
+Property | Details
+Source | NASA GISS Surface Temperature Analysis + NOAA Weather Station
+URL | https://raw.githubusercontent.com/fivethirtyeight/data/master/us-weather-history/KCLT.csv
+Key Columns | date, actual_mean_temp, record_high, record_low, average_max_temp
+Best For | Time series decomposition, seasonality analysis, anomaly detection
+Used in Tasks | 5, 13
+=============
+
+
+Dataset 4: S&P 500 Stock Prices (Yahoo Finance / yfinance)
+
+=== TABLE ===
+Property | Details
+Source | Yahoo Finance via yfinance Python library
+Install | pip install yfinance
+Key Columns | Open, High, Low, Close, Volume per ticker (multi-level columns)
+Period | 2019 – 2024 (daily resolution, multiple tickers simultaneously)
+Best For | Correlation between stocks, PCA, volatility, anomaly detection (crashes)
+Used in Tasks | 11, 15
+=============
+
+
+Part 3: Lab Tasks
+Complete all 15 tasks in order. Each task builds on previous work. Mark estimated time carefully — the session totals exactly 3 hours. Use the starter code as a scaffold and extend it with your own analysis.
+
+Task Overview & Scoring
+
+=== TABLE ===
+# | Task Name | Difficulty | Time | Points | Key Concepts
+1 | Data Profiling & Quality Audit | Easy | ~15 min | 10 | Data Profiling, Missing Values, Data Types, Cardinality
+2 | Univariate Distribution Analysis | Easy | ~12 min | 10 | Univariate Analysis, Histogram, Box Plot, Skewness, Kurtosis
+3 | E-Commerce Data Cleaning & Feature Engineering | Medium | ~20 min | 15 | Data Cleaning, Feature Engineering, Missing Values, Datetime Parsing
+4 | Bivariate Correlation Analysis | Medium | ~18 min | 15 | Bivariate Analysis, Pearson r, Scatter Plot, Correlation, Spurious Correlation
+5 | Time Series Decomposition & Trend Detection | Medium | ~20 min | 15 | Temporal Analysis, Trend, Seasonality, Decomposition, Rolling Average
+6 | RFM Customer Segmentation | Hard | ~25 min | 20 | Data Drilling, Granularity, Roll-Up, Customer Segmentation, RFM Analysis
+7 | Outlier Detection — Multiple Methods | Hard | ~22 min | 20 | Outliers, IQR Method, Z-Score, Anomaly Detection, Data Mining
+8 | Market Basket — Association Rule Mining | Hard | ~25 min | 20 | Association Rules, Patterns, Apriori, Support, Confidence, Lift
+9 | Geospatial Data Drilling — Continental Analysis | Medium | ~18 min | 15 | Data Drilling, Slicing, Dicing, Geospatial EDA, Roll-Up
+10 | Revenue Pattern Mining — Time & Geography | Medium | ~20 min | 15 | Patterns, Temporal Analysis, Data Drilling, Heatmap, Seasonality
+11 | Multivariate Correlation Heatmap & PCA | Hard | ~25 min | 20 | Multivariate Analysis, Correlation, PCA, Dimensionality, Feature Relationships
+12 | Hypothesis Testing on Group Differences | Medium | ~18 min | 15 | Statistical Testing, ANOVA, Bivariate Analysis, Distributions, p-value
+13 | Anomaly Detection in Climate Data | Hard | ~22 min | 20 | Anomaly Detection, Patterns, Z-Score, Rolling Statistics, Residual Analysis
+14 | Customer Cohort Analysis | Hard | ~25 min | 20 | Data Drilling, Cohort Analysis, Retention, Granularity, Pivot Tables
+15 | Integrated EDA Dashboard — Synthesis Challenge | Hard | ~30 min | 25 | EDA Synthesis, Data Storytelling, Multivariate Analysis, Business Insights, Anomalies, Patterns
+=============
+
+
+
+Task 1: Data Profiling & Quality Audit
+
+=== TABLE ===
+Difficulty: Easy | Time: ~15 min | Points: 10 | Dataset: Global Health (Gapminder)
+=============
+
+
+Key Concepts: Data Profiling | Missing Values | Data Types | Cardinality
+Perform a complete structural audit of the Gapminder health dataset. Characterize every column, identify data quality issues, and produce a one-page profiling report before any analysis begins.
+
+Step-by-Step Instructions
+Load the dataset and print df.info() — note dtype of each column and non-null counts
+Run df.describe(include='all') and interpret the output for both numeric and categorical columns
+Compute the missing value percentage per column using (df.isnull().sum()/len(df)*100).round(2)
+Identify columns with high cardinality (>50 unique values) and which are low-cardinality categoricals
+Flag any columns where min/max values seem implausible (e.g., negative life expectancy)
+Produce a summary table: Column | dtype | % missing | n_unique | min | max | mean
+
+Starter Code
+import pandas as pd, numpy as np
+url = "https://raw.githubusercontent.com/plotly/datasets/master/gapminder_with_codes.csv"
+df = pd.read_csv(url)
+print(df.info())
+print(df.describe(include='all'))
+missing = (df.isnull().sum() / len(df) * 100).round(2)
+cardinality = df.nunique()
+profile = pd.DataFrame({'dtype': df.dtypes, 'pct_missing': missing, 'n_unique': cardinality})
+print(profile)
+
+
+=== TABLE ===
+Deliverable Submit a data profile table with 6 columns and a 2-sentence commentary on the most critical quality issue found.
+=============
+
+
+
+
+Task 2: Univariate Distribution Analysis
+
+=== TABLE ===
+Difficulty: Easy | Time: ~12 min | Points: 10 | Dataset: Global Health (Gapminder)
+=============
+
+
+Key Concepts: Univariate Analysis | Histogram | Box Plot | Skewness | Kurtosis
+Deeply analyze the distribution of three key numeric variables: life expectancy, GDP per capita, and population. Apply appropriate visualizations and statistical tests to characterize each distribution's shape.
+
+Step-by-Step Instructions
+Plot a histogram with KDE overlay for lifeExp, gdpPercap, and pop using seaborn.histplot
+Create box plots for each variable to visualize quartiles, IQR, and outlier fences
+Compute skewness and kurtosis using df['col'].skew() and df['col'].kurt()
+Note which variables require log-transformation — apply np.log1p() to heavily skewed variables
+Re-plot the log-transformed versions and compare distribution shapes before and after
+Write an interpretation: is each distribution approximately normal, right-skewed, or bimodal?
+
+Starter Code
+import matplotlib.pyplot as plt
+import seaborn as sns
+fig, axes = plt.subplots(2, 3, figsize=(14, 8))
+for i, col in enumerate(['lifeExp', 'gdpPercap', 'pop']):
+    sns.histplot(df[col], kde=True, ax=axes[0, i])
+    axes[0, i].set_title(f'{col} - Original')
+    sns.histplot(np.log1p(df[col]), kde=True, ax=axes[1, i])
+    axes[1, i].set_title(f'log({col})')
+    print(f"{col}: skew={df[col].skew():.2f}, kurt={df[col].kurt():.2f}")
+plt.tight_layout(); plt.show()
+
+
+=== TABLE ===
+Deliverable A 2x3 grid of plots (original vs log-transformed). Table of skewness and kurtosis values with interpretation for each variable.
+=============
+
+
+
+
+Task 3: E-Commerce Data Cleaning & Feature Engineering
+
+=== TABLE ===
+Difficulty: Medium | Time: ~20 min | Points: 15 | Dataset: Online Retail (UCI ~500K rows)
+=============
+
+
+Key Concepts: Data Cleaning | Feature Engineering | Missing Values | Datetime Parsing
+The retail dataset contains significant quality issues: missing CustomerIDs, negative quantities (returns), and zero unit prices. Clean the dataset systematically and engineer useful analytical features.
+
+Step-by-Step Instructions
+Remove rows where Quantity < 0 (returns — store separately) and UnitPrice <= 0
+Drop rows with missing CustomerID — these cannot be attributed for RFM analysis
+Parse InvoiceDate into a proper datetime column: pd.to_datetime(df['InvoiceDate'])
+Engineer new features: TotalRevenue = Quantity x UnitPrice, Month, DayOfWeek, Hour
+Extract the year from InvoiceDate and verify only 2010-2011 records remain
+Create an 'IsReturn' binary flag column and store returns in a separate DataFrame
+
+Starter Code
+df = pd.read_csv(url, encoding='latin1')
+returns = df[df['Quantity'] < 0].copy()
+df = df[(df['Quantity'] > 0) & (df['UnitPrice'] > 0)]
+df = df.dropna(subset=['CustomerID'])
+df['InvoiceDate'] = pd.to_datetime(df['InvoiceDate'])
+df['TotalRevenue'] = df['Quantity'] * df['UnitPrice']
+df['Month'] = df['InvoiceDate'].dt.month
+df['DayOfWeek'] = df['InvoiceDate'].dt.dayofweek
+df['Hour'] = df['InvoiceDate'].dt.hour
+print(f"Clean rows: {len(df):,}, Returns: {len(returns):,}")
+
+
+=== TABLE ===
+Deliverable Show before/after row counts, schema of engineered features, and a 3-sentence justification for each cleaning decision.
+=============
+
+
+
+
+Task 4: Bivariate Correlation Analysis
+
+=== TABLE ===
+Difficulty: Medium | Time: ~18 min | Points: 15 | Dataset: Global Health (Gapminder)
+=============
+
+
+Key Concepts: Bivariate Analysis | Pearson r | Scatter Plot | Correlation | Spurious Correlation
+Investigate pairwise relationships between economic and health indicators. Compute and visualize the correlation matrix, identify the strongest relationships, and reason about causality vs. coincidence.
+
+Step-by-Step Instructions
+Compute the Pearson correlation matrix for all numeric columns using df.corr()
+Plot a seaborn heatmap with annot=True to display correlation coefficients visually
+Create scatter plots for the 3 highest-correlation pairs with a regression line (sns.regplot)
+Compute Spearman rank correlations using df.corr(method='spearman') and compare with Pearson
+Identify any suspicious (potentially spurious) correlations and explain the possible confounder
+Test if the gdpPercap-lifeExp correlation strengthens or weakens when controlling for continent
+
+Starter Code
+corr_pearson = df.select_dtypes(include='number').corr()
+import seaborn as sns, matplotlib.pyplot as plt
+plt.figure(figsize=(10, 8))
+sns.heatmap(corr_pearson, annot=True, fmt='.2f', cmap='RdYlGn', center=0, square=True)
+plt.title("Pearson Correlation Matrix"); plt.show()
+corr_spearman = df.select_dtypes(include='number').corr(method='spearman')
+sns.regplot(data=df, x='gdpPercap', y='lifeExp')
+plt.xscale('log'); plt.title("GDP per capita vs Life Expectancy")
+
+
+=== TABLE ===
+Deliverable Heatmap image, table of top-5 correlations (both Pearson and Spearman), and a paragraph on the most interesting relationship and whether it could be causal.
+=============
+
+
+
+
+Task 5: Time Series Decomposition & Trend Detection
+
+=== TABLE ===
+Difficulty: Medium | Time: ~20 min | Points: 15 | Dataset: Climate / Weather History (NASA/NOAA)
+=============
+
+
+Key Concepts: Temporal Analysis | Trend | Seasonality | Decomposition | Rolling Average
+Apply classical time series decomposition to daily temperature data. Identify the trend component, quantify seasonality, and detect anomalous periods that break the expected seasonal pattern.
+
+Step-by-Step Instructions
+Load the weather dataset and set date as the index: df.index = pd.to_datetime(df['date'])
+Plot the raw time series of actual_mean_temp with a 30-day rolling mean overlaid
+Apply statsmodels seasonal_decompose() with model='additive' and period=365
+Plot the 4 decomposition components: observed, trend, seasonal, residual
+Identify the 3 highest residual points — days where temperature was most anomalous
+Compute year-over-year change in average annual temperature and assess trend direction
+
+Starter Code
+from statsmodels.tsa.seasonal import seasonal_decompose
+df.index = pd.to_datetime(df['date'])
+ts = df['actual_mean_temp'].dropna()
+fig, ax = plt.subplots(figsize=(14, 4))
+ts.plot(ax=ax, alpha=0.5, label='Daily')
+ts.rolling(30).mean().plot(ax=ax, label='30-day MA', lw=2)
+ax.legend(); ax.set_title("Temperature with Rolling Mean")
+result = seasonal_decompose(ts, model='additive', period=365)
+result.plot(); plt.tight_layout()
+top_anomalies = result.resid.abs().nlargest(3)
+print("Top anomalous days:", top_anomalies)
+
+
+=== TABLE ===
+Deliverable 4-panel decomposition plot, a chart of residuals with 3 anomalies highlighted, and a paragraph on what the trend component reveals.
+=============
+
+
+
+
+Task 6: RFM Customer Segmentation
+
+=== TABLE ===
+Difficulty: Hard | Time: ~25 min | Points: 20 | Dataset: Online Retail (UCI cleaned)
+=============
+
+
+Key Concepts: Data Drilling | Granularity | Roll-Up | Customer Segmentation | RFM Analysis
+Implement RFM (Recency, Frequency, Monetary) analysis to segment customers into value tiers. This task demonstrates granularity concepts: drilling from transaction-level to customer-level aggregation.
+
+Step-by-Step Instructions
+Set a reference date: snapshot_date = df['InvoiceDate'].max() + timedelta(days=1)
+Group by CustomerID and compute R (days since last purchase), F (number of orders), M (total spend)
+Score each metric on a 1-4 scale using pd.qcut() with equal-frequency bins
+Compute RFM_Score = R_score + F_score + M_score (range 3-12)
+Assign segments: Champions (11-12), Loyal (9-10), At Risk (6-8), Lost (3-5)
+Plot a bar chart of customer counts per segment and a scatter of Frequency vs Monetary colored by segment
+
+Starter Code
+from datetime import timedelta
+snapshot = df['InvoiceDate'].max() + timedelta(days=1)
+rfm = df.groupby('CustomerID').agg(
+    Recency=('InvoiceDate', lambda x: (snapshot - x.max()).days),
+    Frequency=('InvoiceNo', 'nunique'),
+    Monetary=('TotalRevenue', 'sum')).reset_index()
+rfm['R'] = pd.qcut(rfm['Recency'], 4, labels=[4,3,2,1]).astype(int)
+rfm['F'] = pd.qcut(rfm['Frequency'].rank(method='first'), 4, labels=[1,2,3,4]).astype(int)
+rfm['M'] = pd.qcut(rfm['Monetary'], 4, labels=[1,2,3,4]).astype(int)
+rfm['Score'] = rfm['R'] + rfm['F'] + rfm['M']
+rfm['Segment'] = pd.cut(rfm['Score'], bins=[2,5,8,10,12],
+                         labels=['Lost','At Risk','Loyal','Champions'])
+print(rfm['Segment'].value_counts())
+
+
+=== TABLE ===
+Deliverable Table of RFM statistics per segment (mean Recency, Frequency, Monetary), bar chart of segment sizes, and a business recommendation for each segment.
+=============
+
+
+
+
+Task 7: Outlier Detection — Multiple Methods
+
+=== TABLE ===
+Difficulty: Hard | Time: ~22 min | Points: 20 | Dataset: Online Retail (UCI)
+=============
+
+
+Key Concepts: Outliers | IQR Method | Z-Score | Anomaly Detection | Data Mining
+Apply and compare three outlier detection methods (IQR, Z-score, and Isolation Forest) to the TotalRevenue column. Quantify agreement between methods and decide which is most appropriate.
+
+Step-by-Step Instructions
+Compute IQR-based outliers: flag values below Q1-1.5*IQR or above Q3+1.5*IQR
+Compute Z-score outliers: flag any row where |z| > 3 using scipy.stats.zscore()
+Apply sklearn's IsolationForest with contamination=0.01 and predict on TotalRevenue
+Compare: how many outliers are flagged by all 3 methods vs. each method uniquely?
+Visualize: box plot of TotalRevenue with/without outliers; scatter with outliers in red
+Compute what % of total revenue the outliers represent — should they be removed or kept?
+
+Starter Code
+from scipy.stats import zscore
+from sklearn.ensemble import IsolationForest
+rev = df[['TotalRevenue']].copy()
+Q1, Q3 = rev['TotalRevenue'].quantile([0.25, 0.75])
+IQR = Q3 - Q1
+iqr_flag = (rev['TotalRevenue'] < Q1-1.5*IQR) | (rev['TotalRevenue'] > Q3+1.5*IQR)
+rev['z'] = zscore(rev['TotalRevenue'])
+z_flag = rev['z'].abs() > 3
+iso = IsolationForest(contamination=0.01, random_state=42)
+rev['iso'] = iso.fit_predict(rev[['TotalRevenue']])
+iso_flag = rev['iso'] == -1
+all_three = (iqr_flag & z_flag & iso_flag).sum()
+print(f"All 3 agree: {all_three} | IQR: {iqr_flag.sum()} | Z: {z_flag.sum()} | ISO: {iso_flag.sum()}")
+
+
+=== TABLE ===
+Deliverable Summary table comparing the 3 methods (count flagged, % of revenue), 2 plots, and a recommendation on whether to remove or cap the outliers.
+=============
+
+
+
+
+Task 8: Market Basket — Association Rule Mining
+
+=== TABLE ===
+Difficulty: Hard | Time: ~25 min | Points: 20 | Dataset: Online Retail (UCI)
+=============
+
+
+Key Concepts: Association Rules | Patterns | Apriori | Support | Confidence | Lift
+Discover product affinity rules using the Apriori algorithm. Apply support, confidence, and lift to find meaningful purchasing patterns, then interpret them for merchandising decisions.
+
+Step-by-Step Instructions
+Pivot the data into a basket matrix: rows = invoices, columns = products, values = 1/0
+Filter to UK transactions only (largest market) and limit to top 50 most frequent products
+Run mlxtend's apriori() with min_support=0.02 to find frequent itemsets
+Generate association rules with association_rules() using metric='lift', min_threshold=1.5
+Sort by confidence descending and inspect the top 20 rules
+Interpret 3 specific rules in plain English for a non-technical audience
+
+Starter Code
+from mlxtend.frequent_patterns import apriori, association_rules
+uk = df[df['Country']=='United Kingdom']
+basket = uk.groupby(['InvoiceNo','Description'])['Quantity'].sum().unstack().fillna(0)
+basket = basket.applymap(lambda x: 1 if x > 0 else 0)
+top50 = df['Description'].value_counts().head(50).index
+basket = basket[[c for c in basket.columns if c in top50]]
+freq = apriori(basket, min_support=0.02, use_colnames=True)
+rules = association_rules(freq, metric='lift', min_threshold=1.5)
+rules = rules.sort_values('confidence', ascending=False)
+print(rules[['antecedents','consequents','support','confidence','lift']].head(10))
+
+
+=== TABLE ===
+Deliverable Table of top 10 rules with support, confidence, and lift. 3 business-language interpretations of the most actionable rules. A scatter plot of Confidence vs. Lift.
+=============
+
+
+
+
+Task 9: Geospatial Data Drilling — Continental Analysis
+
+=== TABLE ===
+Difficulty: Medium | Time: ~18 min | Points: 15 | Dataset: Global Health (Gapminder)
+=============
+
+
+Key Concepts: Data Drilling | Slicing | Dicing | Geospatial EDA | Roll-Up
+Demonstrate the drill-down hierarchy from global -> continental -> country level. Use each EDA level to find insights only visible at that granularity. Apply slicing and dicing to isolate specific subgroups.
+
+Step-by-Step Instructions
+Roll-up: compute mean lifeExp and gdpPercap by continent for the most recent year (2007)
+Drill-down: for the continent with the lowest life expectancy, break down by country
+Slice: filter to African nations with gdpPercap > 3000 — does life expectancy differ?
+Dice: filter to (continent=Asia, year=2007) to create the Asia-2007 analytical slice
+Plot a bubble chart: x=gdpPercap, y=lifeExp, size=pop, color=continent for 2007
+Compare how insights change between the global roll-up view and the continent-drilled view
+
+Starter Code
+import plotly.express as px
+df2007 = df[df['year'] == 2007].copy()
+rollup = df2007.groupby('continent')[['lifeExp','gdpPercap']].mean().round(1)
+print("Continental averages:
+", rollup)
+africa = df2007[df2007['continent']=='Africa'].sort_values('lifeExp')
+print("African countries by life expectancy:
+", africa[['country','lifeExp','gdpPercap']])
+fig = px.scatter(df2007, x='gdpPercap', y='lifeExp', size='pop', color='continent',
+                 hover_name='country', log_x=True, title='GDP vs Life Expectancy (2007)')
+fig.show()
+
+
+=== TABLE ===
+Deliverable Continental roll-up table, sorted drill-down table for the worst continent, the bubble chart, and a paragraph on what each granularity level reveals.
+=============
+
+
+
+
+Task 10: Revenue Pattern Mining — Time & Geography
+
+=== TABLE ===
+Difficulty: Medium | Time: ~20 min | Points: 15 | Dataset: Online Retail (UCI)
+=============
+
+
+Key Concepts: Patterns | Temporal Analysis | Data Drilling | Heatmap | Seasonality
+Mine the e-commerce dataset for temporal and geographic revenue patterns. Build a day-hour heatmap to find peak purchasing times, and drill down into country-level analysis to identify the most valuable markets.
+
+Step-by-Step Instructions
+Aggregate TotalRevenue by DayOfWeek and Hour using a pivot table
+Plot this as a seaborn heatmap — identify the peak sales time slots
+Roll up total revenue by Country and sort descending — identify the top 10 markets
+For the top 5 countries, plot monthly revenue trends on the same line chart
+Compute the Average Order Value (AOV) per country = TotalRevenue / unique InvoiceNo
+Identify any country with unusually high AOV — is this a data quality issue or real?
+
+Starter Code
+pivot = df.pivot_table(values='TotalRevenue', index='DayOfWeek', columns='Hour', aggfunc='sum')
+plt.figure(figsize=(16, 5))
+sns.heatmap(pivot, cmap='YlOrRd', annot=False)
+plt.title('Revenue by Day of Week x Hour')
+plt.yticks([0.5,1.5,2.5,3.5,4.5,5.5,6.5], ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'])
+plt.show()
+by_country = df.groupby('Country').agg(
+    Revenue=('TotalRevenue','sum'), Orders=('InvoiceNo','nunique'),
+    Customers=('CustomerID','nunique')).sort_values('Revenue', ascending=False).head(10)
+by_country['AOV'] = by_country['Revenue'] / by_country['Orders']
+print(by_country.round(2))
+
+
+=== TABLE ===
+Deliverable Day-hour heatmap identifying 3 peak time slots, top-10 country table with AOV, monthly trend chart for top 5 countries, and a 4-sentence narrative of key findings.
+=============
+
+
+
+
+Task 11: Multivariate Correlation Heatmap & PCA
+
+=== TABLE ===
+Difficulty: Hard | Time: ~25 min | Points: 20 | Dataset: S&P 500 Stock Prices (yfinance)
+=============
+
+
+Key Concepts: Multivariate Analysis | Correlation | PCA | Dimensionality | Feature Relationships
+Compute daily returns for multiple S&P 500 stocks, build a full correlation matrix, and apply PCA to understand how much variance the first 2 components explain. Identify which stocks move together.
+
+Step-by-Step Instructions
+Compute daily log returns: returns = np.log(prices / prices.shift(1)).dropna()
+Plot the correlation heatmap of all pairwise stock return correlations
+Identify 3 pairs with highest correlation — do they belong to the same sector?
+Standardize returns using StandardScaler and apply PCA with n_components=4
+Plot a scree plot (explained variance ratio vs. number of components)
+Plot the first 2 principal components as a scatter — what does each axis represent?
+
+Starter Code
+import yfinance as yf
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+tickers = ['AAPL','MSFT','GOOGL','AMZN','TSLA','JPM','BAC','XOM','JNJ','PG']
+prices = yf.download(tickers, start='2020-01-01', end='2024-01-01')['Close']
+returns = np.log(prices / prices.shift(1)).dropna()
+sns.heatmap(returns.corr(), annot=True, fmt='.2f', cmap='coolwarm')
+pca = PCA(n_components=4)
+pcs = pca.fit_transform(StandardScaler().fit_transform(returns))
+plt.plot(range(1,5), pca.explained_variance_ratio_.cumsum(), 'bo-')
+plt.xlabel('Components'); plt.ylabel('Cumulative Variance Explained')
+
+
+=== TABLE ===
+Deliverable Correlation heatmap, scree plot, scatter of PC1 vs PC2 with stock labels, and interpretation of what the top 2 principal components might represent economically.
+=============
+
+
+
+
+Task 12: Hypothesis Testing on Group Differences
+
+=== TABLE ===
+Difficulty: Medium | Time: ~18 min | Points: 15 | Dataset: Global Health (Gapminder)
+=============
+
+
+Key Concepts: Statistical Testing | ANOVA | Bivariate Analysis | Distributions | p-value
+Test whether life expectancy differs significantly between continents using statistical hypothesis testing. Apply one-way ANOVA and post-hoc Tukey HSD, then visualize distributions using violin plots.
+
+Step-by-Step Instructions
+State the null hypothesis: H0 = mean life expectancy is equal across all continents
+Check ANOVA assumptions: run Levene's test for equal variances (scipy.stats.levene)
+Run one-way ANOVA using scipy.stats.f_oneway() on grouped lifeExp values
+If p < 0.05, run Tukey HSD post-hoc test to identify which continent pairs differ
+Plot violin plots of lifeExp grouped by continent using seaborn violinplot
+Report effect size using Eta-squared: n^2 = SS_between / SS_total
+
+Starter Code
+from scipy import stats
+from statsmodels.stats.multicomp import pairwise_tukeyhsd
+groups = [df[df['continent']==c]['lifeExp'].values for c in df['continent'].unique()]
+lev_stat, lev_p = stats.levene(*groups)
+print(f"Levene's test: F={lev_stat:.2f}, p={lev_p:.4f}")
+f_stat, p_val = stats.f_oneway(*groups)
+print(f"ANOVA: F={f_stat:.2f}, p={p_val:.6f}")
+if p_val < 0.05:
+    tukey = pairwise_tukeyhsd(df['lifeExp'], df['continent'])
+    print(tukey.summary())
+plt.figure(figsize=(12,6))
+sns.violinplot(data=df, x='continent', y='lifeExp', palette='Set2')
+plt.title("Life Expectancy Distribution by Continent")
+
+
+=== TABLE ===
+Deliverable ANOVA and Levene's test results table, Tukey HSD pairwise comparison table, violin plot, and a paragraph interpreting the statistical findings in plain English.
+=============
+
+
+
+
+Task 13: Anomaly Detection in Climate Data
+
+=== TABLE ===
+Difficulty: Hard | Time: ~22 min | Points: 20 | Dataset: Climate / Weather History (NASA/NOAA)
+=============
+
+
+Key Concepts: Anomaly Detection | Patterns | Z-Score | Rolling Statistics | Residual Analysis
+Apply multiple anomaly detection strategies to daily temperature data. Distinguish between point anomalies (single extreme days), contextual anomalies (unusual for that season), and collective anomalies (multi-day).
+
+Step-by-Step Instructions
+Compute a 7-day and 30-day rolling mean and standard deviation for temperature
+Flag point anomalies: days where temperature deviates > 2.5 standard deviations from the 30-day rolling mean
+Compute seasonal z-scores: group data by month and compute z-score within each month group
+Flag contextual anomalies: days in the bottom 5th percentile of their respective month
+Detect collective anomalies: runs of 5+ consecutive days where temperature is above the 90th percentile
+Plot all anomalies highlighted on the time series with distinct marker shapes for each type
+
+Starter Code
+ts = df['actual_mean_temp'].dropna()
+rolling_mean = ts.rolling(30, center=True).mean()
+rolling_std = ts.rolling(30, center=True).std()
+z_rolling = (ts - rolling_mean) / rolling_std
+point_anomalies = ts[z_rolling.abs() > 2.5]
+df_temp = df[['date','actual_mean_temp']].dropna().copy()
+df_temp['date'] = pd.to_datetime(df_temp['date'])
+df_temp['month'] = df_temp['date'].dt.month
+df_temp['month_z'] = df_temp.groupby('month')['actual_mean_temp'].transform(
+    lambda x: (x - x.mean()) / x.std())
+contextual = df_temp[df_temp['month_z'].abs() > 2.0]
+print(f"Point: {len(point_anomalies)} | Contextual: {len(contextual)}")
+
+
+=== TABLE ===
+Deliverable Time series plot with 3 anomaly types highlighted in different colors/shapes, summary table of anomaly counts per type, interpretation of the most notable anomalous period.
+=============
+
+
+
+
+Task 14: Customer Cohort Analysis
+
+=== TABLE ===
+Difficulty: Hard | Time: ~25 min | Points: 20 | Dataset: Online Retail (UCI)
+=============
+
+
+Key Concepts: Data Drilling | Cohort Analysis | Retention | Granularity | Pivot Tables
+Build a cohort retention analysis to understand how long customers remain active after their first purchase. This demonstrates drilling from transaction grain -> customer grain -> cohort grain — three levels of granularity.
+
+Step-by-Step Instructions
+Assign each customer a cohort_month = the month of their very first purchase
+Compute the order_month for every transaction
+Calculate cohort_period = months elapsed between order_month and cohort_month
+Build a cohort size table: count distinct customers per cohort_month in period 0
+Build a retention matrix: % of cohort still purchasing in each subsequent period
+Plot the retention matrix as a heatmap (cohorts as rows, periods as columns)
+
+Starter Code
+df['order_month'] = df['InvoiceDate'].dt.to_period('M')
+df['cohort_month'] = df.groupby('CustomerID')['order_month'].transform('min')
+df['cohort_period'] = (df['order_month'] - df['cohort_month']).apply(lambda x: x.n)
+cohort_data = df.groupby(['cohort_month','cohort_period'])['CustomerID'].nunique().reset_index()
+cohort_pivot = cohort_data.pivot_table(index='cohort_month', columns='cohort_period', values='CustomerID')
+cohort_size = cohort_pivot.iloc[:, 0]
+retention = cohort_pivot.divide(cohort_size, axis=0) * 100
+plt.figure(figsize=(16, 8))
+sns.heatmap(retention.round(1), annot=True, fmt='.1f', cmap='Blues', vmin=0, vmax=50)
+plt.title("Customer Retention by Cohort (%)")
+
+
+=== TABLE ===
+Deliverable Retention heatmap, table of 3-month and 6-month average retention rates, and a business narrative explaining what cohort analysis reveals that aggregate metrics cannot.
+=============
+
+
+
+
+Task 15: Integrated EDA Dashboard — Synthesis Challenge
+
+=== TABLE ===
+Difficulty: Hard | Time: ~30 min | Points: 25 | Dataset: All Datasets (Capstone)
+=============
+
+
+Key Concepts: EDA Synthesis | Data Storytelling | Multivariate Analysis | Business Insights | Anomalies | Patterns
+Final capstone task. Synthesize findings from all previous tasks into a coherent data story. Present 5 key insights, 3 actionable recommendations, and 2 unanswered questions requiring additional data.
+
+Step-by-Step Instructions
+Review your outputs from Tasks 1-14 and extract the 5 most surprising or business-relevant findings
+Build a 2x3 summary dashboard using matplotlib subplots — one panel per key insight with annotation
+For each finding, classify it: outlier, pattern, correlation, anomaly, or segmentation insight
+Write 3 data-driven business recommendations, each referencing a specific quantitative finding
+Identify 2 analytical gaps: questions you cannot answer with this data — and propose additional data needed
+Prepare a 5-minute verbal summary for a non-technical executive audience
+
+Starter Code
+fig, axes = plt.subplots(2, 3, figsize=(16, 10))
+fig.suptitle('EDA Synthesis Dashboard', fontsize=16, fontweight='bold')
+# Panel 1: GDP vs Life Expectancy scatter
+axes[0,0].scatter(np.log(df_gapminder['gdpPercap']), df_gapminder['lifeExp'], alpha=0.4, s=20)
+axes[0,0].set_title('Insight 1: GDP-Health Relationship')
+# Panel 2: RFM Segment distribution (from Task 6)
+# rfm['Segment'].value_counts().plot.bar(ax=axes[0,1])
+# Panel 3-6: Add your key findings from Tasks 5,7,10,13
+plt.tight_layout()
+plt.savefig('eda_summary_dashboard.png', dpi=150, bbox_inches='tight')
+print("Dashboard saved.")
+
+
+=== TABLE ===
+Deliverable 2x3 summary dashboard image, written report of 5 insights + 3 recommendations + 2 open questions (~400 words total). This is your capstone submission.
+=============
+
+
+
+Part 4: Reference Glossary
+Key terms for this lab. Refer to this section if you encounter an unfamiliar concept during your tasks.
+
+
+=== TABLE ===
+Term | Definition | Related Concept
+EDA | Exploratory Data Analysis — open-ended investigation using statistical and visual methods before formal modelling (Tukey, 1977) | Data Science pipeline
+Distribution | How values of a variable are spread across its range; described by shape (normal, skewed, bimodal), mean, and variance | Histogram, KDE plot
+Skewness | Asymmetry of a distribution. Positive skew: long right tail. Negative skew: long left tail. Symmetric: skew = 0 | Mean > Median in right skew
+Kurtosis | Measure of tail heaviness. High kurtosis = more extreme outliers than normal distribution (leptokurtic) | Outlier sensitivity
+Outlier | Data point lying far outside the typical range; may indicate error, fraud, or rare genuine event | IQR, Z-score methods
+Anomaly | Observation deviating from expected patterns; broader than outlier — can be contextual or collective | Isolation Forest, LOF
+Correlation | Statistical measure of the linear relationship between two numeric variables; ranges from -1 to +1 | Pearson r, Spearman rho
+Multicollinearity | High correlation between predictor variables; problematic for regression; detected via VIF | VIF > 10 = severe
+Imputation | Filling missing values using statistical estimates (mean, median) or model-based methods (KNN, MICE) | MCAR, MAR, MNAR
+Granularity | Level of detail in data. The grain = most atomic unit (e.g., 1 row = 1 transaction) | Drill-down, roll-up
+Cardinality | Number of unique values in a categorical column. High cardinality complicates encoding | One-hot encoding
+Seasonality | Periodic fluctuations in time series data repeating at fixed intervals (daily/weekly/yearly) | STL decomposition
+Feature Engineering | Creating new informative variables from raw data (e.g., extracting month from datetime) | Domain knowledge
+Binning | Converting continuous variables into discrete buckets (equal-width, equal-frequency, domain-driven) | pd.cut(), pd.qcut()
+PCA | Principal Component Analysis — dimensionality reduction by projecting data onto directions of maximum variance | Scree plot, loadings
+RFM | Recency, Frequency, Monetary — customer value segmentation framework based on purchase behavior | Customer lifetime value
+Cohort | Group of customers who share a common starting experience (e.g., first purchase in same month) | Retention analysis
+Association Rule | If-then pattern: 'customers who buy X also buy Y'. Measured by support, confidence, and lift | Apriori algorithm
+IQR | Interquartile Range = Q3 - Q1. Spans the middle 50% of data. Used to define outlier fences | Whiskers in box plot
+p-value | Probability of observing results as extreme as the data, assuming the null hypothesis is true. p < 0.05 = significant | ANOVA, t-test
+=============
+
+
+Part 5: 3-Hour Session Planner
+Use this guide to pace yourself through the lab. The tasks are grouped into three 60-minute blocks. If you fall behind, prioritize completing tasks fully over attempting more tasks partially.
+
+
+=== TABLE ===
+Time Block | Tasks | Focus Area | EDA Skills Practiced
+0:00 – 1:00 | 1 – 5 | Foundation: Profiling, Distributions, Cleaning, Correlation, Time Series | Data types, univariate/bivariate EDA, feature engineering, temporal decomposition
+1:00 – 2:00 | 6 – 10 | Intermediate: Segmentation, Outliers, Rules, Geography, Patterns | Granularity drilling, RFM roll-up, outlier methods, association rules, geospatial EDA
+2:00 – 3:00 | 11 – 15 | Advanced: PCA, Statistics, Anomalies, Cohorts, Synthesis | Multivariate analysis, hypothesis testing, anomaly types, cohort retention, storytelling
+=============
+
+
+
+=== TABLE ===
+Grading Scale 0–100 pts: Needs improvement  |  101–140 pts: Satisfactory  |  141–170 pts: Proficient  |  171–200 pts: Distinction
+=============
+
+
+
+=== TABLE ===
+Required Python Libraries pandas, numpy, matplotlib, seaborn, scipy, statsmodels, scikit-learn, plotly, mlxtend, yfinance  Install all: pip install pandas numpy matplotlib seaborn scipy statsmodels scikit-learn plotly mlxtend yfinance
+=============
+
+
+Good luck — and enjoy exploring the data.

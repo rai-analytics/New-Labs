@@ -1,0 +1,78 @@
+Lab12: Organizing and Manipulating Data using Python
+Level: IntermediateDuration: 3 hoursTools: Python 3.x, Jupyter Notebook / Google ColabLibraries: pandas, numpy, matplotlib, seaborn
+Learning Objectives
+Understand the purpose and techniques of data organization.
+Perform sorting, filtering, slicing, and indexing operations in Python.
+Combine datasets using concatenation and merging.
+Transpose, reshape, and truncate dataframes.
+Validate and visualize organized data.
+Dataset
+Option 1: Titanic Dataset from Kaggle (https://www.kaggle.com/c/titanic/data)Option 2: Built-in Titanic dataset from Seaborn
+Example:
+import seaborn as snsdf = sns.load_dataset('titanic')
+Lab Tasks
+Part 1: Import and Explore Data
+Import pandas, numpy, seaborn, matplotlib.
+Load dataset (from Kaggle or seaborn).
+Display head, tail, info, and describe summary.
+Part 2: Sorting Data
+Sort dataset by age (ascending).
+Sort by fare (descending).
+Multi-key sorting by sex and age.
+Part 3: Filtering Data
+Filter passengers who are female and survived.
+Filter passengers with fare > 50.
+Filter passengers between ages 20 and 40.
+Use query() to find male passengers from class 1.
+Part 4: Slicing and Indexing
+Select specific columns.
+Display first 10 rows with iloc.
+Display selected rows and columns with loc.
+Change and reset index.
+Part 5: Appending and Concatenating
+Create dummy dataset and append to original.
+Concatenate male and female subsets.
+Part 6: Transposing and Reshaping
+Transpose first 5 rows.
+Create a pivot table (average fare by class and gender).
+Unpivot the pivot table using melt().
+Part 7: Truncating and Dropping
+Drop specific columns.
+Drop rows with missing values in age.
+Truncate dataset for ages between 18 and 40.
+Part 8: Data Validation and Visualization
+Check for null values and data types.
+Display summary statistics.
+Plot histograms and bar charts.
+Part 9: Save Organized Data
+Save organized dataset as titanic_cleaned.csv.
+Print final shape and confirmation.
+Challenge (Bonus Section)
+Perform all steps using NumPy arrays (for numeric columns only):
+1. Convert age and fare columns into arrays.2. Sort and filter these arrays manually.3. Print min, max, and mean.
+Deliverables
+1. Jupyter Notebook file with code, outputs, and comments.2. Final cleaned CSV file.3. Short written summary.
+Assessment Rubric (20 Marks)
+Criteria
+Description
+Marks
+Data exploration
+Loading, inspecting, and understanding dataset
+3
+Sorting, filtering, slicing
+Proper use of pandas methods
+5
+Appending & reshaping
+Correct use of concat, merge, pivot, melt
+5
+Data validation & visualization
+Checking integrity and plotting
+4
+Documentation & submission quality
+Readability, comments, explanation
+3
+Extension Ideas
+Use groupby to find survival rate by class and gender.
+Add a derived column Fare_Per_Person = Fare / Family_Size.
+Export results to Parquet and Excel formats.
+Compare pandas vs polars performance.

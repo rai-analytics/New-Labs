@@ -1,0 +1,192 @@
+--- Page 1 ---
+ 
+ 
+ 
+          
+  
+IT Specialist: Data Analytics Course Outline  
+   
+Course description   
+The Data Analytics course provides a gentle introduction to the responsible collection and reporting of data, 
+the concepts of data manipulation, data analytics, prediction from data, and data visualization. It aims to 
+provide learners with an understanding  of the fundamentals of data and to equip them with the skills 
+necessary to manipulate, analyze, and visualize data using various information and communications 
+technology tools. This course consists of lessons accompanied by videos to help learners achiev e their 
+learning goals. Upon completing this course, learners should be able to explain basic statistical terminology 
+and data analytics concepts, manipulate simple data sets, make simple predictions from data, and explain 
+insights from data using meaningful and appealing visualization.  
+Overall, this course covers the entire data analysis process, from understanding the basic principles to 
+reporting the results of data analysis. The knowledge and skills garnered by learners during the course will 
+be assessed through case studies, lab assignments, and quizzes. 
+Duration   
+3 Months in total 
+  
+Audience   
+This course is designed to equip students, interns or apprentices, and entry -level data analysts with the 
+foundational knowledge and skills necessary to perform entry -level data manipulation, analysis, 
+visualization, and communication. With the Data Analytics certificate, you could be considered for positions 
+such as entry-level data analysts or researchers, data analytics apprentices or interns, operations research 
+interns, market researchers, and business analysts.  
+ 
+Prerequisites   
+• Candidates should have at least 150 hours of instruction or hands-on experience with 
+cybersecurity 
+• 8th grade reading, writing, and communication skills 
+• Algebra 1 
+• Critical thinking and problem-solving skills 
+• General knowledge of Microsoft Excel 
+ 
+Course objectives   
+Upon successful completion of this course, students should be able to:     
+• Explain the basics of data 
+• Manipulate data 
+• Analyze data 
+• Create and use visualization from data to explain insights 
+• Explain data privacy laws and best practices for responsible data handling 
+  
+Required course materials   
+• Pearson CertPREP Data Analytics  
+Training outline   
+  
+Lesson 1: Data Basics  
+• Skill 1.1: Define the concept of data  
+o Define data and information  
+--- Page 2 ---
+ 
+ 
+ 
+          
+o Differentiate between data and information  
+o Define statistics and its relation with data  
+• Skill 1.2: Describe basic data variable types  
+o Define variables  
+o Identify different data types  
+o Define type checking  
+• Skill 1.3: Describe basic structures used in data analytics  
+o Define tables  
+o Define arrays  
+o Define lists  
+• Skill 1.4: Describe data categories (24 minutes) 
+o Differentiate between structured and unstructured data  
+o Identify and use different types of data  
+• Summary  
+• Labs 
+• Quiz 
+ 
+Lesson 2: Data Manipulation  
+• Skill 2.1: Import, store, and export data  
+o Describe ETL processing  
+o Perform ETL with relational data  
+o Perform ETL with data stored in delimited files  
+o Perform ETL with data stored in XML files  
+o Perform ETL with data stored in JSON files  
+• Skill 2.2: Clean data  
+o Perform data cleaning common practices  
+o Perform truncation  
+o Describe data validation  
+• Skill 2.3: Organize data  
+o Describe data organization  
+o Perform sorting  
+o Perform filtering  
+o Perform appending and slicing 
+o Perform pivoting  
+o Perform transposition  
+• Skill 2.4: Aggregate data  
+o Describe the aggregation function  
+o Use aggregation functions like COUNT, SUM, MIN, MAX, and AVG in SQL  
+o Use GROUP BY and HAVING in SQL 
+• Summary 
+• Labs 
+• Quiz  
+ 
+Lesson 3: Data Analysis 
+• Skill 3.1: Describe and differentiate between types of data analysis 
+o Perform descriptive analysis  
+o Perform diagnostic analysis  
+o Perform predictive analysis  
+o Perform prescriptive analysis  
+o Perform hypothesis testing  
+• Skill 3.2: Describe and differentiate between data aggregation and interpretation metrics  
+o Define data aggregation and data interpretation  
+o Define data interpretation  
+o Describe data aggregation and interpretation metrics  
+• Skill 3.3: Describe and differentiate between exploratory data analysis methods   
+--- Page 3 ---
+ 
+ 
+ 
+          
+o Find relationships in a dataset  
+o Identify outliers in a dataset 
+o Drill a dataset 
+o Mine a dataset  
+• Skill 3.4: Evaluate and explain the results of data analyses  
+o Perform a simple linear regression  
+o Interpret the results of a simple linear regression  
+o Use regression analysis for prediction  
+• Skill 3.5: Define and describe the role of artificial intelligence in data analysis   
+o Define artificial intelligence, algorithm, machine learning, and deep learning   
+o Discuss how machine learning algorithms help in data analysis  
+o Discuss how artificial intelligence algorithms work in data analysis  
+• Summary 
+• Labs 
+• Quiz  
+ 
+Lesson 4: Data Visualization and Communication  
+• Skill 4.1: Report data  
+o Use tables and charts to display information  
+o Disaggregate data  
+• Skill 4.2a and 4.3a: Create and derive conclusions from visualizations that compare one or more 
+categories of data  
+o Use different types of charts  
+▪ Column chart  
+▪ Bar chart  
+• Skill 4.2b and 4.3b: Create and derive conclusions from visualizations that show how individual 
+parts make up the whole  
+o Differentiate between the following types of graphical representations: 
+▪ Pie Chart  
+▪ Donut Chart  
+▪ Other variations on bar and column charts such as stacked bar and column 
+charts  
+• Skill 4.2c and 4.3c: Create and derive conclusions from visualizations that analyze trends  
+o Use different types of visualization:  
+▪ Line chart and variants of the line chart  
+▪ Waterfall chart  
+▪ Sankey Diagram  
+• Skill 4.2d and 4.3d: Create and derive conclusions from visualizations that determine the 
+distribution of data  
+o Use different types of visualizations  
+▪ Histograms  
+▪ Box and Whisker plot  
+• Skill 4.2e and 4.3e: Create and derive conclusions from visualizations that analyze the 
+relationship between sets of values  
+o Use different types of visualizations  
+▪ Scatter plot  
+▪ Bubble chart  
+• Summary 
+• Labs 
+• Quiz  
+ 
+Lesson 5: Responsible Analytics Practice  
+• Skill 5.1: Describe data privacy laws and best practices  
+o Describe the fair information practice principles  
+--- Page 4 ---
+ 
+ 
+ 
+          
+o Understand data privacy laws in the US  
+o Understand data privacy laws in Canada  
+o Understand data privacy laws in the EU  
+• Skill 5.2: Describe best practices for responsible data handling  
+o Handle PII, secure data, and protect anonymity within small datasets  
+o Balance the trade-off between interpretability and accuracy  
+o Generalize from a sample to a population  
+• Skill 5.3: Given a scenario, describe the types of bias that affect the collection and interpretation 
+of data  
+o Explain and identify different types of bias that affect the gathering of data   
+• Summary 
+• Labs 
+• Quiz  
+ 
+ 

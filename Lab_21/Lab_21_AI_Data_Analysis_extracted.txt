@@ -1,0 +1,109 @@
+Lab 21 – Artificial Intelligence in Data Analysis
+1. Definitions
+Artificial Intelligence (AI): The field of computer science focused on creating systems capable of performing tasks that typically require human intelligence, such as reasoning, learning, and decision-making.
+Machine Learning (ML): A subfield of AI that enables computers to learn patterns from data and improve performance on tasks without explicit programming.
+Algorithm: A step-by-step procedure or set of rules designed to solve a specific problem or perform a computation.
+2. Role of AI in Data Analysis
+- Automating pattern recognition
+- Enhancing predictive analytics
+- Improving decision-making
+- Supporting anomaly detection
+- Enabling natural language and image data processing
+3. Machine Learning in Data Analysis
+Machine learning algorithms identify trends, classify information, cluster similar data points, and support forecasting. Specific algorithms are not covered, but students will interact conceptually with ML workflows.
+4. Python Tasks Using 5 Different Datasets
+1. Iris Dataset – Classification basics
+Task:
+• Load the dataset
+• Perform basic EDA
+• Apply a simple ML workflow (train-test split, model fitting)
+• Evaluate results
+• Interpret how AI/ML supports decision-making
+
+Python Example:
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import accuracy_score
+import pandas as pd
+
+# Load dataset (replace with correct file path)
+df = pd.read_csv('dataset.csv')
+
+# Basic EDA
+print(df.head())
+2. Titanic Dataset – Data cleaning and preprocessing
+Task:
+• Load the dataset
+• Perform basic EDA
+• Apply a simple ML workflow (train-test split, model fitting)
+• Evaluate results
+• Interpret how AI/ML supports decision-making
+
+Python Example:
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import accuracy_score
+import pandas as pd
+
+# Load dataset (replace with correct file path)
+df = pd.read_csv('dataset.csv')
+
+# Basic EDA
+print(df.head())
+3. California Housing Dataset – Predictive modeling
+Task:
+• Load the dataset
+• Perform basic EDA
+• Apply a simple ML workflow (train-test split, model fitting)
+• Evaluate results
+• Interpret how AI/ML supports decision-making
+
+Python Example:
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import accuracy_score
+import pandas as pd
+
+# Load dataset (replace with correct file path)
+df = pd.read_csv('dataset.csv')
+
+# Basic EDA
+print(df.head())
+4. Wine Quality Dataset – Feature analysis
+Task:
+• Load the dataset
+• Perform basic EDA
+• Apply a simple ML workflow (train-test split, model fitting)
+• Evaluate results
+• Interpret how AI/ML supports decision-making
+
+Python Example:
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import accuracy_score
+import pandas as pd
+
+# Load dataset (replace with correct file path)
+df = pd.read_csv('dataset.csv')
+
+# Basic EDA
+print(df.head())
+5. MNIST Digits Dataset – Pattern recognition
+Task:
+• Load the dataset
+• Perform basic EDA
+• Apply a simple ML workflow (train-test split, model fitting)
+• Evaluate results
+• Interpret how AI/ML supports decision-making
+
+Python Example:
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import accuracy_score
+import pandas as pd
+
+# Load dataset (replace with correct file path)
+df = pd.read_csv('dataset.csv')
+
+# Basic EDA
+print(df.head())

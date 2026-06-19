@@ -1,0 +1,3 @@
+PassengerId,Survived,Age,Cabin
+1,0,22.0,
+2,1,,C85

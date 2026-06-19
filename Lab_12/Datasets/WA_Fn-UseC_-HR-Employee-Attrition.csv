@@ -1,0 +1,151 @@
+Age,Attrition,Department,Education,JobSatisfaction,MonthlyIncome,YearsAtCompany,Gender,JobRole,MaritalStatus,NumCompaniesWorked,OverTime,PercentSalaryHike,PerformanceRating,TotalWorkingYears,WorkLifeBalance,YearsInCurrentRole,YearsSinceLastPromotion,YearsWithCurrManager,EducationField
+41,No,Human Resources,4,3,6559,17,Female,Manufacturing Director,Married,9,No,21,3,36,2,10,5,10,Other
+52,Yes,Sales,4,3,18199,1,Male,Laboratory Technician,Married,6,Yes,22,3,26,2,11,3,1,Other
+30,No,Human Resources,2,2,9291,10,Male,Research Scientist,Married,6,No,25,4,28,2,11,9,3,Other
+51,Yes,Sales,3,2,10160,12,Male,Research Scientist,Divorced,0,Yes,17,3,19,1,3,5,0,Life Sciences
+28,No,Human Resources,5,4,2112,3,Male,Manager,Single,8,Yes,14,3,24,2,12,6,1,Technical Degree
+53,No,Sales,2,3,17924,6,Male,Sales Executive,Divorced,7,No,21,3,5,4,3,8,12,Medical
+34,No,Sales,4,2,18523,10,Male,Manager,Single,3,Yes,12,3,35,2,8,9,7,Medical
+52,No,R&D,2,3,3424,3,Female,Manager,Divorced,9,Yes,15,3,1,2,6,6,5,Medical
+35,Yes,Human Resources,3,2,12808,14,Female,Sales Executive,Married,4,No,22,3,21,4,3,5,1,Medical
+57,No,Human Resources,5,1,8043,0,Male,Laboratory Technician,Married,1,Yes,13,3,31,2,2,0,11,Other
+39,No,Sales,3,1,8989,2,Female,Manager,Married,8,No,16,3,15,4,5,1,14,Medical
+41,No,Sales,1,3,8261,13,Female,Laboratory Technician,Divorced,5,No,18,3,17,2,2,0,5,Technical Degree
+36,No,Sales,5,4,2887,5,Male,Manager,Single,2,No,17,3,4,4,5,8,9,Other
+54,No,R&D,3,2,18433,17,Female,Healthcare Representative,Single,6,No,13,3,35,2,10,9,8,Medical
+56,No,R&D,4,2,18402,0,Female,Sales Executive,Married,8,No,18,3,29,4,12,9,6,Life Sciences
+38,No,Sales,5,1,14253,5,Female,Manager,Married,2,Yes,12,3,18,1,10,8,8,Marketing
+25,No,Human Resources,5,1,9846,5,Female,Healthcare Representative,Married,1,Yes,20,3,22,4,12,6,4,Marketing
+45,No,Human Resources,2,4,8432,15,Female,Manufacturing Director,Married,6,Yes,19,3,33,2,12,12,6,Marketing
+22,No,R&D,4,4,15452,4,Female,Healthcare Representative,Single,6,No,14,3,12,2,11,1,10,Other
+34,No,R&D,1,4,15395,16,Female,Research Scientist,Divorced,3,No,11,3,28,3,8,5,14,Medical
+54,No,Sales,3,3,5765,9,Female,Manager,Divorced,8,No,18,3,35,4,5,10,13,Other
+53,No,Human Resources,2,1,17950,17,Male,Healthcare Representative,Divorced,7,No,17,3,21,1,11,3,6,Technical Degree
+36,No,Sales,3,3,14502,6,Male,Laboratory Technician,Divorced,0,Yes,21,3,35,4,3,0,11,Life Sciences
+44,No,R&D,1,1,11741,2,Female,Manufacturing Director,Married,0,Yes,23,3,8,4,14,0,11,Life Sciences
+51,No,Human Resources,1,1,7941,12,Female,Manager,Married,4,No,15,3,38,1,4,11,2,Marketing
+28,Yes,Human Resources,5,2,6855,14,Male,Research Scientist,Married,5,No,20,3,18,4,12,4,6,Marketing
+29,No,R&D,1,1,17166,19,Female,Healthcare Representative,Divorced,2,Yes,23,4,37,1,5,11,0,Marketing
+38,No,Sales,3,1,7788,18,Female,Manufacturing Director,Married,8,No,15,3,5,1,10,1,8,Medical
+28,No,Sales,4,3,2201,2,Male,Manager,Married,9,No,17,3,14,4,2,3,9,Technical Degree
+56,Yes,Human Resources,4,1,12561,3,Male,Manufacturing Director,Single,5,No,15,3,19,4,7,0,12,Technical Degree
+45,No,R&D,5,3,18901,4,Male,Research Scientist,Single,3,Yes,18,3,8,2,3,3,5,Technical Degree
+22,No,Human Resources,3,4,9737,0,Female,Healthcare Representative,Married,6,Yes,21,4,31,2,7,10,4,Technical Degree
+34,No,R&D,3,1,3988,3,Female,Manufacturing Director,Single,7,No,23,3,3,3,9,5,6,Marketing
+37,No,Sales,1,1,17441,11,Male,Manufacturing Director,Single,8,Yes,16,4,17,3,9,9,4,Life Sciences
+58,No,R&D,3,3,13737,9,Male,Sales Executive,Married,5,No,23,4,4,4,2,3,9,Marketing
+29,Yes,Sales,2,4,16256,19,Female,Manufacturing Director,Married,5,No,15,4,19,1,9,0,4,Technical Degree
+23,No,R&D,1,2,9162,12,Male,Sales Executive,Married,7,Yes,19,3,22,3,6,6,10,Marketing
+34,No,Human Resources,2,4,15065,13,Female,Healthcare Representative,Married,4,No,21,3,10,4,10,13,9,Technical Degree
+36,No,Sales,5,3,16114,4,Female,Manager,Divorced,2,No,12,3,36,3,12,1,10,Other
+43,No,Human Resources,4,4,10399,3,Male,Manager,Divorced,2,Yes,11,3,21,1,11,8,6,Life Sciences
+49,No,Human Resources,5,3,7633,13,Male,Healthcare Representative,Married,5,No,18,3,3,4,8,12,9,Other
+23,No,Sales,4,3,7755,9,Female,Healthcare Representative,Single,1,No,22,3,28,1,3,2,14,Medical
+53,No,Sales,5,2,12825,16,Male,Laboratory Technician,Married,5,No,13,3,33,4,7,7,6,Marketing
+55,No,Human Resources,3,1,6117,9,Male,Healthcare Representative,Married,5,Yes,24,3,12,3,2,12,12,Medical
+28,No,Human Resources,2,3,3518,6,Male,Manufacturing Director,Single,7,No,21,3,8,2,6,7,10,Marketing
+50,Yes,Human Resources,4,3,18346,15,Male,Manager,Divorced,6,Yes,22,3,30,3,2,2,14,Other
+41,No,Human Resources,1,2,4600,0,Female,Research Scientist,Married,7,No,22,3,6,3,11,3,2,Technical Degree
+40,No,Sales,2,3,15237,16,Female,Manager,Married,8,No,22,3,3,2,14,1,2,Technical Degree
+32,Yes,Sales,1,1,5554,8,Female,Sales Executive,Divorced,5,No,17,3,18,2,14,3,9,Marketing
+44,No,Human Resources,2,2,18193,5,Female,Manager,Divorced,2,No,20,3,29,4,6,10,11,Technical Degree
+28,No,R&D,2,1,17253,18,Male,Laboratory Technician,Single,9,Yes,23,3,30,4,13,10,12,Other
+34,No,R&D,5,1,18194,12,Male,Healthcare Representative,Divorced,2,Yes,21,4,34,1,10,10,14,Technical Degree
+31,No,Sales,4,2,3742,2,Female,Healthcare Representative,Divorced,0,No,18,3,20,1,9,13,2,Other
+44,No,Human Resources,4,3,3306,6,Female,Manager,Divorced,4,No,25,3,30,3,9,8,5,Medical
+35,No,Human Resources,2,1,5849,8,Male,Research Scientist,Single,3,No,23,3,18,2,10,1,11,Other
+45,No,Sales,3,1,14360,4,Female,Research Scientist,Divorced,8,No,23,3,30,1,10,11,14,Life Sciences
+21,No,R&D,3,1,14768,9,Female,Laboratory Technician,Divorced,8,No,16,3,31,3,5,11,5,Life Sciences
+24,No,R&D,1,1,15032,16,Male,Sales Executive,Single,4,No,22,3,1,2,1,12,12,Life Sciences
+52,Yes,R&D,1,2,6195,11,Female,Manager,Divorced,9,No,20,3,9,4,10,2,12,Marketing
+26,Yes,Sales,5,2,9619,15,Male,Healthcare Representative,Divorced,3,No,24,3,1,3,2,14,2,Marketing
+25,No,R&D,2,4,11280,2,Male,Manager,Single,6,Yes,19,3,1,4,5,10,2,Marketing
+34,No,Sales,1,4,4642,8,Female,Laboratory Technician,Married,5,Yes,17,3,23,1,13,10,7,Other
+34,No,Sales,1,1,11369,14,Male,Manufacturing Director,Single,3,Yes,25,4,16,1,3,14,7,Marketing
+50,No,Human Resources,2,3,16296,4,Female,Manufacturing Director,Divorced,9,No,20,4,31,2,5,3,6,Medical
+49,Yes,R&D,5,1,17438,12,Male,Laboratory Technician,Divorced,1,No,15,3,15,3,0,4,9,Life Sciences
+25,No,Sales,1,3,17674,13,Female,Healthcare Representative,Divorced,0,No,18,3,15,4,9,0,3,Other
+36,No,R&D,5,1,6757,19,Female,Laboratory Technician,Single,3,Yes,25,3,38,2,11,6,14,Life Sciences
+55,No,R&D,4,4,4994,14,Female,Healthcare Representative,Divorced,3,No,12,3,30,1,0,13,3,Marketing
+20,No,Human Resources,5,4,17226,15,Male,Research Scientist,Divorced,0,Yes,17,3,23,1,2,9,2,Other
+22,Yes,R&D,3,3,3271,12,Male,Laboratory Technician,Single,5,No,25,4,0,3,7,6,4,Technical Degree
+30,No,Human Resources,3,1,3813,16,Female,Healthcare Representative,Married,3,Yes,14,3,10,4,7,8,2,Medical
+48,No,Sales,5,3,10475,7,Male,Laboratory Technician,Married,0,Yes,19,3,20,3,10,3,12,Marketing
+33,No,R&D,3,4,6396,1,Female,Laboratory Technician,Divorced,0,Yes,22,3,3,4,3,13,7,Marketing
+49,No,Sales,4,1,11283,4,Female,Healthcare Representative,Single,0,No,11,4,6,4,5,13,6,Medical
+39,No,R&D,2,1,15318,5,Male,Healthcare Representative,Divorced,7,Yes,17,3,25,3,14,5,12,Medical
+46,No,Sales,3,3,19200,11,Female,Sales Executive,Single,9,No,16,3,11,2,7,10,2,Technical Degree
+39,Yes,R&D,3,2,2082,17,Male,Laboratory Technician,Single,7,No,18,3,30,3,6,1,8,Marketing
+20,No,R&D,5,3,3920,0,Female,Manufacturing Director,Married,1,No,15,3,16,3,10,11,11,Marketing
+27,No,R&D,4,4,9817,16,Male,Laboratory Technician,Married,6,No,25,3,32,1,6,11,13,Life Sciences
+59,No,R&D,2,4,13683,10,Female,Laboratory Technician,Single,7,No,11,4,10,1,12,13,12,Other
+38,No,R&D,5,4,13336,9,Female,Healthcare Representative,Divorced,7,Yes,11,3,27,3,3,3,4,Other
+33,Yes,R&D,5,4,17596,18,Male,Laboratory Technician,Married,9,No,19,3,31,3,8,1,8,Life Sciences
+29,No,R&D,4,4,4093,13,Female,Manager,Divorced,6,No,25,3,0,1,11,9,6,Other
+19,No,R&D,2,2,14905,9,Female,Laboratory Technician,Married,4,No,20,3,27,4,9,4,14,Medical
+58,Yes,R&D,4,1,10367,14,Male,Manager,Married,0,No,16,3,6,3,5,14,6,Other
+41,No,Sales,2,3,7285,18,Female,Manufacturing Director,Divorced,8,No,20,3,1,2,13,6,5,Other
+52,No,Human Resources,4,3,12896,3,Male,Healthcare Representative,Married,6,Yes,15,3,23,2,11,12,1,Life Sciences
+47,No,R&D,5,4,6937,1,Female,Laboratory Technician,Married,1,Yes,25,3,3,2,10,0,8,Technical Degree
+47,No,Human Resources,5,3,18753,8,Male,Manager,Divorced,5,No,11,3,18,3,2,14,5,Other
+52,No,R&D,1,4,14977,9,Female,Manager,Married,1,Yes,16,3,25,4,4,9,7,Other
+36,No,R&D,3,2,9674,10,Female,Manager,Married,0,Yes,16,4,10,4,4,9,0,Technical Degree
+25,No,Sales,4,2,19748,13,Female,Research Scientist,Married,6,No,13,3,39,1,13,6,4,Life Sciences
+43,No,Sales,1,1,5676,6,Male,Sales Executive,Divorced,1,Yes,23,3,10,3,4,9,11,Technical Degree
+57,No,Human Resources,3,2,4426,14,Male,Manufacturing Director,Single,1,No,18,3,2,4,7,12,0,Life Sciences
+24,No,Sales,4,2,4962,18,Male,Laboratory Technician,Divorced,4,Yes,24,3,11,3,8,5,9,Medical
+47,No,Sales,2,1,2859,14,Male,Research Scientist,Single,4,Yes,25,3,2,1,12,5,10,Life Sciences
+24,Yes,Human Resources,3,3,14048,7,Female,Laboratory Technician,Married,6,Yes,11,3,26,1,8,11,13,Medical
+20,No,Sales,5,4,6138,10,Female,Laboratory Technician,Single,0,No,11,3,1,1,12,7,7,Medical
+18,No,R&D,1,4,4424,8,Male,Healthcare Representative,Divorced,7,Yes,16,3,15,2,5,7,7,Life Sciences
+53,Yes,Human Resources,3,3,12409,14,Male,Healthcare Representative,Divorced,2,Yes,20,3,1,3,5,5,0,Marketing
+42,No,Human Resources,3,1,6017,0,Male,Healthcare Representative,Married,3,No,23,3,29,1,8,2,8,Life Sciences
+54,No,R&D,5,3,12451,0,Female,Research Scientist,Single,8,No,11,4,19,3,3,4,1,Other
+18,Yes,Sales,4,2,12278,18,Male,Laboratory Technician,Married,3,Yes,16,3,37,2,5,1,11,Other
+32,No,Human Resources,2,1,12996,2,Male,Sales Executive,Married,9,No,11,3,27,2,3,14,8,Marketing
+54,No,Human Resources,5,1,3134,9,Female,Manufacturing Director,Divorced,4,Yes,24,4,24,1,10,13,0,Medical
+30,No,R&D,2,1,7119,7,Female,Healthcare Representative,Single,6,Yes,23,4,31,1,0,4,11,Marketing
+57,Yes,R&D,4,4,7694,14,Male,Healthcare Representative,Single,3,No,16,3,9,4,6,13,9,Other
+25,Yes,Sales,3,3,6164,9,Female,Laboratory Technician,Single,0,No,13,3,39,3,13,8,13,Marketing
+22,No,Human Resources,2,1,7039,0,Male,Laboratory Technician,Single,8,No,24,3,32,1,9,9,13,Life Sciences
+26,No,Sales,1,1,16631,17,Female,Research Scientist,Married,3,Yes,24,3,12,4,10,0,8,Marketing
+18,No,Sales,1,1,12442,1,Male,Research Scientist,Married,8,No,25,3,36,3,11,9,3,Medical
+53,No,R&D,5,3,10252,18,Male,Healthcare Representative,Divorced,5,Yes,18,3,15,1,5,4,8,Life Sciences
+52,Yes,Human Resources,4,4,19721,12,Male,Laboratory Technician,Married,0,No,23,3,21,4,8,11,6,Technical Degree
+19,No,Human Resources,5,2,19568,0,Male,Sales Executive,Married,2,Yes,25,3,19,4,6,5,10,Other
+57,No,Human Resources,5,4,3551,1,Female,Manufacturing Director,Divorced,1,No,16,3,26,3,12,13,5,Other
+40,No,R&D,5,1,14625,15,Female,Laboratory Technician,Divorced,8,Yes,23,3,15,4,6,10,14,Marketing
+26,No,R&D,1,4,3629,14,Female,Laboratory Technician,Divorced,0,No,21,3,33,3,1,6,4,Life Sciences
+51,No,R&D,1,4,19910,12,Female,Manager,Married,8,Yes,23,3,31,3,11,8,10,Technical Degree
+31,No,R&D,5,2,3361,15,Male,Research Scientist,Married,8,No,11,3,25,3,10,5,8,Life Sciences
+21,Yes,R&D,1,3,6370,16,Male,Manufacturing Director,Divorced,7,No,25,4,24,2,14,4,1,Other
+47,No,Human Resources,4,3,7283,6,Female,Healthcare Representative,Divorced,7,Yes,15,3,1,4,8,11,13,Life Sciences
+48,No,Sales,5,4,9610,16,Female,Laboratory Technician,Divorced,0,No,18,3,11,3,9,6,12,Technical Degree
+55,No,Human Resources,1,4,12558,6,Female,Healthcare Representative,Married,7,Yes,13,3,39,1,8,12,10,Marketing
+28,No,Sales,2,3,16924,12,Female,Laboratory Technician,Married,9,Yes,22,3,8,2,5,0,13,Medical
+52,No,R&D,5,3,16839,4,Female,Healthcare Representative,Single,2,No,16,4,11,2,12,10,11,Life Sciences
+25,No,Sales,5,2,13949,16,Male,Manufacturing Director,Married,6,Yes,15,3,25,4,2,13,1,Medical
+20,Yes,Human Resources,4,1,12626,2,Male,Research Scientist,Married,0,No,16,3,8,3,0,4,10,Other
+31,No,Human Resources,3,4,3993,6,Male,Manufacturing Director,Married,0,No,20,3,9,4,3,14,11,Marketing
+30,No,Sales,3,3,2869,16,Female,Manager,Divorced,9,Yes,11,3,31,2,13,1,14,Marketing
+49,No,R&D,4,4,3014,6,Female,Sales Executive,Married,4,No,17,3,33,3,13,3,8,Life Sciences
+51,No,R&D,4,4,12103,0,Female,Research Scientist,Divorced,4,Yes,19,3,19,1,2,6,11,Marketing
+36,No,Human Resources,4,3,18986,16,Female,Manufacturing Director,Single,7,Yes,12,3,38,3,13,4,2,Life Sciences
+55,Yes,Sales,3,2,14013,16,Male,Manager,Single,6,No,20,3,1,2,11,11,7,Life Sciences
+33,No,R&D,4,4,2690,10,Male,Sales Executive,Divorced,7,No,25,3,0,1,0,5,10,Medical
+19,No,R&D,1,2,18873,2,Female,Manager,Divorced,5,Yes,15,4,35,3,2,1,14,Marketing
+57,Yes,Human Resources,5,3,12748,14,Male,Laboratory Technician,Divorced,5,Yes,20,3,23,1,13,2,8,Life Sciences
+34,No,R&D,5,1,10024,10,Male,Laboratory Technician,Married,1,No,14,3,26,1,13,6,7,Medical
+51,No,Sales,2,1,18678,15,Female,Healthcare Representative,Single,5,No,16,3,1,2,3,10,3,Technical Degree
+59,No,Human Resources,2,4,7488,8,Female,Research Scientist,Divorced,4,No,16,4,30,1,12,1,11,Medical
+33,No,Human Resources,5,3,13035,0,Female,Laboratory Technician,Married,2,No,21,3,13,4,12,11,0,Medical
+55,No,Sales,1,2,14855,15,Female,Manager,Single,5,Yes,12,3,1,2,14,5,3,Life Sciences
+19,No,Human Resources,3,4,4817,8,Female,Research Scientist,Married,7,No,12,3,28,4,13,4,13,Other
+19,No,R&D,3,3,6458,18,Female,Laboratory Technician,Single,8,Yes,14,3,14,1,7,9,8,Other
+43,No,R&D,1,3,7307,11,Male,Healthcare Representative,Married,0,Yes,11,3,11,4,8,0,1,Other
+30,No,Sales,3,2,10933,18,Male,Manufacturing Director,Single,2,No,19,3,36,3,2,11,2,Medical
+48,No,R&D,4,4,19063,8,Female,Healthcare Representative,Single,2,Yes,24,3,27,1,5,10,9,Life Sciences
+51,No,Sales,5,3,12659,6,Male,Sales Executive,Married,7,No,24,3,19,3,9,14,7,Marketing
+56,No,Sales,5,3,7738,13,Female,Laboratory Technician,Divorced,0,Yes,23,3,38,4,10,9,5,Medical
+20,No,R&D,1,3,7668,18,Female,Sales Executive,Single,4,No,17,3,23,3,14,10,7,Medical
+25,No,Sales,3,2,16427,18,Female,Sales Executive,Divorced,2,Yes,22,3,20,1,4,3,6,Life Sciences

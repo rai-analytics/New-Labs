@@ -1,0 +1,443 @@
+
+DATA ANALYTICS
+LAB 17
+Types of Data Analysis
+Descriptive | Diagnostic | Hypothesis Testing | Predictive | Prescriptive | PCA | Cluster | Association
+
+Learning Objective
+Apply, differentiate, and interpret all major types of data analysis using real-world Kaggle datasets.
+Student Name: ___________________________________
+Course / Section: ___________________________________
+Date Submitted: ___________________________________
+Instructor: ___________________________________
+
+
+Section 1: Lab Overview
+This lab guides you through eight distinct types of data analysis using ten curated datasets from Kaggle. Each exercise is designed to help you recognize when each analysis method is appropriate, implement it in Python, and interpret the results in a meaningful way.
+
+By the end of this lab, you will be able to:
+Define and apply descriptive, diagnostic, hypothesis testing, predictive, and prescriptive analysis
+Implement Principal Component Analysis (PCA) for dimensionality reduction
+Perform cluster analysis and association rule mining
+Select the appropriate analysis type for a given business or research problem
+Communicate findings with visualizations and written interpretation
+
+Estimated Time: 4-6 hours
+Tools Required: Python 3.9+, Jupyter Notebook, pandas, numpy, matplotlib, seaborn, scikit-learn, mlxtend
+Submission Format: Jupyter Notebook (.ipynb) exported as PDF + this completed lab report
+
+
+Section 2: Analysis Types Quick Reference
+Review the table below before beginning. It defines each analysis type and maps it to the datasets you will use in this lab.
+
+Analysis Type
+Definition
+Lab Application
+Descriptive
+Summarizes past data using statistics and visualizations to understand what happened.
+Datasets 1, 7, 8 — compute mean, median, mode, std dev, and create distribution plots.
+Diagnostic
+Investigates why something happened by finding correlations and root causes.
+Datasets 5, 9 — identify features correlated with heart disease or late delivery.
+Hypothesis Testing
+Uses statistical tests to validate or reject assumptions about data.
+Datasets 5, 8 — t-tests, chi-square, ANOVA on health and happiness metrics.
+Predictive
+Builds models to forecast future outcomes from historical patterns.
+Datasets 1, 2, 10 — regression and classification models.
+Prescriptive
+Recommends actions to achieve desired outcomes using optimization.
+Datasets 2, 9 — optimize pricing, recommend delivery strategies.
+Principal Component Analysis
+Reduces high-dimensional data to fewer components while preserving variance.
+Datasets 6, 10 — reduce features, visualize variance explained.
+Cluster Analysis
+Groups similar observations together without predefined labels.
+Datasets 3, 7 — K-Means clustering on customer/song data.
+Association Analysis
+Identifies items that frequently co-occur using support/confidence/lift metrics.
+Dataset 4 — Apriori/FP-Growth on retail basket data.
+
+
+Section 3: Kaggle Datasets
+All datasets are available on Kaggle (kaggle.com). Use the Kaggle API or download manually. Each dataset has been selected to best illustrate a specific type of analysis while remaining accessible to students.
+
+#
+Dataset Name (Kaggle)
+Analysis Type
+Size
+Key Variables
+1
+Titanic: Machine Learning from Disaster
+Descriptive + Predictive
+~891 rows
+Survived, Age, Pclass, Sex
+2
+House Prices: Advanced Regression
+Predictive + Prescriptive
+~1460 rows
+SalePrice, GrLivArea, Neighborhood
+3
+Customer Segmentation (Mall Customers)
+Cluster Analysis
+200 rows
+Age, Income, Spending Score
+4
+Retail Market Basket Analysis
+Association Analysis
+~7500 rows
+InvoiceNo, Description, Quantity
+5
+Heart Disease UCI
+Diagnostic + Hypothesis Testing
+303 rows
+Age, Cholesterol, Target
+6
+Credit Card Fraud Detection
+Diagnostic + PCA
+~284K rows
+V1-V28 (PCA components), Amount
+7
+Spotify Songs Dataset
+Descriptive + Cluster Analysis
+~32K rows
+Danceability, Energy, Popularity
+8
+World Happiness Report
+Descriptive + Hypothesis Testing
+~150 rows
+Score, GDP, Generosity, Freedom
+9
+E-Commerce Shipping Dataset
+Prescriptive + Diagnostic
+~10K rows
+Delivery, Product Importance, Cost
+10
+Diabetes Health Indicators
+Predictive + PCA
+~70K rows
+BMI, Age, BloodPressure, Outcome
+
+To download datasets via the Kaggle API, run:
+kaggle datasets download -d <dataset-slug>   # then unzip and load with pd.read_csv()
+
+
+Section 4: Lab Exercises
+Exercise 1 — Descriptive Analysis (Datasets 1, 7, 8)
+Descriptive analysis summarizes historical data to describe what happened. It does not draw conclusions or make predictions — it provides the foundational view of your data.
+
+Instructions
+Load the Titanic dataset (Dataset 1). Display the first 10 rows, data types, and shape.
+Compute the following for numeric columns: mean, median, standard deviation, min, max, skewness, and kurtosis.
+Create a histogram of passenger ages and a bar chart showing survival counts by passenger class.
+Load the Spotify dataset (Dataset 7) and produce a correlation heatmap of audio features.
+Load the World Happiness dataset (Dataset 8) and create a sorted bar chart of the top 20 happiest countries.
+
+Reflection Questions
+What does a right-skewed age distribution in the Titanic data tell you about the passenger demographic?
+Which Spotify audio features are most strongly correlated? What does this suggest about song composition?
+What descriptive statistics alone cannot tell you about the World Happiness data?
+
+Write your reflection here:
+
+
+
+
+Exercise 2 — Diagnostic Analysis (Datasets 5, 9)
+Diagnostic analysis identifies why something happened by drilling into data to find correlations, patterns, and root causes.
+
+Instructions
+Load the Heart Disease dataset (Dataset 5). Check for and handle missing values.
+Produce a correlation matrix and identify the top 5 features most correlated with the target variable (heart disease).
+Create side-by-side boxplots comparing cholesterol and age for patients with and without heart disease.
+Load the E-Commerce Shipping dataset (Dataset 9). Determine which factors are most associated with late delivery.
+Plot a grouped bar chart: delivery status by product importance and warehouse block.
+
+Reflection Questions
+Which variable is the strongest predictor of heart disease, and how does the boxplot visualize this?
+Based on your shipping analysis, what operational change might reduce late deliveries?
+
+Write your reflection here:
+
+
+
+
+Exercise 3 — Hypothesis Testing (Datasets 5, 8)
+Hypothesis testing uses statistical tests to validate whether observed patterns are statistically significant or due to random chance.
+
+Instructions
+For Dataset 5 (Heart Disease): State a null and alternate hypothesis about the difference in mean cholesterol between patients with and without heart disease.
+Perform an independent samples t-test (scipy.stats.ttest_ind). Report the t-statistic and p-value. Reject or fail to reject H0 at alpha = 0.05.
+For Dataset 8 (Happiness): Test whether GDP per capita is significantly correlated with happiness score using Pearson correlation.
+Perform a chi-square test (scipy.stats.chi2_contingency) on Titanic (Dataset 1): Is survival independent of passenger class?
+Summarize all three tests in a results table with: test used, statistic, p-value, and decision.
+
+Hypothesis Testing Results Table — Complete Below
+Test Scenario
+Test Used
+Statistic
+p-Value
+Decision
+Cholesterol & Heart Disease
+Independent t-test
+
+
+
+GDP vs. Happiness Score
+Pearson Correlation
+
+
+
+Survival vs. Passenger Class
+Chi-Square Test
+
+
+
+
+Exercise 4 — Predictive Analysis (Datasets 1, 2, 10)
+Predictive analysis uses historical data to build models that forecast future outcomes or classify unknown cases.
+
+Instructions
+Load Dataset 1 (Titanic). Encode categorical variables (Sex, Embarked), handle missing Age values with median imputation.
+Build a Logistic Regression model to predict survival. Split data 80/20 train/test. Report Accuracy, Precision, Recall, F1-Score, and AUC-ROC.
+Load Dataset 2 (House Prices). Build a Linear Regression model predicting SalePrice using GrLivArea, OverallQual, GarageCars, and TotalBsmtSF.
+Report RMSE and R-squared. Plot actual vs. predicted sale prices.
+Load Dataset 10 (Diabetes). Build a Random Forest classifier. Report feature importance scores and plot the top 10 features.
+
+Model Performance Summary — Complete Below
+Dataset
+Model Used
+Key Metric
+Score (fill in)
+Titanic
+Logistic Regression
+AUC-ROC
+
+House Prices
+Linear Regression
+R-squared
+
+Diabetes
+Random Forest
+Accuracy
+
+
+Exercise 5 — Prescriptive Analysis (Datasets 2, 9)
+Prescriptive analysis recommends specific actions. It goes beyond predicting what will happen to advising what should be done to optimize outcomes.
+
+Instructions
+Using your House Prices regression model (Dataset 2), determine which feature improvements would have the greatest impact on sale price. Simulate: what happens to the predicted price if OverallQual increases by 1 point?
+Create a feature sensitivity chart showing predicted price change per unit increase in each feature.
+For Dataset 9 (Shipping): Use your diagnostic findings to define a decision rule (e.g., IF product_importance == 'High' AND warehouse_block == 'F' THEN flag as priority). Evaluate this rule against actual late deliveries — what is its precision?
+Write a 150-word prescriptive recommendation memo addressed to a fictional logistics manager based on your shipping analysis.
+
+Prescriptive Memo (write below):
+
+
+
+
+
+Exercise 6 — Principal Component Analysis (Datasets 6, 10)
+PCA reduces the number of features in a dataset while retaining the most variance. It is especially useful for high-dimensional data and detecting hidden structure.
+
+Instructions
+Load Dataset 6 (Credit Card Fraud). Standardize all V1-V28 features using StandardScaler.
+Apply PCA and create a scree plot (explained variance ratio per component). How many components explain 95% of the variance?
+Project the data onto the first 2 principal components and create a scatter plot colored by the fraud label (Class).
+Load Dataset 10 (Diabetes). Apply PCA to all numeric features. Report the loadings for PC1 — which original features contribute most?
+Rebuild your Random Forest model from Exercise 4 using only the top 5 PCA components. How does accuracy compare?
+
+PCA Results — Complete Below
+Dataset
+Original Features
+Components @ 95% Variance
+Accuracy Change
+Credit Card Fraud
+28
+
+N/A
+Diabetes
+8
+
+Fill in
+
+Exercise 7 — Cluster Analysis (Datasets 3, 7)
+Cluster analysis groups similar data points together without predefined labels. It is unsupervised and commonly used for customer segmentation and pattern discovery.
+
+Instructions
+Load Dataset 3 (Mall Customers). Normalize Annual Income and Spending Score.
+Use the Elbow Method to determine the optimal number of clusters (plot WCSS for k=1 to 10).
+Apply K-Means with the optimal k. Visualize clusters in a 2D scatter plot with cluster centroids marked.
+Interpret each cluster in business terms (e.g., 'High Income, Low Spending — conservative shoppers').
+Load Dataset 7 (Spotify). Apply K-Means clustering on Danceability, Energy, Valence, and Loudness. What types of songs form each cluster?
+
+Cluster Interpretation Table — Complete Below
+Cluster #
+Avg. Income
+Avg. Spending Score
+Business Interpretation
+1
+
+
+
+2
+
+
+
+3
+
+
+
+4
+
+
+
+5
+
+
+
+
+Exercise 8 — Association Analysis (Dataset 4)
+Association analysis finds rules that describe how items co-occur in transactional data. It is widely used in retail for market basket analysis, recommendation engines, and cross-selling.
+
+Instructions
+Load Dataset 4 (Retail Market Basket / Online Retail). Filter to United Kingdom transactions. Remove rows with negative quantities.
+Create a basket matrix (pivot table): rows = InvoiceNo, columns = items, values = 1/0 (purchased or not).
+Use mlxtend's apriori function to find frequent itemsets with min_support = 0.05.
+Generate association rules with min_confidence = 0.3 using association_rules(). Sort by lift descending.
+Report the top 10 rules. For each rule, report the antecedent, consequent, support, confidence, and lift.
+Interpret the top rule in plain English as a business recommendation.
+
+Top 5 Association Rules — Complete Below
+Antecedent
+Consequent
+Support
+Confidence
+Lift
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Business interpretation of your top rule (write below):
+
+
+
+
+Section 5: Capstone Challenge
+This optional challenge earns up to 15 bonus points. Choose any one of the 10 datasets and design an original end-to-end analysis that uses at least three different analysis types. Your submission should include:
+A clear problem statement (what question are you answering?)
+Justification for your choice of analysis types
+A complete Jupyter Notebook with code, outputs, and comments
+A 300-word executive summary written for a non-technical audience
+At least 3 original visualizations not used in the earlier exercises
+
+Evaluation Criteria: Originality, analytical rigor, insight quality, and communication clarity.
+
+
+Section 6: Grading Rubric
+Component
+Criteria
+Points
+Dataset Loading & EDA
+Correct import, shape, dtypes, missing value analysis, summary stats
+15
+Descriptive Analysis
+Accurate statistics, well-labeled visualizations (histogram, boxplot, bar)
+15
+Primary Analysis Type
+Correct method applied, results interpreted accurately
+25
+Hypothesis / Validation
+Null/alternate hypothesis stated, p-value interpreted, conclusion drawn
+15
+Visualization Quality
+Appropriate chart types, titles, axis labels, color usage
+15
+Conclusions & Recommendations
+Meaningful business/research insights derived from analysis
+10
+Code Quality & Comments
+Clean, commented code; reproducible notebook structure
+5
+TOTAL
+
+100
+
+Note: Late submissions lose 10 points per day. All code must run without errors in a fresh Jupyter kernel.
+
+
+Appendix A: Starter Code Templates
+
+A.1 Environment Setup
+pip install pandas numpy matplotlib seaborn scikit-learn mlxtend scipy
+
+A.2 Descriptive Analysis Template
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = pd.read_csv('titanic.csv')
+print(df.describe())
+df['Age'].hist(bins=20)
+plt.title('Age Distribution'); plt.show()
+
+A.3 K-Means Clustering Template
+from sklearn.cluster import KMeans
+from sklearn.preprocessing import StandardScaler
+
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(df[['Annual Income (k$)', 'Spending Score (1-100)']])
+
+wcss = []
+for k in range(1, 11):
+    km = KMeans(n_clusters=k, random_state=42)
+    km.fit(X_scaled)
+    wcss.append(km.inertia_)
+plt.plot(range(1, 11), wcss, marker='o'); plt.title('Elbow Method'); plt.show()
+
+A.4 Association Rules Template
+from mlxtend.frequent_patterns import apriori, association_rules
+
+# basket = pivot table of 0/1 item indicators
+frequent_items = apriori(basket, min_support=0.05, use_colnames=True)
+rules = association_rules(frequent_items, metric='confidence', min_threshold=0.3)
+print(rules.sort_values('lift', ascending=False).head(10))
+
+A.5 PCA Template
+from sklearn.decomposition import PCA
+from sklearn.preprocessing import StandardScaler
+
+X_scaled = StandardScaler().fit_transform(X)
+pca = PCA()
+pca.fit(X_scaled)
+
+plt.plot(range(1, len(pca.explained_variance_ratio_)+1),
+         pca.explained_variance_ratio_.cumsum(), marker='o')
+plt.xlabel('Number of Components'); plt.ylabel('Cumulative Variance Explained')
+plt.axhline(0.95, color='red', linestyle='--')
+plt.title('Scree Plot'); plt.show()
+
+
+Data Analytics — Lab 17 | Good luck and enjoy the data!
